@@ -53,15 +53,24 @@ struct WorkoutExportMenu: View {
     let logs: [WorkoutLog]
 
     @State private var isSharingPlan = false
+    @State private var eventKitTarget: EventKitTarget?
 
     var body: some View {
         Menu("내보내기", systemImage: "square.and.arrow.up") {
+            ForEach(EventKitTarget.allCases) { target in
+                Button(target.title, systemImage: target.systemImage) {
+                    eventKitTarget = target
+                }
+            }
             Button("운동계획 보내기", systemImage: "doc") {
                 isSharingPlan = true
             }
         }
         .sheet(isPresented: $isSharingPlan) {
             PlanShareView(file: PlanFile(logs: logs))
+        }
+        .sheet(item: $eventKitTarget) { target in
+            EventKitExportView(target: target, logs: logs)
         }
     }
 }
