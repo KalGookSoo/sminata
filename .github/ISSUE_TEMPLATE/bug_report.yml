@@ -1,0 +1,57 @@
+name: 버그 신고
+description: 앱이 예상과 다르게 동작할 때 알려주세요.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 설명
+      description: 어떤 문제가 발생했나요?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 재현 단계
+      placeholder: |
+        1. 
+        2. 
+        3. 
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대 동작
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 실제 동작
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 플랫폼
+      multiple: true
+      options:
+        - iOS
+        - macOS
+        - visionOS
+    validations:
+      required: true
+  - type: input
+    id: os-version
+    attributes:
+      label: OS 버전
+  - type: input
+    id: app-version
+    attributes:
+      label: 앱 버전
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 스크린샷
+      description: 이미지를 끌어다 놓아 첨부할 수 있습니다.
