@@ -79,6 +79,20 @@ struct sminataTests {
         #expect(logs.map(\.exercise) == ["하", "가", "어제"])
     }
 
+    @Test func 일지와_1RM에_작성_일시를_저장한다() throws {
+        let context = try makeContext()
+        let before = Date.now
+        context.insert(WorkoutLog(date: .now, exercise: "백스쿼트"))
+        context.insert(OneRepMax(date: .now, exercise: "백스쿼트", load: "100kg"))
+        try context.save()
+
+        let saved = ModelContext(context.container)
+        let log = try #require(try saved.fetch(FetchDescriptor<WorkoutLog>()).first)
+        let record = try #require(try saved.fetch(FetchDescriptor<OneRepMax>()).first)
+        #expect((before...Date.now).contains(log.createdAt))
+        #expect((before...Date.now).contains(record.createdAt))
+    }
+
     @Test func 일지와_1RM을_삭제한다() throws {
         let context = try makeContext()
         let log = WorkoutLog(date: .now, exercise: "백스쿼트")

@@ -11,6 +11,8 @@ final class OneRepMax {
     var load: String = ""
     /// 달성일의 UTC 자정. 정렬과 조회에만 쓰고, 화면에는 `date`를 쓴다.
     private(set) var storedDay: Date = Date.distantPast
+    /// 작성 일시.
+    private(set) var createdAt: Date = Date.distantPast
     var sheetID: String?
 
     /// 현재 시간대로 나타낸 달성일의 시작 시각.
@@ -19,8 +21,9 @@ final class OneRepMax {
         set { storedDay = newValue.storedDay() }
     }
 
-    init(date: Date, exercise: String, load: String, sheetID: String? = nil) {
+    init(date: Date, exercise: String, load: String, sheetID: String? = nil, createdAt: Date = .now) {
         self.storedDay = date.storedDay()
+        self.createdAt = createdAt
         self.exercise = exercise
         self.load = load
         self.sheetID = sheetID
