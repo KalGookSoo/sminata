@@ -5,7 +5,7 @@ import SwiftData
 
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query(sort: [SortDescriptor(\WorkoutLog.storedDay, order: .reverse), SortDescriptor(\WorkoutLog.exercise)])
+    @Query(sort: WorkoutLog.listOrder)
     private var logs: [WorkoutLog]
 
     @State private var selection: WorkoutLog.ID?

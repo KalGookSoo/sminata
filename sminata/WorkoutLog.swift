@@ -9,6 +9,8 @@ final class WorkoutLog {
     var id: UUID = UUID()
     /// 운동일의 UTC 자정. 정렬과 조회에만 쓰고, 화면에는 `date`를 쓴다.
     private(set) var storedDay: Date = Date.distantPast
+    /// 작성 일시. 같은 운동일의 기록을 작성한 순서로 정렬할 때 쓴다.
+    private(set) var createdAt: Date = Date.distantPast
     var exercise: String = ""
     var load: String = ""
     var reps: String = ""
@@ -19,6 +21,13 @@ final class WorkoutLog {
     private(set) var statusRawValue: String = WorkoutStatus.planned.rawValue
     var sheetID: String?
     var shareID: String?
+
+    /// 최신 운동일부터, 같은 날은 작성한 순서로. 작성 일시가 없던 기록끼리는 종목 이름순이다.
+    static let listOrder = [
+        SortDescriptor(\WorkoutLog.storedDay, order: .reverse),
+        SortDescriptor(\WorkoutLog.createdAt),
+        SortDescriptor(\WorkoutLog.exercise),
+    ]
 
     /// 현재 시간대로 나타낸 운동일의 시작 시각.
     var date: Date {
@@ -42,9 +51,11 @@ final class WorkoutLog {
         result: String = "",
         status: WorkoutStatus = .planned,
         sheetID: String? = nil,
-        shareID: String? = nil
+        shareID: String? = nil,
+        createdAt: Date = .now
     ) {
         self.storedDay = date.storedDay()
+        self.createdAt = createdAt
         self.exercise = exercise
         self.load = load
         self.reps = reps

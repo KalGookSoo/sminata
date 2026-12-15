@@ -66,6 +66,19 @@ struct sminataTests {
         #expect(WorkoutDraft(log) == draft)
     }
 
+    @Test func 최신_운동일부터_같은_날은_작성한_순서로_정렬한다() throws {
+        let context = try makeContext()
+        let today = Date.now
+        let yesterday = today.addingTimeInterval(-86400)
+        context.insert(WorkoutLog(date: yesterday, exercise: "어제", createdAt: today.addingTimeInterval(3)))
+        context.insert(WorkoutLog(date: today, exercise: "가", createdAt: today.addingTimeInterval(2)))
+        context.insert(WorkoutLog(date: today, exercise: "하", createdAt: today.addingTimeInterval(1)))
+        try context.save()
+
+        let logs = try context.fetch(FetchDescriptor<WorkoutLog>(sortBy: WorkoutLog.listOrder))
+        #expect(logs.map(\.exercise) == ["하", "가", "어제"])
+    }
+
     @Test func 일지와_1RM을_삭제한다() throws {
         let context = try makeContext()
         let log = WorkoutLog(date: .now, exercise: "백스쿼트")
