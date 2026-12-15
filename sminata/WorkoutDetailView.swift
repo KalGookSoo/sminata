@@ -8,6 +8,7 @@ struct WorkoutDetailView: View {
     let onDelete: () -> Void
 
     @State private var isEditing = false
+    @State private var isCopying = false
     @State private var isConfirmingDelete = false
 
     var body: some View {
@@ -52,6 +53,11 @@ struct WorkoutDetailView: View {
                 }
             }
             ToolbarItem {
+                Button("복사해 새 기록 작성", systemImage: "plus.square.on.square") {
+                    isCopying = true
+                }
+            }
+            ToolbarItem {
                 Button("수정", systemImage: "pencil") {
                     isEditing = true
                 }
@@ -59,6 +65,9 @@ struct WorkoutDetailView: View {
         }
         .sheet(isPresented: $isEditing) {
             WorkoutEditorView(log: log)
+        }
+        .sheet(isPresented: $isCopying) {
+            WorkoutEditorView(copying: log)
         }
     }
 

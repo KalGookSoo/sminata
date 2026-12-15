@@ -32,6 +32,16 @@ struct WorkoutDraft: Equatable {
         status = log.status
     }
 
+    /// 기존 기록을 복사해 새로 계획할 때 쓴다. 운동일은 오늘, 상태는 예정, 결과는 빈 값으로 둔다.
+    init(copying log: WorkoutLog) {
+        exercise = log.exercise
+        load = log.load
+        reps = log.reps
+        sets = log.sets
+        method = log.method
+        plan = log.plan
+    }
+
     func apply(to log: WorkoutLog) {
         log.date = date
         log.exercise = exercise

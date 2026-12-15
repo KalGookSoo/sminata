@@ -66,6 +66,34 @@ struct sminataTests {
         #expect(WorkoutDraft(log) == draft)
     }
 
+    @Test func 복사한_기록은_오늘_예정이고_결과가_비며_원본을_바꾸지_않는다() {
+        let log = WorkoutLog(
+            date: .distantPast, exercise: "백스쿼트", load: "60kg", reps: "5", sets: "5", method: "E2MOM",
+            plan: "같은 속도 유지", result: "마지막 세트 4회", status: .failure, sheetID: "1", shareID: "2"
+        )
+        let original = WorkoutDraft(log)
+
+        var draft = WorkoutDraft(copying: log)
+        #expect([draft.exercise, draft.load, draft.reps, draft.sets, draft.method, draft.plan]
+            == ["백스쿼트", "60kg", "5", "5", "E2MOM", "같은 속도 유지"])
+        #expect(draft.date == Calendar.current.startOfDay(for: .now))
+        #expect(draft.status == .planned)
+        #expect(draft.result.isEmpty)
+
+        draft.load = "65kg"
+        draft.apply(to: WorkoutLog(date: draft.date, exercise: draft.exercise))
+        #expect(WorkoutDraft(log) == original)
+    }
+
+    @Test func 이전에_쓴_값을_최근_순서로_겹치지_않게_제안한다() {
+        let history = ["백스쿼트", "", "프론트스쿼트", "백스쿼트 ", "Bench Press", "데드리프트"]
+        #expect(InputSuggestions.matching("", in: history) == ["백스쿼트", "프론트스쿼트", "Bench Press", "데드리프트"])
+        #expect(InputSuggestions.matching("스쿼트", in: history) == ["백스쿼트", "프론트스쿼트"])
+        #expect(InputSuggestions.matching("bench", in: history) == ["Bench Press"])
+        #expect(InputSuggestions.matching("백스쿼트", in: history).isEmpty)
+        #expect(InputSuggestions.matching("", in: (1...9).map(String.init)).count == 5)
+    }
+
     @Test func 최신_운동일부터_같은_날은_작성한_순서로_정렬한다() throws {
         let context = try makeContext()
         let today = Date.now

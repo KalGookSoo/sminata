@@ -4,6 +4,11 @@ import SwiftUI
 import SwiftData
 
 struct WorkoutEditorView: View {
+    private enum SuggestedField {
+        case exercise
+        case method
+    }
+
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
@@ -13,8 +18,21 @@ struct WorkoutEditorView: View {
     @State private var draft: WorkoutDraft
     @State private var isSaveFailed = false
 
+    /// 최근에 작성한 기록부터. 이전에 쓴 값을 제안할 때 쓴다.
+    @Query(sort: \WorkoutLog.createdAt, order: .reverse)
+    private var history: [WorkoutLog]
+    @FocusState private var focusedField: SuggestedField?
+
     init(log: WorkoutLog? = nil) {
-        let draft = log.map { WorkoutDraft($0) } ?? WorkoutDraft()
+        self.init(log: log, draft: log.map { WorkoutDraft($0) } ?? WorkoutDraft())
+    }
+
+    /// 기존 기록의 내용을 채운 새 기록을 작성한다.
+    init(copying log: WorkoutLog) {
+        self.init(log: nil, draft: WorkoutDraft(copying: log))
+    }
+
+    private init(log: WorkoutLog?, draft: WorkoutDraft) {
         self.log = log
         original = draft
         _draft = State(initialValue: draft)
@@ -22,30 +40,44 @@ struct WorkoutEditorView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
-                    DatePicker("운동일", selection: $draft.date, displayedComponents: .date)
-                    field("종목", text: $draft.exercise, prompt: "백스쿼트")
-                }
-                Section {
-                    field("부하", text: $draft.load, prompt: "60kg")
-                    field("횟수", text: $draft.reps, prompt: "5")
-                    field("세트 수", text: $draft.sets, prompt: "5")
-                    field("운동 방식", text: $draft.method, prompt: "E2MOM")
-                }
-                Section("계획") {
-                    longField("계획", text: $draft.plan)
-                }
-                Section("결과") {
-                    Picker("상태", selection: $draft.status) {
-                        ForEach(WorkoutStatus.allCases, id: \.self) { status in
-                            Text(status.title).tag(status)
-                        }
+            ScrollViewReader { proxy in
+                Form {
+                    Section {
+                        DatePicker("운동일", selection: $draft.date, displayedComponents: .date)
+                        field("종목", text: $draft.exercise, prompt: "백스쿼트")
+                            .focused($focusedField, equals: .exercise)
+                            .id(SuggestedField.exercise)
+                        suggestions(for: .exercise, text: $draft.exercise, history: history.map(\.exercise))
                     }
-                    longField("결과", text: $draft.result)
+                    Section {
+                        field("부하", text: $draft.load, prompt: "60kg")
+                        field("횟수", text: $draft.reps, prompt: "5")
+                        field("세트 수", text: $draft.sets, prompt: "5")
+                        field("운동 방식", text: $draft.method, prompt: "E2MOM")
+                            .focused($focusedField, equals: .method)
+                            .id(SuggestedField.method)
+                        suggestions(for: .method, text: $draft.method, history: history.map(\.method))
+                    }
+                    Section("계획") {
+                        longField("계획", text: $draft.plan)
+                    }
+                    Section("결과") {
+                        Picker("상태", selection: $draft.status) {
+                            ForEach(WorkoutStatus.allCases, id: \.self) { status in
+                                Text(status.title).tag(status)
+                            }
+                        }
+                        longField("결과", text: $draft.result)
+                    }
+                }
+                .formStyle(.grouped)
+                // 제안 목록이 키보드에 가리지 않도록 입력 중인 칸을 위로 올린다.
+                .onChange(of: focusedField) { _, field in
+                    if let field {
+                        withAnimation { proxy.scrollTo(field, anchor: .top) }
+                    }
                 }
             }
-            .formStyle(.grouped)
             .navigationTitle(log == nil ? "새 기록" : "기록 수정")
 #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -73,6 +105,18 @@ struct WorkoutEditorView: View {
                 .labelsHidden()
                 .multilineTextAlignment(.trailing)
                 .monospacedDigit()
+        }
+    }
+
+    @ViewBuilder
+    private func suggestions(for field: SuggestedField, text: Binding<String>, history: [String]) -> some View {
+        if focusedField == field {
+            ForEach(InputSuggestions.matching(text.wrappedValue, in: history), id: \.self) { suggestion in
+                Button(suggestion, systemImage: "clock.arrow.circlepath") {
+                    text.wrappedValue = suggestion
+                    focusedField = nil
+                }
+            }
         }
     }
 
