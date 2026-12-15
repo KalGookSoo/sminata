@@ -54,16 +54,19 @@
 | 건강 | 하루 운동을 근력 강화 운동 한 건으로 내보내기 | [#8](https://github.com/KalGookSoo/sminata/issues/8) |
 | 공유 | 텍스트 공유와 CSV 내보내기 | [#9](https://github.com/KalGookSoo/sminata/issues/9) |
 | 단축어와 Siri | 일지 추가와 조회, 최신 1RM 조회 | [#10](https://github.com/KalGookSoo/sminata/issues/10) |
+| 운동계획 공유 | 계획을 파일로 보내고, 받은 파일을 내 일지에 추가 | [#11](https://github.com/KalGookSoo/sminata/issues/11) |
 
 ### 내보내기의 제약
 
 - **캘린더, 미리 알림:** 권한은 처음 내보낼 때 요청합니다. 같은 기록을 다시 내보내면 기존 항목을 갱신합니다.
 - **건강:** Mac에서는 쓸 수 없어 iPhone이나 iPad에서 내보냅니다. 종목과 부하 같은 세부 내용은 건강 앱 화면에 표시되지 않습니다.
 - **메모:** 공개 API가 없어 직접 저장할 수 없습니다. 공유 시트에서 메모를 선택해 보냅니다.
+- **운동계획 공유:** 회원가입이나 서버 없이 `.sminata` 파일로 주고받습니다. 결과, 상태, 1RM 기록은 파일에 넣지 않습니다.
 
 ## 첫 버전에서 제외
 
-- 소셜 기능
+- 계정, 팔로우, 피드 같은 소셜 기능
+- 링크로 계획을 공유하고 이후 수정까지 반영하는 기능
 - AI 코칭
 - Apple Watch 앱
 - Android 앱
