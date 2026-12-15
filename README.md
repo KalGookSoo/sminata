@@ -54,7 +54,7 @@
 | 건강 | 하루 운동을 근력 강화 운동 한 건으로 내보내기 | [#8](https://github.com/KalGookSoo/sminata/issues/8) |
 | 공유 | 텍스트 공유와 CSV 내보내기 | [#9](https://github.com/KalGookSoo/sminata/issues/9) |
 | 단축어와 Siri | 일지 추가와 조회, 최신 1RM 조회 | [#10](https://github.com/KalGookSoo/sminata/issues/10) |
-| 운동계획 공유 | 계획을 파일로 보내고, 받은 파일을 내 일지에 추가 | [#11](https://github.com/KalGookSoo/sminata/issues/11) |
+| 운동계획 공유 | 계획을 파일로 보내고, 받은 파일을 원하는 시작일에 맞춰 내 일지에 추가 | [#11](https://github.com/KalGookSoo/sminata/issues/11) |
 
 ### 내보내기의 제약
 
