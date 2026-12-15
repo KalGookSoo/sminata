@@ -1,28 +1,33 @@
 //
 
 import EventKit
+import Foundation
 
 /// EventKit으로 내보낼 수 있는 앱.
 enum EventKitTarget: CaseIterable, Identifiable {
     case calendar
+    case reminders
 
     var id: Self { self }
 
     var title: String {
         switch self {
         case .calendar: "캘린더"
+        case .reminders: "미리 알림"
         }
     }
 
     var systemImage: String {
         switch self {
         case .calendar: "calendar"
+        case .reminders: "checklist"
         }
     }
 
     var entityType: EKEntityType {
         switch self {
         case .calendar: .event
+        case .reminders: .reminder
         }
     }
 }
@@ -37,6 +42,10 @@ struct EventKitExporter {
         var updatedCount = 0
     }
 
+    struct CalendarNotFoundError: LocalizedError {
+        var errorDescription: String? { "고른 캘린더나 목록을 찾을 수 없습니다. 다시 고르세요." }
+    }
+
     let target: EventKitTarget
     let store = EKEventStore()
 
@@ -44,6 +53,7 @@ struct EventKitExporter {
     func requestAccess() async throws -> Bool {
         switch target {
         case .calendar: try await store.requestFullAccessToEvents()
+        case .reminders: try await store.requestFullAccessToReminders()
         }
     }
 
@@ -55,33 +65,35 @@ struct EventKitExporter {
     var defaultCalendar: EKCalendar? {
         switch target {
         case .calendar: store.defaultCalendarForNewEvents
+        case .reminders: store.defaultCalendarForNewReminders()
         }
     }
 
-    func export(_ logs: [WorkoutLog], to calendar: EKCalendar) async throws -> Result {
+    /// `EKCalendar`는 만든 `EKEventStore`에서만 쓸 수 있으므로 식별자로 받는다.
+    func export(_ logs: [WorkoutLog], toCalendar identifier: String) async throws -> Result {
+        guard let calendar = store.calendar(withIdentifier: identifier) else { throw CalendarNotFoundError() }
         var result = Result()
-        let existing = exportedEvents(around: logs.map(\.date))
+        let existing: [UUID: EKCalendarItem] = switch target {
+        case .calendar: exportedEvents(around: logs.map(\.date))
+        case .reminders: await exportedReminders()
+        }
         do {
             for log in logs {
-                var event = existing[log.id]
-                // 계정이 다른 캘린더로는 옮길 수 없으므로 지우고 새로 만든다.
-                if let old = event, old.calendar.source != calendar.source {
-                    try store.remove(old, span: .thisEvent, commit: false)
-                    event = nil
+                var item = existing[log.id]
+                // 계정이 다른 캘린더나 목록으로는 옮길 수 없으므로 지우고 새로 만든다.
+                if let old = item, old.calendar.source != calendar.source {
+                    try remove(old)
+                    item = nil
                 }
-                if event == nil {
+                if item == nil {
                     result.createdCount += 1
                 } else {
                     result.updatedCount += 1
                 }
-                let item = event ?? EKEvent(eventStore: store)
-                item.calendar = calendar
-                item.title = log.exportTitle
-                item.notes = Self.notes(for: log)
-                item.isAllDay = true
-                item.startDate = log.date
-                item.endDate = log.date
-                try store.save(item, span: .thisEvent, commit: false)
+                switch target {
+                case .calendar: try save(log, as: item as? EKEvent ?? EKEvent(eventStore: store), in: calendar)
+                case .reminders: try save(log, as: item as? EKReminder ?? EKReminder(eventStore: store), in: calendar)
+                }
             }
             try store.commit()
         } catch {
@@ -89,6 +101,39 @@ struct EventKitExporter {
             throw error
         }
         return result
+    }
+
+    private func save(_ log: WorkoutLog, as event: EKEvent, in calendar: EKCalendar) throws {
+        setCommonValues(of: event, log, calendar)
+        event.isAllDay = true
+        event.startDate = log.date
+        event.endDate = log.date
+        try store.save(event, span: .thisEvent, commit: false)
+    }
+
+    private func save(_ log: WorkoutLog, as reminder: EKReminder, in calendar: EKCalendar) throws {
+        setCommonValues(of: reminder, log, calendar)
+        // 시각을 넣지 않아야 종일 마감으로 표시된다.
+        reminder.dueDateComponents = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: log.date)
+        let isCompleted = log.status != .planned
+        if reminder.isCompleted != isCompleted {
+            reminder.isCompleted = isCompleted
+        }
+        try store.save(reminder, commit: false)
+    }
+
+    private func setCommonValues(of item: EKCalendarItem, _ log: WorkoutLog, _ calendar: EKCalendar) {
+        item.calendar = calendar
+        item.title = log.exportTitle
+        item.notes = Self.notes(for: log)
+    }
+
+    private func remove(_ item: EKCalendarItem) throws {
+        if let event = item as? EKEvent {
+            try store.remove(event, span: .thisEvent, commit: false)
+        } else if let reminder = item as? EKReminder {
+            try store.remove(reminder, commit: false)
+        }
     }
 
     /// 앱이 내보낸 일정. 운동일을 바꾼 뒤 다시 내보낸 경우도 찾도록 앞뒤 1년을 함께 찾는다.
@@ -107,6 +152,21 @@ struct EventKitExporter {
             start = next
         }
         return events
+    }
+
+    /// 앱이 내보낸 미리 알림. 완료한 항목도 함께 찾는다.
+    private func exportedReminders() async -> [UUID: EKReminder] {
+        await withCheckedContinuation { continuation in
+            store.fetchReminders(matching: store.predicateForReminders(in: nil)) { reminders in
+                var found: [UUID: EKReminder] = [:]
+                for reminder in reminders ?? [] {
+                    if let id = Self.logID(inNotes: reminder.notes) {
+                        found[id] = reminder
+                    }
+                }
+                continuation.resume(returning: found)
+            }
+        }
     }
 
     private static let marker = "Sminata ID: "

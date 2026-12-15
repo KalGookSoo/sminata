@@ -15,7 +15,7 @@ struct EventKitExportView: View {
     @Environment(\.openURL) private var openURL
 
     private let logs: [WorkoutLog]
-    private let exporter: EventKitExporter
+    @State private var exporter: EventKitExporter
     /// 마지막으로 고른 캘린더나 목록. 다시 내보낼 때 항목이 기본 캘린더로 옮겨지지 않게 한다.
     @AppStorage private var savedCalendarID: String
 
@@ -28,7 +28,7 @@ struct EventKitExportView: View {
 
     init(target: EventKitTarget, logs: [WorkoutLog]) {
         self.logs = logs
-        exporter = EventKitExporter(target: target)
+        _exporter = State(initialValue: EventKitExporter(target: target))
         _savedCalendarID = AppStorage(wrappedValue: "", "exportCalendar.\(target)")
     }
 
@@ -47,7 +47,7 @@ struct EventKitExportView: View {
                     denied
                 }
             }
-            .navigationTitle("\(target.title)로 내보내기")
+            .navigationTitle(target.exportTitle)
 #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
 #endif
@@ -127,11 +127,10 @@ struct EventKitExportView: View {
     }
 
     private func export() {
-        guard let calendar = calendars.first(where: { $0.calendarIdentifier == calendarID }) else { return }
         isExporting = true
         Task {
             do {
-                result = try await exporter.export(logs, to: calendar)
+                result = try await exporter.export(logs, toCalendar: calendarID)
                 savedCalendarID = calendarID
             } catch {
                 errorMessage = error.localizedDescription
@@ -142,9 +141,17 @@ struct EventKitExportView: View {
 }
 
 private extension EventKitTarget {
+    var exportTitle: String {
+        switch self {
+        case .calendar: "캘린더로 내보내기"
+        case .reminders: "미리 알림으로 내보내기"
+        }
+    }
+
     var calendarTitle: String {
         switch self {
         case .calendar: "캘린더"
+        case .reminders: "목록"
         }
     }
 
@@ -153,6 +160,7 @@ private extension EventKitTarget {
 #if os(macOS)
         switch self {
         case .calendar: URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Calendars")!
+        case .reminders: URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Reminders")!
         }
 #else
         URL(string: UIApplication.openSettingsURLString)!

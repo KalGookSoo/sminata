@@ -41,7 +41,7 @@ struct EventKitExporterTests {
     @Test(.enabled(if: EKEventStore.authorizationStatus(for: .event) == .fullAccess))
     func 다시_내보내면_일정을_갱신하고_지운_일정은_새로_만든다() async throws {
         let exporter = EventKitExporter(target: .calendar)
-        let calendar = try #require(exporter.defaultCalendar)
+        let calendar = try #require(exporter.defaultCalendar).calendarIdentifier
         let log = sampleLog()
         let store = EKEventStore()
 
@@ -59,7 +59,7 @@ struct EventKitExporterTests {
             return store.events(matching: predicate).filter { EventKitExporter.logID(inNotes: $0.notes) == log.id }
         }
 
-        #expect(try await exporter.export([log], to: calendar) == .init(createdCount: 1))
+        #expect(try await exporter.export([log], toCalendar: calendar) == .init(createdCount: 1))
         let created = try await events(count: 1)
         #expect(created.map(\.title) == [log.exportTitle])
         #expect(created.allSatisfy { $0.isAllDay && Calendar.current.isDate($0.startDate, inSameDayAs: log.date) })
@@ -67,7 +67,7 @@ struct EventKitExporterTests {
         // 운동일을 바꾼 뒤 다른 기기처럼 새로 만든 exporter로 내보내도 같은 일정을 고친다.
         log.date = log.date.addingTimeInterval(30 * 86400)
         log.load = "65kg"
-        #expect(try await EventKitExporter(target: .calendar).export([log], to: calendar) == .init(updatedCount: 1))
+        #expect(try await EventKitExporter(target: .calendar).export([log], toCalendar: calendar) == .init(updatedCount: 1))
         try await Task.sleep(for: .seconds(1))
         let updated = events()
         #expect(updated.map(\.title) == [log.exportTitle])
@@ -75,10 +75,55 @@ struct EventKitExporterTests {
 
         try store.remove(try #require(updated.first), span: .thisEvent)
         #expect(try await events(count: 0).isEmpty)
-        #expect(try await EventKitExporter(target: .calendar).export([log], to: calendar) == .init(createdCount: 1))
+        #expect(try await EventKitExporter(target: .calendar).export([log], toCalendar: calendar) == .init(createdCount: 1))
         let recreated = try await events(count: 1)
         #expect(recreated.count == 1)
         try store.remove(try #require(recreated.first), span: .thisEvent)
+    }
+
+    // xcrun simctl privacy booted grant reminders kr.me.seesaw.sminata
+    @Test(.enabled(if: EKEventStore.authorizationStatus(for: .reminder) == .fullAccess))
+    func 다시_내보내면_미리_알림을_갱신하고_지운_항목은_새로_만든다() async throws {
+        let exporter = EventKitExporter(target: .reminders)
+        let calendar = try #require(exporter.defaultCalendar).calendarIdentifier
+        let log = sampleLog()
+        log.status = .planned
+        let store = EKEventStore()
+
+        func reminders() async -> [EKReminder] {
+            await withCheckedContinuation { continuation in
+                store.fetchReminders(matching: store.predicateForReminders(in: nil)) { reminders in
+                    continuation.resume(returning: reminders ?? [])
+                }
+            }
+            .filter { EventKitExporter.logID(inNotes: $0.notes) == log.id }
+        }
+
+        #expect(try await exporter.export([log], toCalendar: calendar) == .init(createdCount: 1))
+        try await Task.sleep(for: .seconds(1))
+        let created = await reminders()
+        #expect(created.map(\.title) == [log.exportTitle])
+        #expect(created.map(\.isCompleted) == [false])
+        let due = try #require(created.first?.dueDateComponents)
+        #expect([due.year, due.month, due.day, due.hour, due.minute] == [2026, 1, 5, nil, nil])
+
+        // 완료한 항목도 다시 찾아 고친다.
+        log.status = .success
+        #expect(try await EventKitExporter(target: .reminders).export([log], toCalendar: calendar) == .init(updatedCount: 1))
+        log.load = "65kg"
+        #expect(try await EventKitExporter(target: .reminders).export([log], toCalendar: calendar) == .init(updatedCount: 1))
+        try await Task.sleep(for: .seconds(1))
+        let updated = await reminders()
+        #expect(updated.map(\.title) == [log.exportTitle])
+        #expect(updated.map(\.isCompleted) == [true])
+
+        try store.remove(try #require(updated.first), commit: true)
+        try await Task.sleep(for: .seconds(1))
+        #expect(try await EventKitExporter(target: .reminders).export([log], toCalendar: calendar) == .init(createdCount: 1))
+        try await Task.sleep(for: .seconds(1))
+        let recreated = await reminders()
+        #expect(recreated.count == 1)
+        try store.remove(try #require(recreated.first), commit: true)
     }
 #endif
 }
