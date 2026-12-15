@@ -5,71 +5,120 @@ import SwiftData
 
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query(sort: \WorkoutLog.storedDay, order: .reverse) private var logs: [WorkoutLog]
+    @Query(sort: [SortDescriptor(\WorkoutLog.storedDay, order: .reverse), SortDescriptor(\WorkoutLog.exercise)])
+    private var logs: [WorkoutLog]
+
+    @State private var selection: WorkoutLog.ID?
+    @State private var isAdding = false
+    @State private var isDeleteFailed = false
 
     var body: some View {
-        NavigationViewWrapper {
-            List {
-                ForEach(logs) { log in
-                    NavigationLink {
-                        Text(log.exercise)
-                    } label: {
-                        LabeledContent(log.exercise) {
-                            Text(log.date, format: .dateTime.year().month().day())
-                                .monospacedDigit()
+        NavigationSplitView {
+            List(selection: $selection) {
+                ForEach(days, id: \.date) { day in
+                    Section {
+                        ForEach(day.logs) { log in
+                            WorkoutRow(log: log)
                         }
+                        .onDelete { offsets in
+                            delete(offsets.map { day.logs[$0] })
+                        }
+                    } header: {
+                        Text(day.date, format: .dateTime.year().month().day().weekday())
+                            .monospacedDigit()
                     }
                 }
-                .onDelete(perform: deleteLogs)
             }
-#if os(macOS)
-            .navigationSplitViewColumnWidth(min: 180, ideal: 200)
-#endif
+            .navigationTitle("기록")
+            .navigationSplitViewColumnWidth(min: 240, ideal: 320)
+            .overlay {
+                if logs.isEmpty {
+                    ContentUnavailableView("기록이 없습니다", systemImage: "square.and.pencil")
+                }
+            }
             .toolbar {
-#if os(iOS)
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-#endif
-                ToolbarItem {
-                    Button(action: addLog) {
-                        Label("기록 추가", systemImage: "plus")
+                ToolbarItem(placement: .primaryAction) {
+                    Button("기록 추가", systemImage: "plus") {
+                        isAdding = true
                     }
                 }
             }
+        } detail: {
+            // 다른 기기에서 삭제된 기록을 참조하지 않도록 목록에서 다시 찾는다.
+            if let log = logs.first(where: { $0.id == selection }) {
+                NavigationStack {
+                    WorkoutDetailView(log: log) { delete([log]) }
+                }
+                .id(log.id)
+            } else {
+                ContentUnavailableView("기록을 선택하세요", systemImage: "list.bullet")
+            }
         }
+        .sheet(isPresented: $isAdding) {
+            WorkoutEditorView()
+        }
+        .alert("삭제하지 못했습니다", isPresented: $isDeleteFailed) {}
     }
 
-    private func addLog() {
-        withAnimation {
-            modelContext.insert(WorkoutLog(date: .now, exercise: "새 운동"))
-        }
+    private var days: [(date: Date, logs: [WorkoutLog])] {
+        Dictionary(grouping: logs, by: \.date)
+            .sorted { $0.key > $1.key }
+            .map { (date: $0.key, logs: $0.value) }
     }
 
-    private func deleteLogs(offsets: IndexSet) {
+    private func delete(_ targets: [WorkoutLog]) {
+        if targets.contains(where: { $0.id == selection }) {
+            selection = nil
+        }
         withAnimation {
-            for index in offsets {
-                modelContext.delete(logs[index])
+            targets.forEach(modelContext.delete)
+            do {
+                try modelContext.save()
+            } catch {
+                modelContext.rollback()
+                isDeleteFailed = true
             }
         }
     }
 }
 
-fileprivate struct NavigationViewWrapper<Content: View>: View {
-    let content: () -> Content
+private struct WorkoutRow: View {
+    let log: WorkoutLog
 
     var body: some View {
-#if os(macOS)
-        NavigationSplitView {
-            content()
-        } detail: {
-            Text("기록을 선택하세요")
+        VStack(alignment: .leading, spacing: Spacing.small) {
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    exercise
+                    Spacer()
+                    StatusBadge(status: log.status)
+                }
+                VStack(alignment: .leading, spacing: Spacing.small) {
+                    exercise
+                    StatusBadge(status: log.status)
+                }
+            }
+            if !summary.isEmpty {
+                Text(summary)
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+            }
         }
-#else
-        NavigationStack {
-            content()
-        }
-#endif
+    }
+
+    private var exercise: some View {
+        Text(log.exercise).font(.headline)
+    }
+
+    private var summary: String {
+        [
+            log.load,
+            log.reps.isEmpty ? "" : "횟수 \(log.reps)",
+            log.sets.isEmpty ? "" : "세트 \(log.sets)",
+            log.method,
+        ]
+        .filter { !$0.isEmpty }
+        .joined(separator: " · ")
     }
 }
 

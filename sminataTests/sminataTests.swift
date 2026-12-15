@@ -41,6 +41,31 @@ struct sminataTests {
         #expect(saved.status == .failure)
     }
 
+    @Test func 종목이_있어야_저장할_수_있다() {
+        var draft = WorkoutDraft()
+        #expect(!draft.canSave)
+        draft.exercise = "  "
+        #expect(!draft.canSave)
+        draft.exercise = "백스쿼트"
+        #expect(draft.canSave)
+    }
+
+    @Test func 작성한_내용을_기록에_그대로_옮긴다() {
+        var draft = WorkoutDraft()
+        draft.exercise = "백스쿼트"
+        draft.load = "20kg"
+        draft.reps = "5, 5, 4"
+        draft.sets = "10분"
+        draft.method = "E2MOM"
+        draft.plan = "같은 속도 유지"
+        draft.result = "마지막 세트 4회"
+        draft.status = .failure
+
+        let log = WorkoutLog(date: .distantPast, exercise: "")
+        draft.apply(to: log)
+        #expect(WorkoutDraft(log) == draft)
+    }
+
     @Test func 일지와_1RM을_삭제한다() throws {
         let context = try makeContext()
         let log = WorkoutLog(date: .now, exercise: "백스쿼트")
