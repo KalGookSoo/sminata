@@ -1,0 +1,81 @@
+//
+
+import SwiftUI
+import SwiftData
+
+struct OneRepMaxEditorView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) private var dismiss
+
+    /// 수정할 기록. 새로 작성할 때는 `nil`이다.
+    private let record: OneRepMax?
+    private let original: OneRepMaxDraft
+    @State private var draft: OneRepMaxDraft
+    @State private var isSaveFailed = false
+
+    init(record: OneRepMax? = nil) {
+        let draft = record.map { OneRepMaxDraft($0) } ?? OneRepMaxDraft()
+        self.record = record
+        original = draft
+        _draft = State(initialValue: draft)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                field("종목", text: $draft.exercise, prompt: "백스쿼트")
+                field("부하", text: $draft.load, prompt: "100kg")
+                DatePicker("달성일", selection: $draft.date, displayedComponents: .date)
+            }
+            .formStyle(.grouped)
+            .navigationTitle(record == nil ? "새 1RM" : "1RM 수정")
+#if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+#endif
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("취소") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("저장", action: save)
+                        .disabled(!draft.canSave)
+                }
+            }
+            .alert("저장하지 못했습니다", isPresented: $isSaveFailed) {}
+        }
+        .interactiveDismissDisabled(draft != original)
+#if os(macOS)
+        .frame(minWidth: 420, minHeight: 240)
+#endif
+    }
+
+    private func field(_ title: String, text: Binding<String>, prompt: String) -> some View {
+        LabeledContent(title) {
+            TextField(title, text: text, prompt: Text(prompt), axis: .vertical)
+                .labelsHidden()
+                .multilineTextAlignment(.trailing)
+                .monospacedDigit()
+        }
+    }
+
+    private func save() {
+        if let record {
+            draft.apply(to: record)
+        } else {
+            modelContext.insert(OneRepMax(date: draft.date, exercise: draft.exercise, load: draft.load))
+        }
+        // 자동 저장을 기다리는 동안 앱이 종료되면 입력이 사라지므로 바로 저장한다.
+        do {
+            try modelContext.save()
+            dismiss()
+        } catch {
+            modelContext.rollback()
+            isSaveFailed = true
+        }
+    }
+}
+
+#Preview {
+    OneRepMaxEditorView()
+        .modelContainer(for: OneRepMax.self, inMemory: true)
+}

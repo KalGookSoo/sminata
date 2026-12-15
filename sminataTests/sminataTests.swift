@@ -79,6 +79,41 @@ struct sminataTests {
         #expect(logs.map(\.exercise) == ["하", "가", "어제"])
     }
 
+    @Test func 새_1RM을_추가해도_이전_기록이_남고_종목별_최신_기록이_먼저_온다() throws {
+        let context = try makeContext()
+        let today = Date.now
+        let yesterday = today.addingTimeInterval(-86400)
+        context.insert(OneRepMax(date: today, exercise: "백스쿼트", load: "95kg", createdAt: today))
+        context.insert(OneRepMax(date: today, exercise: "백스쿼트 ", load: "100kg", createdAt: today.addingTimeInterval(1)))
+        context.insert(OneRepMax(date: yesterday, exercise: "백스쿼트", load: "110kg", createdAt: today.addingTimeInterval(2)))
+        context.insert(OneRepMax(date: yesterday, exercise: "데드리프트", load: "120kg"))
+        try context.save()
+
+        let groups = OneRepMax.groupedByExercise(try context.fetch(FetchDescriptor(sortBy: OneRepMax.listOrder)))
+        #expect(groups.map(\.exercise) == ["데드리프트", "백스쿼트"])
+        #expect(groups.last?.records.map(\.load) == ["100kg", "95kg", "110kg"])
+    }
+
+    @Test func 종목과_부하가_있어야_1RM을_저장할_수_있다() {
+        var draft = OneRepMaxDraft()
+        draft.exercise = "백스쿼트"
+        #expect(!draft.canSave)
+        draft.load = " "
+        #expect(!draft.canSave)
+        draft.load = "100kg"
+        #expect(draft.canSave)
+    }
+
+    @Test func 작성한_1RM을_기록에_그대로_옮긴다() {
+        var draft = OneRepMaxDraft()
+        draft.exercise = "백스쿼트"
+        draft.load = "100kg"
+
+        let record = OneRepMax(date: .distantPast, exercise: "", load: "")
+        draft.apply(to: record)
+        #expect(OneRepMaxDraft(record) == draft)
+    }
+
     @Test func 일지와_1RM에_작성_일시를_저장한다() throws {
         let context = try makeContext()
         let before = Date.now

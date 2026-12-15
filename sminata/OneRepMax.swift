@@ -15,6 +15,20 @@ final class OneRepMax {
     private(set) var createdAt: Date = Date.distantPast
     var sheetID: String?
 
+    /// 최신 달성일부터, 같은 날은 나중에 작성한 기록부터.
+    static let listOrder = [
+        SortDescriptor(\OneRepMax.storedDay, order: .reverse),
+        SortDescriptor(\OneRepMax.createdAt, order: .reverse),
+    ]
+
+    /// 종목별로 묶어 종목 이름순으로 정렬한다. 묶음 안에서는 받은 순서를 유지한다.
+    static func groupedByExercise(_ records: [OneRepMax]) -> [(exercise: String, records: [OneRepMax])] {
+        // 키보드 자동완성이 붙인 공백 때문에 같은 종목이 나뉘지 않게 한다.
+        Dictionary(grouping: records) { $0.exercise.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .sorted { $0.key.localizedStandardCompare($1.key) == .orderedAscending }
+            .map { (exercise: $0.key, records: $0.value) }
+    }
+
     /// 현재 시간대로 나타낸 달성일의 시작 시각.
     var date: Date {
         get { storedDay.localDay() }
