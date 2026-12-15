@@ -10,11 +10,12 @@ struct WorkoutListView: View {
 
     @Binding var selection: WorkoutLog.ID?
     @State private var isAdding = false
+    @State private var isExporting = false
     @State private var isDeleteFailed = false
 
     var body: some View {
         List(selection: $selection) {
-            ForEach(days, id: \.date) { day in
+            ForEach(WorkoutLog.groupedByDay(logs), id: \.date) { day in
                 Section {
                     ForEach(day.logs) { log in
                         WorkoutRow(log: log)
@@ -35,6 +36,12 @@ struct WorkoutListView: View {
             }
         }
         .toolbar {
+            ToolbarItem {
+                Button("내보내기", systemImage: "square.and.arrow.up") {
+                    isExporting = true
+                }
+                .disabled(logs.isEmpty)
+            }
             ToolbarItem(placement: .primaryAction) {
                 Button("기록 추가", systemImage: "plus") {
                     isAdding = true
@@ -44,13 +51,10 @@ struct WorkoutListView: View {
         .sheet(isPresented: $isAdding) {
             WorkoutEditorView()
         }
+        .sheet(isPresented: $isExporting) {
+            WorkoutExportView()
+        }
         .alert("삭제하지 못했습니다", isPresented: $isDeleteFailed) {}
-    }
-
-    private var days: [(date: Date, logs: [WorkoutLog])] {
-        Dictionary(grouping: logs, by: \.date)
-            .sorted { $0.key > $1.key }
-            .map { (date: $0.key, logs: $0.value) }
     }
 
     private func delete(_ targets: [WorkoutLog]) {
@@ -99,47 +103,5 @@ struct WorkoutSelectionView: View {
                 isDeleteFailed = true
             }
         }
-    }
-}
-
-private struct WorkoutRow: View {
-    let log: WorkoutLog
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.small) {
-            ViewThatFits(in: .horizontal) {
-                HStack {
-                    exercise
-                    Spacer()
-                    StatusBadge(status: log.status)
-                }
-                VStack(alignment: .leading, spacing: Spacing.small) {
-                    exercise
-                    StatusBadge(status: log.status)
-                }
-                // 긴 종목을 잘라내지 않고 줄을 바꾼다.
-                .fixedSize(horizontal: false, vertical: true)
-            }
-            if !summary.isEmpty {
-                Text(summary)
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
-            }
-        }
-    }
-
-    private var exercise: some View {
-        Text(log.exercise).font(.headline)
-    }
-
-    private var summary: String {
-        [
-            log.load,
-            log.reps.isEmpty ? "" : "횟수 \(log.reps)",
-            log.sets.isEmpty ? "" : "세트 \(log.sets)",
-            log.method,
-        ]
-        .filter { !$0.isEmpty }
-        .joined(separator: " · ")
     }
 }

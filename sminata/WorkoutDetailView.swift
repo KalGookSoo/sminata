@@ -53,6 +53,9 @@ struct WorkoutDetailView: View {
                 }
             }
             ToolbarItem {
+                WorkoutExportMenu(logs: [log])
+            }
+            ToolbarItem {
                 Button("복사해 새 기록 작성", systemImage: "plus.square.on.square") {
                     isCopying = true
                 }

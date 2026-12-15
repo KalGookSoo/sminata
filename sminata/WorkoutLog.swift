@@ -29,6 +29,13 @@ final class WorkoutLog {
         SortDescriptor(\WorkoutLog.exercise),
     ]
 
+    /// 운동일별로 묶어 최신 날짜부터 정렬한다. 묶음 안에서는 받은 순서를 유지한다.
+    static func groupedByDay(_ logs: [WorkoutLog]) -> [(date: Date, logs: [WorkoutLog])] {
+        Dictionary(grouping: logs, by: \.date)
+            .sorted { $0.key > $1.key }
+            .map { (date: $0.key, logs: $0.value) }
+    }
+
     /// 현재 시간대로 나타낸 운동일의 시작 시각.
     var date: Date {
         get { storedDay.localDay() }
@@ -42,6 +49,9 @@ final class WorkoutLog {
 
     /// CSV의 식별자. 앱에서 만든 기록은 시트 식별자가 없으므로 `id`를 쓴다.
     var csvID: String { sheetID ?? id.uuidString }
+
+    /// 운동계획 파일의 식별자. 받은 계획은 파일에 있던 값을, 앱에서 만든 기록은 `id`를 쓴다.
+    var planID: String { shareID ?? id.uuidString }
 
     init(
         date: Date,

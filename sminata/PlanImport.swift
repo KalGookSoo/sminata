@@ -1,0 +1,68 @@
+//
+
+import Foundation
+import SwiftData
+
+/// 받은 운동계획을 추가하기 전의 상태. `save(in:)`을 부르기 전에는 아무것도 저장하지 않는다.
+struct PlanImport: Identifiable {
+    struct Item: Identifiable {
+        let plan: PlanFile.Plan
+        /// 시작일에 맞춰 옮긴 운동일.
+        let date: Date
+        let isSkipped: Bool
+
+        var id: String { plan.id }
+    }
+
+    let id = UUID()
+    private let file: PlanFile
+    private let firstDay: Date
+    private let existingIDs: Set<String>
+
+    /// 첫 운동일이 될 날짜. 기본값은 파일의 첫 운동일이다.
+    var startDate: Date
+
+    init(file: PlanFile, context: ModelContext) throws {
+        self.file = file
+        firstDay = file.plans.compactMap(\.storedDay).min()!
+        existingIDs = Set(try context.fetch(FetchDescriptor<WorkoutLog>()).map(\.planID))
+        startDate = firstDay.localDay()
+    }
+
+    /// 운동일 사이의 간격을 유지한 채 시작일에 맞춰 옮긴 계획.
+    var items: [Item] {
+        // UTC 자정끼리 더하고 빼므로 서머 타임의 영향을 받지 않는다.
+        let offset = startDate.storedDay().timeIntervalSince(firstDay)
+        return file.plans.map { plan in
+            Item(
+                plan: plan,
+                date: plan.storedDay!.addingTimeInterval(offset).localDay(),
+                isSkipped: existingIDs.contains(plan.id)
+            )
+        }
+    }
+
+    func save(in context: ModelContext) throws {
+        // 같은 날의 계획이 파일의 순서대로 정렬되도록 작성 일시를 조금씩 늦춘다.
+        let now = Date.now
+        for (index, item) in items.enumerated() where !item.isSkipped {
+            context.insert(WorkoutLog(
+                date: item.date,
+                exercise: item.plan.exercise,
+                load: item.plan.load,
+                reps: item.plan.reps,
+                sets: item.plan.sets,
+                method: item.plan.method,
+                plan: item.plan.plan,
+                shareID: item.plan.id,
+                createdAt: now.addingTimeInterval(Double(index) / 1000)
+            ))
+        }
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            throw error
+        }
+    }
+}

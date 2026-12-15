@@ -1,0 +1,103 @@
+//
+
+import CoreTransferable
+import Foundation
+import UniformTypeIdentifiers
+
+nonisolated extension UTType {
+    static let sminataPlan = UTType(exportedAs: "kr.me.seesaw.sminata.plan")
+}
+
+/// 다른 사람과 주고받는 운동계획 파일. 결과, 상태, 1RM 기록, 보낸 사람의 정보는 넣지 않는다.
+nonisolated struct PlanFile: Codable, Equatable {
+    struct Plan: Codable, Equatable, Identifiable {
+        /// 같은 계획을 두 번 추가하지 않도록 비교하는 임의의 값.
+        let id: String
+        /// `2026-01-05` 형식의 운동일.
+        let date: String
+        let exercise: String
+        let load: String
+        let reps: String
+        let sets: String
+        let method: String
+        let plan: String
+    }
+
+    enum FileError: LocalizedError {
+        case damaged
+        case unsupportedVersion
+
+        var errorDescription: String? {
+            switch self {
+            case .damaged: "파일이 손상되었거나 운동계획 파일이 아닙니다."
+            case .unsupportedVersion: "지원하지 않는 버전의 파일입니다. 앱을 최신 버전으로 업데이트한 뒤 다시 여세요."
+            }
+        }
+    }
+
+    private struct Version: Decodable {
+        let version: Int
+    }
+
+    private static let currentVersion = 1
+    fileprivate static let dayFormat = Date.ISO8601FormatStyle().year().month().day()
+
+    let version: Int
+    let plans: [Plan]
+
+    /// 운동일과 작성한 순서대로 넣는다. 여러 기기에서 같은 파일을 추가해 식별자가 겹치는 기록은 하나만 넣는다.
+    @MainActor init(logs: [WorkoutLog]) {
+        version = Self.currentVersion
+        var ids: Set<String> = []
+        plans = logs
+            .sorted { ($0.storedDay, $0.createdAt) < ($1.storedDay, $1.createdAt) }
+            .filter { ids.insert($0.planID).inserted }
+            .map { log in
+                Plan(
+                    id: log.planID,
+                    date: log.storedDay.formatted(Self.dayFormat),
+                    exercise: log.exercise,
+                    load: log.load,
+                    reps: log.reps,
+                    sets: log.sets,
+                    method: log.method,
+                    plan: log.plan
+                )
+            }
+    }
+
+    init(data: Data) throws {
+        let decoder = JSONDecoder()
+        guard let version = try? decoder.decode(Version.self, from: data).version else { throw FileError.damaged }
+        guard version == Self.currentVersion else { throw FileError.unsupportedVersion }
+        guard let file = try? decoder.decode(Self.self, from: data),
+              !file.plans.isEmpty,
+              Set(file.plans.map(\.id)).count == file.plans.count,
+              file.plans.allSatisfy({ plan in
+                  !plan.id.isEmpty
+                      && !plan.exercise.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                      && plan.storedDay != nil
+              })
+        else { throw FileError.damaged }
+        self = file
+    }
+
+    func encoded() throws -> Data {
+        try JSONEncoder().encode(self)
+    }
+}
+
+nonisolated extension PlanFile.Plan {
+    /// 운동일의 UTC 자정. 없는 날짜이면 `nil`이다.
+    var storedDay: Date? {
+        guard let day = try? PlanFile.dayFormat.parse(date), day.formatted(PlanFile.dayFormat) == date else { return nil }
+        return day
+    }
+}
+
+nonisolated extension PlanFile: Transferable {
+    static var transferRepresentation: some TransferRepresentation {
+        DataRepresentation(exportedContentType: .sminataPlan) { try $0.encoded() }
+            .suggestedFileName("운동계획.sminata")
+    }
+}

@@ -39,7 +39,41 @@ struct ContentView: View {
     @State private var selectedLog: WorkoutLog.ID?
     @State private var selectedExercise: String?
 
+    @Environment(\.modelContext) private var modelContext
+    @State private var planImport: PlanImport?
+    @State private var planError: String?
+
     var body: some View {
+        navigation
+            .onOpenURL(perform: openPlan)
+#if os(macOS)
+            // 파일을 열 때마다 새 창이 생기지 않게 한다.
+            .handlesExternalEvents(preferring: ["*"], allowing: ["*"])
+#endif
+            .sheet(item: $planImport) { planImport in
+                PlanImportView(planImport: planImport)
+            }
+            .alert(
+                "운동계획을 열지 못했습니다",
+                isPresented: Binding { planError != nil } set: { if !$0 { planError = nil } },
+                presenting: planError
+            ) { _ in
+            } message: { message in
+                Text(message)
+            }
+    }
+
+    private func openPlan(_ url: URL) {
+        do {
+            let file = try PlanFile(data: try Data(securityScoped: url))
+            planImport = try PlanImport(file: file, context: modelContext)
+        } catch {
+            planError = error.localizedDescription
+        }
+    }
+
+    @ViewBuilder
+    private var navigation: some View {
         if horizontalSizeClass == .compact {
             TabView(selection: $screen) {
                 ForEach(Screen.allCases, id: \.self) { screen in
