@@ -117,6 +117,8 @@ private struct WorkoutRow: View {
                     exercise
                     StatusBadge(status: log.status)
                 }
+                // 긴 종목을 잘라내지 않고 줄을 바꾼다.
+                .fixedSize(horizontal: false, vertical: true)
             }
             if !summary.isEmpty {
                 Text(summary)
