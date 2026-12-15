@@ -4,125 +4,78 @@ import SwiftUI
 import SwiftData
 
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query(sort: WorkoutLog.listOrder)
-    private var logs: [WorkoutLog]
+    private enum Screen: CaseIterable {
+        case workouts
+        case oneRepMax
 
-    @State private var selection: WorkoutLog.ID?
-    @State private var isAdding = false
-    @State private var isDeleteFailed = false
+        var title: String {
+            switch self {
+            case .workouts: "기록"
+            case .oneRepMax: "1RM"
+            }
+        }
+
+        var systemImage: String {
+            switch self {
+            case .workouts: "list.bullet"
+            case .oneRepMax: "trophy"
+            }
+        }
+    }
+
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    // 화면 폭이 바뀌어 탭과 사이드바가 서로 바뀌어도 선택을 유지하도록 여기에 둔다.
+    @State private var screen: Screen? = .workouts
+    @State private var selectedLog: WorkoutLog.ID?
+    @State private var selectedExercise: String?
 
     var body: some View {
-        NavigationSplitView {
-            List(selection: $selection) {
-                ForEach(days, id: \.date) { day in
-                    Section {
-                        ForEach(day.logs) { log in
-                            WorkoutRow(log: log)
+        if horizontalSizeClass == .compact {
+            TabView(selection: $screen) {
+                ForEach(Screen.allCases, id: \.self) { screen in
+                    Tab(screen.title, systemImage: screen.systemImage, value: Screen?.some(screen)) {
+                        NavigationSplitView {
+                            list(for: screen)
+                        } detail: {
+                            detail(for: screen)
                         }
-                        .onDelete { offsets in
-                            delete(offsets.map { day.logs[$0] })
-                        }
-                    } header: {
-                        Text(day.date, format: .dateTime.year().month().day().weekday())
-                            .monospacedDigit()
                     }
                 }
             }
-            .navigationTitle("기록")
-            .navigationSplitViewColumnWidth(min: 240, ideal: 320)
-            .overlay {
-                if logs.isEmpty {
-                    ContentUnavailableView("기록이 없습니다", systemImage: "square.and.pencil")
+        } else {
+            NavigationSplitView {
+                List(Screen.allCases, id: \.self, selection: $screen) { screen in
+                    Label(screen.title, systemImage: screen.systemImage)
                 }
-            }
-            .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    Button("기록 추가", systemImage: "plus") {
-                        isAdding = true
-                    }
-                }
-            }
-        } detail: {
-            // 다른 기기에서 삭제된 기록을 참조하지 않도록 목록에서 다시 찾는다.
-            if let log = logs.first(where: { $0.id == selection }) {
-                NavigationStack {
-                    WorkoutDetailView(log: log) { delete([log]) }
-                }
-                .id(log.id)
-            } else {
-                ContentUnavailableView("기록을 선택하세요", systemImage: "list.bullet")
-            }
-        }
-        .sheet(isPresented: $isAdding) {
-            WorkoutEditorView()
-        }
-        .alert("삭제하지 못했습니다", isPresented: $isDeleteFailed) {}
-    }
-
-    private var days: [(date: Date, logs: [WorkoutLog])] {
-        Dictionary(grouping: logs, by: \.date)
-            .sorted { $0.key > $1.key }
-            .map { (date: $0.key, logs: $0.value) }
-    }
-
-    private func delete(_ targets: [WorkoutLog]) {
-        if targets.contains(where: { $0.id == selection }) {
-            selection = nil
-        }
-        withAnimation {
-            targets.forEach(modelContext.delete)
-            do {
-                try modelContext.save()
-            } catch {
-                modelContext.rollback()
-                isDeleteFailed = true
-            }
-        }
-    }
-}
-
-private struct WorkoutRow: View {
-    let log: WorkoutLog
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.small) {
-            ViewThatFits(in: .horizontal) {
-                HStack {
-                    exercise
-                    Spacer()
-                    StatusBadge(status: log.status)
-                }
-                VStack(alignment: .leading, spacing: Spacing.small) {
-                    exercise
-                    StatusBadge(status: log.status)
-                }
-            }
-            if !summary.isEmpty {
-                Text(summary)
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
+                .navigationSplitViewColumnWidth(min: 140, ideal: 180)
+            } content: {
+                list(for: screen ?? .workouts)
+                    .navigationSplitViewColumnWidth(min: 240, ideal: 320)
+            } detail: {
+                detail(for: screen ?? .workouts)
             }
         }
     }
 
-    private var exercise: some View {
-        Text(log.exercise).font(.headline)
+    @ViewBuilder
+    private func list(for screen: Screen) -> some View {
+        switch screen {
+        case .workouts: WorkoutListView(selection: $selectedLog)
+        case .oneRepMax: OneRepMaxListView(selection: $selectedExercise)
+        }
     }
 
-    private var summary: String {
-        [
-            log.load,
-            log.reps.isEmpty ? "" : "횟수 \(log.reps)",
-            log.sets.isEmpty ? "" : "세트 \(log.sets)",
-            log.method,
-        ]
-        .filter { !$0.isEmpty }
-        .joined(separator: " · ")
+    @ViewBuilder
+    private func detail(for screen: Screen) -> some View {
+        switch screen {
+        case .workouts: WorkoutSelectionView(selection: $selectedLog)
+        case .oneRepMax: OneRepMaxSelectionView(selection: selectedExercise)
+        }
     }
 }
 
 #Preview {
     ContentView()
-        .modelContainer(for: WorkoutLog.self, inMemory: true)
+        .modelContainer(for: [WorkoutLog.self, OneRepMax.self], inMemory: true)
 }
