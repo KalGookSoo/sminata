@@ -5,7 +5,24 @@ import SwiftData
 
 @main
 struct sminataApp: App {
-    var sharedModelContainer: ModelContainer = {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+        .modelContainer(.shared)
+#if os(macOS)
+        Settings {
+            SettingsView()
+                .frame(width: 420)
+        }
+        .modelContainer(.shared)
+#endif
+    }
+}
+
+extension ModelContainer {
+    /// 앱 화면과 단축어가 함께 쓰는 저장소.
+    static let shared: ModelContainer = {
         let schema = Schema([
             WorkoutLog.self,
             OneRepMax.self,
@@ -18,18 +35,4 @@ struct sminataApp: App {
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()
-
-    var body: some Scene {
-        WindowGroup {
-            ContentView()
-        }
-        .modelContainer(sharedModelContainer)
-#if os(macOS)
-        Settings {
-            SettingsView()
-                .frame(width: 420)
-        }
-        .modelContainer(sharedModelContainer)
-#endif
-    }
 }

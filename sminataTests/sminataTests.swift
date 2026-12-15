@@ -172,6 +172,29 @@ struct sminataTests {
         #expect(try context.fetchCount(FetchDescriptor<OneRepMax>()) == 0)
     }
 
+    @Test func 한_운동일의_기록을_작성한_순서로_찾는다() throws {
+        let context = try makeContext()
+        let today = Calendar.current.startOfDay(for: .now)
+        context.insert(WorkoutLog(date: today, exercise: "둘째", createdAt: today.addingTimeInterval(2)))
+        context.insert(WorkoutLog(date: today, exercise: "첫째", createdAt: today.addingTimeInterval(1)))
+        context.insert(WorkoutLog(date: today.addingTimeInterval(-1), exercise: "어제"))
+        try context.save()
+
+        #expect(try context.workouts(on: today.addingTimeInterval(3600)).map(\.exercise) == ["첫째", "둘째"])
+        #expect(try context.workouts(on: today.addingTimeInterval(-10 * 86400)).isEmpty)
+    }
+
+    @Test func 종목의_최신_1RM을_찾는다() throws {
+        let context = try makeContext()
+        context.insert(OneRepMax(date: .now, exercise: "Back Squat ", load: "100kg"))
+        context.insert(OneRepMax(date: .now.addingTimeInterval(-86400), exercise: "back squat", load: "110kg"))
+        context.insert(OneRepMax(date: .now, exercise: "데드리프트", load: "120kg"))
+        try context.save()
+
+        #expect(try context.latestOneRepMax(of: " back squat")?.load == "100kg")
+        #expect(try context.latestOneRepMax(of: "스쿼트") == nil)
+    }
+
     @Test(arguments: ["Pacific/Kiritimati", "America/Los_Angeles", "Pacific/Pago_Pago", "UTC"])
     func 시간대를_바꿔도_날짜가_밀리지_않는다(identifier: String) throws {
         var seoul = Calendar(identifier: .gregorian)
