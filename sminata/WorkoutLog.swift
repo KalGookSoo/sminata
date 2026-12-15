@@ -40,6 +40,9 @@ final class WorkoutLog {
         set { statusRawValue = newValue.rawValue }
     }
 
+    /// CSV의 식별자. 앱에서 만든 기록은 시트 식별자가 없으므로 `id`를 쓴다.
+    var csvID: String { sheetID ?? id.uuidString }
+
     init(
         date: Date,
         exercise: String,

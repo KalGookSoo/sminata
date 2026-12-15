@@ -1,0 +1,59 @@
+//
+
+import Foundation
+
+enum CSV {
+    struct UnclosedQuoteError: Error {}
+
+    /// 쉼표로 나눈 텍스트를 행과 칸으로 나눈다. 따옴표로 감싼 칸의 쉼표, 따옴표, 줄바꿈은 그대로 둔다.
+    static func parse(_ text: String) throws -> [[String]] {
+        var rows: [[String]] = []
+        var row: [String] = []
+        var field = String.UnicodeScalarView()
+        var isQuoted = false
+        let scalars = Array(text.unicodeScalars)
+        var index = 0
+
+        func endField() {
+            row.append(String(field))
+            field = String.UnicodeScalarView()
+        }
+        func endRow() {
+            endField()
+            rows.append(row)
+            row = []
+        }
+
+        while index < scalars.count {
+            let scalar = scalars[index]
+            let next = index + 1 < scalars.count ? scalars[index + 1] : nil
+            index += 1
+
+            if isQuoted {
+                if scalar != "\"" {
+                    field.append(scalar)
+                } else if next == "\"" {
+                    field.append(scalar)
+                    index += 1
+                } else {
+                    isQuoted = false
+                }
+                continue
+            }
+            switch scalar {
+            case "\"" where field.isEmpty:
+                isQuoted = true
+            case ",":
+                endField()
+            case "\r", "\n":
+                if scalar == "\r", next == "\n" { index += 1 }
+                endRow()
+            default:
+                field.append(scalar)
+            }
+        }
+        if isQuoted { throw UnclosedQuoteError() }
+        if !row.isEmpty || !field.isEmpty { endRow() }
+        return rows
+    }
+}

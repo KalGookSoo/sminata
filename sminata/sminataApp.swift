@@ -24,5 +24,12 @@ struct sminataApp: App {
             ContentView()
         }
         .modelContainer(sharedModelContainer)
+#if os(macOS)
+        Settings {
+            SettingsView()
+                .frame(width: 420)
+        }
+        .modelContainer(sharedModelContainer)
+#endif
     }
 }
