@@ -5,19 +5,22 @@ import SwiftData
 
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
+    @Query(sort: \WorkoutLog.storedDay, order: .reverse) private var logs: [WorkoutLog]
 
     var body: some View {
         NavigationViewWrapper {
             List {
-                ForEach(items) { item in
+                ForEach(logs) { log in
                     NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
+                        Text(log.exercise)
                     } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
+                        LabeledContent(log.exercise) {
+                            Text(log.date, format: .dateTime.year().month().day())
+                                .monospacedDigit()
+                        }
                     }
                 }
-                .onDelete(perform: deleteItems)
+                .onDelete(perform: deleteLogs)
             }
 #if os(macOS)
             .navigationSplitViewColumnWidth(min: 180, ideal: 200)
@@ -29,25 +32,24 @@ struct ContentView: View {
                 }
 #endif
                 ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
+                    Button(action: addLog) {
+                        Label("기록 추가", systemImage: "plus")
                     }
                 }
             }
         }
     }
 
-    private func addItem() {
+    private func addLog() {
         withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
+            modelContext.insert(WorkoutLog(date: .now, exercise: "새 운동"))
         }
     }
 
-    private func deleteItems(offsets: IndexSet) {
+    private func deleteLogs(offsets: IndexSet) {
         withAnimation {
             for index in offsets {
-                modelContext.delete(items[index])
+                modelContext.delete(logs[index])
             }
         }
     }
@@ -61,7 +63,7 @@ fileprivate struct NavigationViewWrapper<Content: View>: View {
         NavigationSplitView {
             content()
         } detail: {
-            Text("Select an item")
+            Text("기록을 선택하세요")
         }
 #else
         NavigationStack {
@@ -73,5 +75,5 @@ fileprivate struct NavigationViewWrapper<Content: View>: View {
 
 #Preview {
     ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
+        .modelContainer(for: WorkoutLog.self, inMemory: true)
 }

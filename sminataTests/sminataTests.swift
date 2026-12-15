@@ -1,13 +1,74 @@
 //
 
+import Foundation
+import SwiftData
 import Testing
+@testable import sminata
 
+@MainActor
 struct sminataTests {
 
-    @Test func example() async throws {
-        // Write your test here and use APIs like `#expect(...)` to check expected conditions.
-        // Swift Testing Documentation
-        // https://developer.apple.com/documentation/testing
+    private func makeContext() throws -> ModelContext {
+        let configuration = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+        return ModelContext(try ModelContainer(for: WorkoutLog.self, OneRepMax.self, configurations: configuration))
+    }
+
+    @Test func 일지는_입력한_텍스트를_그대로_저장하고_기본_상태는_예정이다() throws {
+        let context = try makeContext()
+        context.insert(WorkoutLog(date: .now, exercise: "백스쿼트", load: "60kg~", reps: "5+", sets: "5", method: "E2MOM"))
+        try context.save()
+
+        let log = try #require(try ModelContext(context.container).fetch(FetchDescriptor<WorkoutLog>()).first)
+        #expect(log.exercise == "백스쿼트")
+        #expect(log.load == "60kg~")
+        #expect(log.reps == "5+")
+        #expect(log.method == "E2MOM")
+        #expect(log.status == .planned)
+        #expect(log.date == Calendar.current.startOfDay(for: .now))
+    }
+
+    @Test func 결과와_상태를_바꿔도_계획은_그대로다() throws {
+        let context = try makeContext()
+        let log = WorkoutLog(date: .now, exercise: "백스쿼트", plan: "같은 속도 유지")
+        context.insert(log)
+        log.result = "마지막 세트 4회"
+        log.status = .failure
+        try context.save()
+
+        let saved = try #require(try ModelContext(context.container).fetch(FetchDescriptor<WorkoutLog>()).first)
+        #expect(saved.plan == "같은 속도 유지")
+        #expect(saved.result == "마지막 세트 4회")
+        #expect(saved.status == .failure)
+    }
+
+    @Test func 일지와_1RM을_삭제한다() throws {
+        let context = try makeContext()
+        let log = WorkoutLog(date: .now, exercise: "백스쿼트")
+        let record = OneRepMax(date: .now, exercise: "백스쿼트", load: "100kg")
+        context.insert(log)
+        context.insert(record)
+        try context.save()
+        #expect(try context.fetchCount(FetchDescriptor<OneRepMax>()) == 1)
+
+        context.delete(log)
+        context.delete(record)
+        try context.save()
+        #expect(try context.fetchCount(FetchDescriptor<WorkoutLog>()) == 0)
+        #expect(try context.fetchCount(FetchDescriptor<OneRepMax>()) == 0)
+    }
+
+    @Test(arguments: ["Pacific/Kiritimati", "America/Los_Angeles", "Pacific/Pago_Pago", "UTC"])
+    func 시간대를_바꿔도_날짜가_밀리지_않는다(identifier: String) throws {
+        var seoul = Calendar(identifier: .gregorian)
+        seoul.timeZone = try #require(TimeZone(identifier: "Asia/Seoul"))
+        var other = Calendar(identifier: .gregorian)
+        other.timeZone = try #require(TimeZone(identifier: identifier))
+
+        for hour in [0, 23] {
+            let entered = try #require(seoul.date(from: DateComponents(year: 2026, month: 1, day: 5, hour: hour)))
+            let shown = entered.storedDay(in: seoul.timeZone).localDay(in: other.timeZone)
+            #expect(other.dateComponents([.year, .month, .day], from: shown) == DateComponents(year: 2026, month: 1, day: 5))
+        }
     }
 
 }

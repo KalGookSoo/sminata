@@ -1,0 +1,28 @@
+//
+
+import Foundation
+import SwiftData
+
+// CloudKit 동기화를 위해 고유값 제약을 쓰지 않고 모든 속성에 기본값을 둔다.
+@Model
+final class OneRepMax {
+    var id: UUID = UUID()
+    var exercise: String = ""
+    var load: String = ""
+    /// 달성일의 UTC 자정. 정렬과 조회에만 쓰고, 화면에는 `date`를 쓴다.
+    private(set) var storedDay: Date = Date.distantPast
+    var sheetID: String?
+
+    /// 현재 시간대로 나타낸 달성일의 시작 시각.
+    var date: Date {
+        get { storedDay.localDay() }
+        set { storedDay = newValue.storedDay() }
+    }
+
+    init(date: Date, exercise: String, load: String, sheetID: String? = nil) {
+        self.storedDay = date.storedDay()
+        self.exercise = exercise
+        self.load = load
+        self.sheetID = sheetID
+    }
+}
