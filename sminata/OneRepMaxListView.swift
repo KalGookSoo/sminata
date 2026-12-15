@@ -9,6 +9,7 @@ struct OneRepMaxListView: View {
 
     @Binding var selection: String?
     @State private var isAdding = false
+    @State private var isSharing = false
 
     var body: some View {
         let groups = OneRepMax.groupedByExercise(records)
@@ -24,6 +25,12 @@ struct OneRepMaxListView: View {
             }
         }
         .toolbar {
+            ToolbarItem {
+                Button("공유", systemImage: "square.and.arrow.up") {
+                    isSharing = true
+                }
+                .disabled(groups.isEmpty)
+            }
             ToolbarItem(placement: .primaryAction) {
                 Button("1RM 추가", systemImage: "plus") {
                     isAdding = true
@@ -38,6 +45,9 @@ struct OneRepMaxListView: View {
         }
         .sheet(isPresented: $isAdding) {
             OneRepMaxEditorView()
+        }
+        .sheet(isPresented: $isSharing) {
+            OneRepMaxShareView()
         }
     }
 }

@@ -56,4 +56,14 @@ enum CSV {
         if !row.isEmpty || !field.isEmpty { endRow() }
         return rows
     }
+
+    /// `parse(_:)`로 다시 읽을 수 있는 텍스트를 만든다.
+    static func text(from rows: [[String]]) -> String {
+        rows.map { $0.map { escaped($0) }.joined(separator: ",") + "\r\n" }.joined()
+    }
+
+    private static func escaped(_ field: String) -> String {
+        guard field.unicodeScalars.contains(where: { ",\"\r\n".unicodeScalars.contains($0) }) else { return field }
+        return "\"\(field.replacingOccurrences(of: "\"", with: "\"\""))\""
+    }
 }

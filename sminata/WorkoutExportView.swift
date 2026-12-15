@@ -62,6 +62,7 @@ struct WorkoutExportMenu: View {
                     eventKitTarget = target
                 }
             }
+            ShareLink("텍스트 공유", item: WorkoutLog.shareText(of: logs))
             Button("운동계획 보내기", systemImage: "doc") {
                 isSharingPlan = true
             }
