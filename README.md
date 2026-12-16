@@ -1,96 +1,122 @@
-# Sminata
+<p align="center">
+  <img src="sminata/Assets.xcassets/AppIcon.appiconset/AppIcon-mac-256.png" width="128" alt="Sminata 앱 아이콘">
+</p>
 
-운동 계획과 결과를 텍스트로 자유롭게 기록하고, 캘린더, 미리 알림, 건강 등 Apple 앱으로 내보내는 운동일지 앱입니다. iPhone, iPad, Mac을 지원합니다.
+<h1 align="center">Sminata</h1>
 
-> App Store 출시를 준비하고 있습니다.
+<p align="center">
+  <b>쓰던 방식 그대로 적는 운동일지</b><br>
+  iPhone · iPad · Mac
+</p>
 
-## 설계 원칙
+<p align="center">App Store 출시를 준비하고 있습니다.</p>
 
-- **텍스트로 기록한다.** 종목, 부하, 횟수, 세트 수, 운동 방식은 입력한 그대로 저장합니다. 성장 그래프와 퍼센트 표처럼 계산이 필요할 때만 `100kg`, `225lb` 같은 부하를 무게로 읽고, 읽을 수 없는 값은 추측하지 않고 뺍니다. 단위 없이 숫자만 적으면 단위가 빠졌다고 알려 줍니다.
-- **계획과 결과를 나눈다.** 한 일정 안에서 운동 전의 계획과 운동 후의 결과를 따로 적습니다.
-- **앱이 원본이다.** 내보내기는 앱에서 다른 앱으로 가는 단방향입니다.
+오늘 할 운동과 해낸 결과를 한곳에 적으세요. 종목, 부하, 횟수를 쓰던 방식 그대로 텍스트로 기록하고, 캘린더와 성장 그래프로 돌아봅니다. 회원가입 없이 iPhone, iPad, Mac에서 이어집니다.
 
-## 데이터
+## 스크린샷
 
-### 운동일지
+### iPhone
 
-| 항목 | 타입 | 예시 |
-| --- | --- | --- |
-| 운동일 | 날짜 | 2026. 1. 5 |
-| 종목 | 텍스트 | 백스쿼트 |
-| 부하 | 텍스트 | 60kg |
-| 횟수 | 텍스트 | 5 |
-| 세트 수 | 텍스트 | 5 |
-| 운동 방식 | 텍스트 | E2MOM |
-| 계획 | 텍스트 | 모든 세트 같은 속도 유지 |
-| 결과 | 텍스트 | 마지막 세트 4회 |
-| 성공 여부 | 성공 / 실패 / 건너뜀, 비워 둘 수 있음 | 실패 |
-| 작성 일시 | 날짜와 시각 | 2026. 1. 5 09:30 |
+<p>
+  <a href="docs/appstore/screenshots/iphone-6.9/01-list.png"><img src="docs/appstore/screenshots/iphone-6.9/01-list.png" width="120" alt="일정 목록"></a>
+  <a href="docs/appstore/screenshots/iphone-6.9/02-calendar.png"><img src="docs/appstore/screenshots/iphone-6.9/02-calendar.png" width="120" alt="캘린더"></a>
+  <a href="docs/appstore/screenshots/iphone-6.9/03-result.png"><img src="docs/appstore/screenshots/iphone-6.9/03-result.png" width="120" alt="결과 입력"></a>
+  <a href="docs/appstore/screenshots/iphone-6.9/04-growth.png"><img src="docs/appstore/screenshots/iphone-6.9/04-growth.png" width="120" alt="성장 그래프"></a>
+  <a href="docs/appstore/screenshots/iphone-6.9/05-percentage.png"><img src="docs/appstore/screenshots/iphone-6.9/05-percentage.png" width="120" alt="퍼센트 계산기"></a>
+  <a href="docs/appstore/screenshots/iphone-6.9/06-pr-card.png"><img src="docs/appstore/screenshots/iphone-6.9/06-pr-card.png" width="120" alt="PR 카드"></a>
+  <a href="docs/appstore/screenshots/iphone-6.9/07-program.png"><img src="docs/appstore/screenshots/iphone-6.9/07-program.png" width="120" alt="프로그램 추가"></a>
+</p>
 
-종목과 운동일만 필수입니다. 작성 일시는 앱이 자동으로 저장하며, 같은 날의 일정을 작성한 순서로 정렬할 때 씁니다.
+### iPad
 
-상태는 입력한 내용과 운동일로 판단합니다.
+<p>
+  <a href="docs/appstore/screenshots/ipad-13/01-detail.png"><img src="docs/appstore/screenshots/ipad-13/01-detail.png" width="150" alt="일정 상세"></a>
+  <a href="docs/appstore/screenshots/ipad-13/02-calendar.png"><img src="docs/appstore/screenshots/ipad-13/02-calendar.png" width="150" alt="캘린더"></a>
+  <a href="docs/appstore/screenshots/ipad-13/03-growth.png"><img src="docs/appstore/screenshots/ipad-13/03-growth.png" width="150" alt="성장 그래프"></a>
+  <a href="docs/appstore/screenshots/ipad-13/04-percentage.png"><img src="docs/appstore/screenshots/ipad-13/04-percentage.png" width="150" alt="퍼센트 계산기"></a>
+  <a href="docs/appstore/screenshots/ipad-13/05-pr-card.png"><img src="docs/appstore/screenshots/ipad-13/05-pr-card.png" width="150" alt="PR 카드"></a>
+  <a href="docs/appstore/screenshots/ipad-13/06-program.png"><img src="docs/appstore/screenshots/ipad-13/06-program.png" width="150" alt="프로그램 추가"></a>
+</p>
 
-| 조건 | 상태 |
+### Mac
+
+<p>
+  <a href="docs/appstore/screenshots/mac/01-calendar.png"><img src="docs/appstore/screenshots/mac/01-calendar.png" width="210" alt="캘린더"></a>
+  <a href="docs/appstore/screenshots/mac/02-detail.png"><img src="docs/appstore/screenshots/mac/02-detail.png" width="210" alt="일정 상세"></a>
+  <a href="docs/appstore/screenshots/mac/03-growth.png"><img src="docs/appstore/screenshots/mac/03-growth.png" width="210" alt="성장 그래프"></a>
+  <a href="docs/appstore/screenshots/mac/04-percentage.png"><img src="docs/appstore/screenshots/mac/04-percentage.png" width="210" alt="퍼센트 계산기"></a>
+</p>
+
+<sub>화면 속 기록은 예시입니다.</sub>
+
+## 소개
+
+Sminata는 운동 계획과 결과를 텍스트로 자유롭게 적는 운동일지입니다.
+
+"60kg", "맨몸", "E2MOM"처럼 평소 쓰던 표현을 그대로 저장합니다. 정해진 종목 목록이나 단위에 맞출 필요가 없습니다.
+
+### 계획과 결과를 나란히
+
+- 운동 전에 종목, 부하, 횟수, 세트 수, 운동 방식, 계획을 적습니다.
+- 운동 후에 계획을 보면서 결과와 성공 여부를 남깁니다.
+- 오늘 예정된 운동을 목록 맨 위에 모아 보여 줍니다.
+- 하지 못한 운동은 오늘로 옮기거나 건너뛸 수 있습니다.
+
+### 빠른 입력
+
+- 이전에 쓴 종목과 운동 방식을 제안합니다.
+- 지난 일정을 복사해 새 일정을 만듭니다.
+
+### 캘린더
+
+- 날짜별로 예정, 성공, 실패와 1RM 달성일을 확인합니다.
+- Mac에서는 넓은 월간 캘린더에 종목과 부하까지 표시합니다.
+
+### 1RM과 성장
+
+- 종목별 1RM이 어떻게 늘었는지 그래프로 확인합니다.
+- 최신 1RM의 50%부터 100%까지 무게를 표로 봅니다.
+- 1RM 기록을 PR 카드 이미지로 만들어 공유합니다.
+
+### 무게 계산
+
+- 1RM의 원하는 퍼센트 무게를 바로 계산합니다.
+- kg과 lb 눈금을 맞댄 자를 밀어 단위를 바꿉니다.
+
+### 위젯
+
+- 홈 화면에서 오늘 일정과 종목별 최신 1RM을 봅니다.
+- iPhone과 iPad 잠금 화면에서 다음 일정을 확인합니다.
+
+### Apple 앱과 함께
+
+- 일정을 캘린더와 미리 알림으로 내보냅니다.
+- iPhone과 iPad에서 하루의 운동을 건강 앱에 근력 강화 운동으로 저장합니다.
+- 단축어와 Siri로 일정을 추가하고 최신 1RM을 확인합니다.
+- 원하면 예정일 아침에 알림을 받습니다.
+
+### 프로그램과 계획 공유
+
+- 준비된 운동 프로그램을 골라 원하는 시작일부터 내 일정에 추가합니다.
+- 운동계획을 파일로 보내고, 받은 계획을 원하는 시작일에 맞춰 내 일정에 추가합니다.
+- 결과와 1RM 기록은 계획 파일에 들어가지 않습니다.
+
+### 내 기록은 내 것
+
+- 회원가입, 광고, 분석 도구가 없습니다.
+- 기록은 기기와 내 iCloud에만 저장되며 개발자는 볼 수 없습니다.
+- 전체 기록을 CSV로 내보내고 다시 가져올 수 있습니다.
+
+기기 간 동기화에는 iCloud 로그인이 필요합니다. 건강 앱으로 내보내기는 Mac에서 지원하지 않습니다.
+
+## 정보
+
+| 항목 | 내용 |
 | --- | --- |
-| 성공 여부가 있다 | 성공, 실패, 건너뜀 |
-| 성공 여부는 없고 결과가 있다 | 완료 |
-| 둘 다 없고 운동일이 오늘이거나 이후다 | 예정 |
-| 둘 다 없고 운동일이 지났다 | 미수행 |
-
-### 1RM 기록
-
-| 항목 | 타입 | 예시 |
-| --- | --- | --- |
-| 종목 | 텍스트 | 백스쿼트 |
-| 부하 | 텍스트 | 100kg |
-| 달성일 | 날짜 | 2026. 1. 5 |
-| 작성 일시 | 날짜와 시각 | 2026. 1. 5 09:30 |
-
-일지와 따로 관리하며, 새 기록을 추가해도 이전 기록이 남습니다.
-
-## 기능
-
-완료 조건을 포함한 자세한 명세는 각 이슈에 있습니다.
-
-| 기능 | 내용 | 이슈 |
-| --- | --- | --- |
-| 저장과 동기화 | SwiftData와 CloudKit으로 기기 간 동기화 | [#1](https://github.com/KalGookSoo/sminata/issues/1) |
-| 운동일지 | 날짜별 목록, 계획과 결과 작성 | [#2](https://github.com/KalGookSoo/sminata/issues/2) |
-| 빠른 입력 | 이전 입력 자동완성, 일정 복사 | [#3](https://github.com/KalGookSoo/sminata/issues/3) |
-| 1RM 기록 | 종목별 최신 기록과 이력 | [#4](https://github.com/KalGookSoo/sminata/issues/4) |
-| CSV 가져오기 | 기존 구글 시트의 일지와 1RM 기록 이전 | [#5](https://github.com/KalGookSoo/sminata/issues/5) |
-| 캘린더 | 일정을 종일 이벤트로 내보내기 | [#6](https://github.com/KalGookSoo/sminata/issues/6) |
-| 미리 알림 | 일정을 할 일로 내보내기 | [#7](https://github.com/KalGookSoo/sminata/issues/7) |
-| 건강 | 하루 운동을 근력 강화 운동 한 건으로 내보내기 | [#8](https://github.com/KalGookSoo/sminata/issues/8) |
-| 공유 | 텍스트 공유와 CSV 내보내기 | [#9](https://github.com/KalGookSoo/sminata/issues/9) |
-| 단축어와 Siri | 일지 추가와 조회, 최신 1RM 조회 | [#10](https://github.com/KalGookSoo/sminata/issues/10) |
-| 운동계획 공유 | 계획을 프로그램 정보와 함께 파일로 보내고, 받은 파일을 원하는 시작일에 맞춰 내 일지에 추가 | [#11](https://github.com/KalGookSoo/sminata/issues/11), [#27](https://github.com/KalGookSoo/sminata/issues/27) |
-| 프로그램 라이브러리 | 개발자가 올린 프로그램을 확인하고 시작일에 맞춰 추가 | [#28](https://github.com/KalGookSoo/sminata/issues/28) |
-| 상태 자동 판단 | 오늘 예정 모아 보기, 결과 입력, 미수행 일정 옮기기와 건너뛰기, 알림 | [#13](https://github.com/KalGookSoo/sminata/issues/13) |
-| 캘린더 보기 | 월간과 주간 캘린더에서 상태와 1RM 달성일 확인, 날짜별 목록과 추가 | [#14](https://github.com/KalGookSoo/sminata/issues/14) |
-| 위젯 | 홈 화면의 오늘 일정과 종목별 최신 1RM, 잠금 화면의 다음 일정 | [#15](https://github.com/KalGookSoo/sminata/issues/15) |
-| PR 카드 | 1RM 기록을 이미지로 만들어 공유 | [#20](https://github.com/KalGookSoo/sminata/issues/20) |
-| 성장 그래프 | 종목별 1RM 변화 | [#34](https://github.com/KalGookSoo/sminata/issues/34) |
-| 추정 1RM | 성공한 일정으로 추정한 1RM을 그래프에 겹쳐 표시 | [#39](https://github.com/KalGookSoo/sminata/issues/39) |
-| 퍼센트 표 | 최신 1RM의 50~100% 무게 | [#35](https://github.com/KalGookSoo/sminata/issues/35) |
-| 1RM 계산기 | 무게와 횟수로 1RM 추정 | [#36](https://github.com/KalGookSoo/sminata/issues/36) |
-| 원판 계산기 | 목표 무게에 맞는 바벨 한쪽 원판 구성 | [#37](https://github.com/KalGookSoo/sminata/issues/37) |
-| 단위 변환 | kg과 lb 변환 | [#38](https://github.com/KalGookSoo/sminata/issues/38) |
-
-### 내보내기의 제약
-
-- **캘린더, 미리 알림:** 권한은 처음 내보낼 때 요청합니다. 같은 일정을 다시 내보내면 기존 항목을 갱신합니다.
-- **건강:** Mac에서는 쓸 수 없어 iPhone이나 iPad에서 내보냅니다. 종목과 부하 같은 세부 내용은 건강 앱 화면에 표시되지 않습니다.
-- **메모:** 공개 API가 없어 직접 저장할 수 없습니다. 공유 시트에서 메모를 선택해 보냅니다.
-- **운동계획 공유:** 회원가입이나 서버 없이 `.sminata` 파일로 주고받습니다. 결과, 상태, 1RM 기록은 파일에 넣지 않습니다.
-- **프로그램 라이브러리:** `docs/library`의 `index.json`과 `.sminata` 파일을 GitHub Pages로 내려받습니다. 새 프로그램은 파일을 넣고 목록에 적으면 앱을 업데이트하지 않아도 나타납니다.
-
-## 첫 버전에서 제외
-
-- 계정, 팔로우, 피드 같은 소셜 기능
-- 링크로 계획을 공유하고 이후 수정까지 반영하는 기능
-- AI 코칭
-- Apple Watch 앱
-- Android 앱
-- 다른 앱에서 바꾼 내용을 가져오는 양방향 동기화
+| 호환성 | iOS 27.2, iPadOS 27.2, macOS 26.7 이상 |
+| 지원 URL | [kalgooksoo.github.io/sminata/support](https://kalgooksoo.github.io/sminata/support) |
+| 마케팅 URL | 없음 |
+| 개인정보 처리방침 | [kalgooksoo.github.io/sminata/privacy](https://kalgooksoo.github.io/sminata/privacy) |
+| 키워드 | 헬스, 웨이트, 근력운동, 역도, 파워리프팅, 스쿼트, 데드리프트, 벤치프레스, 운동계획, 루틴, 프로그램, 캘린더, 스트렝스, 근비대, 바벨, 세트, 운동노트, 위젯, 피트니스, 중량 |
+| 저작권 | 2026 Doyeob Kim |
+| 라이선스 | [Apache License 2.0](LICENSE) |
