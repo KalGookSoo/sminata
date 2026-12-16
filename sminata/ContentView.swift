@@ -41,6 +41,8 @@ struct ContentView: View {
     @State private var selectedExercise: String?
     @AppStorage("showsWorkoutCalendar") private var showsCalendar = false
     @State private var selectedDay = Calendar.current.startOfDay(for: .now)
+    /// 위젯에서 열어 목록을 오늘 일정으로 옮겨야 하는지.
+    @State private var scrollsToToday = false
 
     @Environment(\.modelContext) private var modelContext
     @State private var planImport: PlanImport?
@@ -49,7 +51,7 @@ struct ContentView: View {
 
     var body: some View {
         navigation
-            .onOpenURL(perform: openPlan)
+            .onOpenURL(perform: open)
 #if os(macOS)
             // 파일을 열 때마다 새 창이 생기지 않게 한다.
             .handlesExternalEvents(preferring: ["*"], allowing: ["*"])
@@ -68,10 +70,28 @@ struct ContentView: View {
             .onChange(of: selectedDay) { selectedLog = nil }
             .removesDuplicates()
             .schedulesWorkoutReminders()
+            .updatesWidgets()
             .environment(\.today, today)
             .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: DispatchQueue.main)) { _ in
                 today = Calendar.current.startOfDay(for: .now)
             }
+    }
+
+    private func open(_ url: URL) {
+        guard let link = WidgetLink(url: url) else {
+            openPlan(url)
+            return
+        }
+        switch link {
+        case .today:
+            screen = .workouts
+            selectedLog = nil
+            selectedDay = today
+            scrollsToToday = true
+        case .exercise(let exercise):
+            screen = .oneRepMax
+            selectedExercise = exercise
+        }
     }
 
     private func openPlan(_ url: URL) {
@@ -143,6 +163,7 @@ struct ContentView: View {
                 selection: $selectedLog,
                 showsCalendar: $showsCalendar,
                 day: $selectedDay,
+                scrollsToToday: $scrollsToToday,
                 showsDayList: horizontalSizeClass == .compact
             )
         case .oneRepMax: OneRepMaxListView(selection: $selectedExercise)

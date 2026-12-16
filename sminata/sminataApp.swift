@@ -30,7 +30,8 @@ extension ModelContainer {
             WorkoutLog.self,
             OneRepMax.self,
         ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+        // App Group이 있으면 SwiftData가 저장소 위치를 그쪽으로 바꿔 기존 기록을 찾지 못하므로, 앱의 저장소에 그대로 둔다.
+        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false, groupContainer: .none)
 
         do {
             return try ModelContainer(for: schema, configurations: [modelConfiguration])

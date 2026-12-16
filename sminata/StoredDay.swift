@@ -3,7 +3,7 @@
 import Foundation
 
 // 시간대를 바꿔도 날짜가 밀리지 않도록, 연월일을 UTC 자정으로 바꿔 저장한다.
-extension Date {
+nonisolated extension Date {
     func storedDay(in timeZone: TimeZone = .current) -> Date {
         movingDay(from: timeZone, to: .gmt)
     }

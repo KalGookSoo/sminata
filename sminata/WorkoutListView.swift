@@ -15,6 +15,8 @@ struct WorkoutListView: View {
     @Binding var showsCalendar: Bool
     /// 캘린더에서 고른 날.
     @Binding var day: Date
+    /// 참이면 목록을 오늘 일정으로 옮긴 뒤 거짓으로 되돌린다.
+    @Binding var scrollsToToday: Bool
     /// 고른 날의 일정을 캘린더 아래에 보여 줄지. 넓은 화면에서는 옆 칸에 보여 준다.
     let showsDayList: Bool
 
@@ -111,16 +113,25 @@ struct WorkoutListView: View {
     private var list: some View {
         let todayPlans = logs.filter { $0.date == today && $0.progress(on: today) == .planned }
         let others = logs.filter { !todayPlans.contains($0) }
-        List(selection: $selection) {
-            if !todayPlans.isEmpty {
-                Section("오늘 예정") { rows(todayPlans) }
+        ScrollViewReader { proxy in
+            List(selection: $selection) {
+                if !todayPlans.isEmpty {
+                    Section("오늘 예정") { rows(todayPlans) }
+                }
+                ForEach(WorkoutLog.groupedByDay(others), id: \.date) { day in
+                    Section {
+                        rows(day.logs)
+                    } header: {
+                        Text(day.date, format: .dateTime.year().month().day().weekday())
+                            .monospacedDigit()
+                    }
+                }
             }
-            ForEach(WorkoutLog.groupedByDay(others), id: \.date) { day in
-                Section {
-                    rows(day.logs)
-                } header: {
-                    Text(day.date, format: .dateTime.year().month().day().weekday())
-                        .monospacedDigit()
+            .onChange(of: scrollsToToday, initial: true) {
+                guard scrollsToToday else { return }
+                scrollsToToday = false
+                if let log = todayPlans.first ?? logs.first(where: { $0.date == today }) {
+                    proxy.scrollTo(log.id, anchor: .top)
                 }
             }
         }
