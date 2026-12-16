@@ -51,6 +51,10 @@ struct Weight: Equatable {
         reps == 1 ? self : Weight(value: value * (1 + Double(reps) / 30), unit: unit)
     }
 
+    func percentage(_ percentage: Int) -> Weight {
+        Weight(value: value * Double(percentage) / 100, unit: unit)
+    }
+
     /// 도구의 숫자 칸에 입력한 값. 소수점 자리에 쉼표를 쓰는 키보드도 받고, 백만 이상은 받지 않는다.
     static func value(from input: String) -> Double? {
         let input = input.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: ",", with: ".")

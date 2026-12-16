@@ -55,4 +55,11 @@ struct WeightTests {
         #expect(Weight.value(from: "102.") == 102)
         for input in ["", "-1", "1e3", "abc", "1.2.3", "inf", String(repeating: "9", count: 400)] { #expect(Weight.value(from: input) == nil) }
     }
+
+    @Test func 퍼센트_표는_같은_단위로_5퍼센트_간격의_무게를_보여_준다() throws {
+        let weight = try #require(Weight(load: "102.5kg"))
+        #expect(PercentageTable.percentages == [100, 95, 90, 85, 80, 75, 70, 65, 60, 55, 50])
+        #expect(weight.percentage(100).text == "102.5kg")
+        #expect(weight.percentage(80).text == "82kg")
+    }
 }

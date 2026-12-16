@@ -20,6 +20,9 @@ struct OneRepMaxHistoryView: View {
             Section {
                 GrowthChart(growth: Growth(records: records))
             }
+            Section {
+                PercentageTable(load: records[0].load)
+            }
             Section("최신 기록") {
                 row(records[0])
             }
