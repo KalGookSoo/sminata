@@ -10,24 +10,21 @@ struct WorkoutCalendarView: View {
     let logs: [WorkoutLog]
     let records: [OneRepMax]
     @Binding var day: Date
-    /// 좁은 화면에서는 내용만큼만 차지하고 한 주로 접을 수 있다. 넓은 화면에서는 남은 공간을 채운다.
-    let isCompact: Bool
+    /// 위로 밀어 한 주만 보이게 접을 수 있는지.
+    let isCollapsible: Bool
 
     @State private var isCollapsed = false
-    @State private var width: CGFloat = 0
-    /// 날짜 칸에 종목을 적을 수 있는 최소 너비.
-    @ScaledMetric(relativeTo: .caption) private var entryWidth: CGFloat = 80
 
     var body: some View {
-        let logs = Dictionary(grouping: logs, by: \.storedDay)
-        let records = Dictionary(grouping: records, by: \.storedDay)
-        let showsEntries = !isCompact && width / 7 >= entryWidth
+        let progresses = Dictionary(grouping: logs, by: \.storedDay)
+            .mapValues { $0.map { $0.progress(on: today) } }
+        let recordDays = Set(records.map(\.storedDay))
 
         VStack(spacing: Spacing.small) {
             header
             Grid(horizontalSpacing: 0, verticalSpacing: Spacing.medium) {
                 GridRow {
-                    ForEach(weekdays, id: \.offset) { weekday in
+                    ForEach(CalendarGrid.weekdaySymbols(calendar: calendar), id: \.offset) { weekday in
                         Text(weekday.element)
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -41,9 +38,8 @@ struct WorkoutCalendarView: View {
                             let storedDay = date.storedDay()
                             CalendarDayButton(
                                 date: date,
-                                logs: logs[storedDay] ?? [],
-                                records: records[storedDay] ?? [],
-                                showsEntries: showsEntries,
+                                progresses: progresses[storedDay] ?? [],
+                                hasRecord: recordDays.contains(storedDay),
                                 isSelected: date == day,
                                 isDimmed: !calendar.isDate(date, equalTo: day, toGranularity: .month)
                             ) {
@@ -53,7 +49,7 @@ struct WorkoutCalendarView: View {
                     }
                 }
             }
-            if isCompact {
+            if isCollapsible {
                 let title = isCollapsed ? "한 달 보기" : "한 주 보기"
                 Button(title, systemImage: isCollapsed ? "chevron.compact.down" : "chevron.compact.up") {
                     withAnimation { isCollapsed.toggle() }
@@ -63,10 +59,8 @@ struct WorkoutCalendarView: View {
             }
         }
         .buttonStyle(.borderless)
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .padding(.horizontal, Spacing.large)
         .padding(.vertical, Spacing.medium)
-        .frame(maxHeight: isCompact ? nil : .infinity, alignment: .top)
         // 일곱 칸에 날짜가 잘리지 않을 만큼만 키운다. 고른 날의 일정은 아래 목록에서 제한 없이 커진다.
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .contentShape(Rectangle())
@@ -97,13 +91,6 @@ struct WorkoutCalendarView: View {
             : CalendarGrid.month(containing: day, calendar: calendar)
     }
 
-    /// 한 주의 시작 요일부터 늘어놓은 요일 이름. 같은 글자가 있을 수 있어 순서로 구분한다.
-    private var weekdays: [(offset: Int, element: String)] {
-        let symbols = calendar.veryShortStandaloneWeekdaySymbols
-        let first = calendar.firstWeekday - 1
-        return Array((symbols[first...] + symbols[..<first]).enumerated())
-    }
-
     private func move(by value: Int) {
         withAnimation {
             day = calendar.date(byAdding: isCollapsed ? .weekOfYear : .month, value: value, to: day) ?? day
@@ -114,7 +101,7 @@ struct WorkoutCalendarView: View {
         let distance = value.translation
         if abs(distance.width) > abs(distance.height) {
             move(by: distance.width < 0 ? 1 : -1)
-        } else if isCompact {
+        } else if isCollapsible {
             withAnimation { isCollapsed = distance.height < 0 }
         }
     }
@@ -125,10 +112,8 @@ private struct CalendarDayButton: View {
     @Environment(\.today) private var today
 
     let date: Date
-    let logs: [WorkoutLog]
-    let records: [OneRepMax]
-    /// 상태 표시 대신 종목을 적고 남은 높이를 채운다.
-    let showsEntries: Bool
+    let progresses: [WorkoutProgress]
+    let hasRecord: Bool
     let isSelected: Bool
     let isDimmed: Bool
     let action: () -> Void
@@ -152,16 +137,9 @@ private struct CalendarDayButton: View {
                             Circle().strokeBorder(.tint)
                         }
                     }
-                if showsEntries {
-                    entries
-                } else {
-                    marks
-                }
+                marks
             }
-            .frame(minWidth: 0, maxWidth: .infinity, maxHeight: showsEntries ? .infinity : nil, alignment: .top)
-            .overlay(alignment: .top) {
-                if showsEntries { Divider() }
-            }
+            .frame(minWidth: 0, maxWidth: .infinity)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -169,44 +147,15 @@ private struct CalendarDayButton: View {
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
-    /// 높이에 들어가는 만큼만 적고 나머지는 개수로 알린다. 한 줄도 들어가지 않으면 상태만 표시한다.
-    private var entries: some View {
-        let count = records.count + logs.count
-        return ViewThatFits(in: .vertical) {
-            ForEach(Array((0..<count).reversed()), id: \.self) { index in
-                let shown = index + 1
-                VStack(alignment: .leading, spacing: Spacing.small) {
-                    ForEach(records.prefix(shown)) { record in
-                        CalendarEntry(exercise: record.exercise, load: record.load, image: "trophy.fill", color: .primary)
-                    }
-                    ForEach(logs.prefix(max(0, shown - records.count))) { log in
-                        let progress = log.progress(on: today)
-                        CalendarEntry(
-                            exercise: log.exercise, load: log.load, image: progress.markImage, color: progress.color
-                        )
-                    }
-                    if shown < count {
-                        Text("+\(count - shown)개")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-            }
-            marks
-        }
-        .padding(.horizontal, Spacing.small)
-        .frame(minHeight: 0, maxHeight: .infinity, alignment: .top)
-    }
-
     /// 같은 상태는 하나로 합친다. 표시가 없는 날도 높이가 같도록 빈 표시를 깔아 둔다.
     private var marks: some View {
         HStack(spacing: 0) {
             Image(systemName: "circle").hidden().frame(width: 0)
-            ForEach(states.prefix(records.isEmpty ? 3 : 2), id: \.self) { progress in
+            ForEach(states.prefix(hasRecord ? 2 : 3), id: \.self) { progress in
                 Image(systemName: progress.markImage)
                     .foregroundStyle(progress.color)
             }
-            if !records.isEmpty {
+            if hasRecord {
                 Image(systemName: "trophy.fill")
             }
         }
@@ -218,46 +167,14 @@ private struct CalendarDayButton: View {
         WorkoutProgress.allCases.filter(progresses.contains)
     }
 
-    private var progresses: [WorkoutProgress] {
-        logs.map { $0.progress(on: today) }
-    }
-
     private var accessibilityLabel: String {
         let counts = states.map { state in "\(state.title) \(progresses.count { $0 == state })개" }
-        return ([date.formatted(.dateTime.month().day().weekday(.wide))] + counts + (records.isEmpty ? [] : ["1RM 달성"]))
+        return ([date.formatted(.dateTime.month().day().weekday(.wide))] + counts + (hasRecord ? ["1RM 달성"] : []))
             .joined(separator: ", ")
     }
 }
 
-/// 날짜 칸에 적는 한 줄. 부하는 잘리지 않고 들어갈 때만 적는다.
-private struct CalendarEntry: View {
-    let exercise: String
-    let load: String
-    let image: String
-    let color: Color
-
-    var body: some View {
-        HStack(spacing: Spacing.small) {
-            Image(systemName: image)
-                .imageScale(.small)
-                .foregroundStyle(color)
-            ViewThatFits(in: .horizontal) {
-                if !load.isEmpty {
-                    HStack(spacing: Spacing.small) {
-                        Text(exercise)
-                        Text(load).foregroundStyle(.secondary).monospacedDigit()
-                    }
-                }
-                Text(exercise)
-            }
-            .lineLimit(1)
-        }
-        .font(.caption)
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-}
-
-private extension WorkoutProgress {
+extension WorkoutProgress {
     /// 수행한 일정은 채운 모양, 아직 수행하지 않은 일정은 빈 모양이다.
     var markImage: String {
         switch self {
