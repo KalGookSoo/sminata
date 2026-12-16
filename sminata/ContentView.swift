@@ -39,6 +39,8 @@ struct ContentView: View {
     @State private var screen: Screen? = .workouts
     @State private var selectedLog: WorkoutLog.ID?
     @State private var selectedExercise: String?
+    @AppStorage("showsWorkoutCalendar") private var showsCalendar = false
+    @State private var selectedDay = Calendar.current.startOfDay(for: .now)
 
     @Environment(\.modelContext) private var modelContext
     @State private var planImport: PlanImport?
@@ -63,6 +65,7 @@ struct ContentView: View {
             } message: { message in
                 Text(message)
             }
+            .onChange(of: selectedDay) { selectedLog = nil }
             .schedulesWorkoutReminders()
             .environment(\.today, today)
             .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: DispatchQueue.main)) { _ in
@@ -101,7 +104,7 @@ struct ContentView: View {
                 .navigationSplitViewColumnWidth(min: 140, ideal: 180)
             } content: {
                 list(for: screen ?? .workouts)
-                    .navigationSplitViewColumnWidth(min: 240, ideal: 320)
+                    .navigationSplitViewColumnWidth(min: showsCalendar ? 320 : 240, ideal: 320)
             } detail: {
                 detail(for: screen ?? .workouts)
             }
@@ -111,7 +114,13 @@ struct ContentView: View {
     @ViewBuilder
     private func list(for screen: Screen) -> some View {
         switch screen {
-        case .workouts: WorkoutListView(selection: $selectedLog)
+        case .workouts:
+            WorkoutListView(
+                selection: $selectedLog,
+                showsCalendar: $showsCalendar,
+                day: $selectedDay,
+                showsDayList: horizontalSizeClass == .compact
+            )
         case .oneRepMax: OneRepMaxListView(selection: $selectedExercise)
 #if !os(macOS)
         case .settings: SettingsView().navigationTitle("설정")
@@ -122,7 +131,11 @@ struct ContentView: View {
     @ViewBuilder
     private func detail(for screen: Screen) -> some View {
         switch screen {
-        case .workouts: WorkoutSelectionView(selection: $selectedLog)
+        case .workouts:
+            WorkoutSelectionView(
+                selection: $selectedLog,
+                day: showsCalendar && horizontalSizeClass != .compact ? selectedDay : nil
+            )
         case .oneRepMax: OneRepMaxSelectionView(selection: selectedExercise)
 #if !os(macOS)
         case .settings: ContentUnavailableView("설정", systemImage: "gearshape")

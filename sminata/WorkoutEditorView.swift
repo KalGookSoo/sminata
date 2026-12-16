@@ -27,6 +27,13 @@ struct WorkoutEditorView: View {
         self.init(log: log, draft: log.map { WorkoutDraft($0) } ?? WorkoutDraft())
     }
 
+    /// 운동일을 채운 새 기록을 작성한다.
+    init(date: Date) {
+        var draft = WorkoutDraft()
+        draft.date = date
+        self.init(log: nil, draft: draft)
+    }
+
     /// 기존 기록의 내용을 채운 새 기록을 작성한다.
     init(copying log: WorkoutLog) {
         self.init(log: nil, draft: WorkoutDraft(copying: log))

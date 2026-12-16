@@ -8,31 +8,49 @@ struct WorkoutListView: View {
     @Environment(\.today) private var today
     @Query(sort: WorkoutLog.listOrder)
     private var logs: [WorkoutLog]
+    @Query(sort: OneRepMax.listOrder)
+    private var records: [OneRepMax]
 
     @Binding var selection: WorkoutLog.ID?
+    @Binding var showsCalendar: Bool
+    /// 캘린더에서 고른 날.
+    @Binding var day: Date
+    /// 고른 날의 일정을 캘린더 아래에 보여 줄지. 넓은 화면에서는 옆 칸에 보여 준다.
+    let showsDayList: Bool
+
     @State private var isAdding = false
     @State private var isExporting = false
     @State private var isDeleteFailed = false
 
     var body: some View {
-        let todayPlans = logs.filter { $0.date == today && $0.progress(on: today) == .planned }
-        let others = logs.filter { !todayPlans.contains($0) }
-        List(selection: $selection) {
-            if !todayPlans.isEmpty {
-                Section("오늘 예정") { rows(todayPlans) }
-            }
-            ForEach(WorkoutLog.groupedByDay(others), id: \.date) { day in
-                Section {
-                    rows(day.logs)
-                } header: {
-                    Text(day.date, format: .dateTime.year().month().day().weekday())
-                        .monospacedDigit()
+        Group {
+            if !showsCalendar {
+                list
+            } else if showsDayList {
+                VStack(spacing: 0) {
+                    calendar
+                    WorkoutDayList(day: day, logs: logs, records: records, selection: $selection, onDelete: delete)
                 }
+            } else {
+                ScrollView { calendar }
             }
         }
+        .safeAreaBar(edge: .top) {
+            Picker("보기", selection: $showsCalendar) {
+                Text("목록").tag(false)
+                Text("캘린더").tag(true)
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .padding(.horizontal, Spacing.large)
+            .padding(.bottom, Spacing.medium)
+        }
         .navigationTitle("일정")
+#if os(iOS)
+        .navigationBarTitleDisplayMode(showsCalendar ? .inline : .automatic)
+#endif
         .overlay {
-            if logs.isEmpty {
+            if logs.isEmpty && !showsCalendar {
                 ContentUnavailableView("일정이 없습니다", systemImage: "square.and.pencil")
             }
         }
@@ -52,12 +70,35 @@ struct WorkoutListView: View {
             }
         }
         .sheet(isPresented: $isAdding) {
-            WorkoutEditorView()
+            WorkoutEditorView(date: showsCalendar ? day : today)
         }
         .sheet(isPresented: $isExporting) {
             WorkoutExportView()
         }
         .alert("삭제하지 못했습니다", isPresented: $isDeleteFailed) {}
+    }
+
+    private var calendar: some View {
+        WorkoutCalendarView(logs: logs, records: records, day: $day, isCollapsible: showsDayList)
+    }
+
+    @ViewBuilder
+    private var list: some View {
+        let todayPlans = logs.filter { $0.date == today && $0.progress(on: today) == .planned }
+        let others = logs.filter { !todayPlans.contains($0) }
+        List(selection: $selection) {
+            if !todayPlans.isEmpty {
+                Section("오늘 예정") { rows(todayPlans) }
+            }
+            ForEach(WorkoutLog.groupedByDay(others), id: \.date) { day in
+                Section {
+                    rows(day.logs)
+                } header: {
+                    Text(day.date, format: .dateTime.year().month().day().weekday())
+                        .monospacedDigit()
+                }
+            }
+        }
     }
 
     private func rows(_ logs: [WorkoutLog]) -> some View {
@@ -83,20 +124,34 @@ struct WorkoutListView: View {
     }
 }
 
-/// 목록에서 선택한 기록의 상세. 선택한 기록이 없으면 안내를 보여 준다.
+/// 목록에서 선택한 기록의 상세. 선택한 기록이 없으면 안내를, 캘린더에서는 고른 날의 일정을 보여 준다.
 struct WorkoutSelectionView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query private var logs: [WorkoutLog]
+    @Query(sort: WorkoutLog.listOrder)
+    private var logs: [WorkoutLog]
+    @Query(sort: OneRepMax.listOrder)
+    private var records: [OneRepMax]
 
     @Binding var selection: WorkoutLog.ID?
+    /// 캘린더에서 고른 날. 고른 날의 일정을 이 칸에 보여 주지 않으면 `nil`이다.
+    let day: Date?
     @State private var isDeleteFailed = false
 
     var body: some View {
         Group {
-            // 다른 기기에서 삭제된 기록을 참조하지 않도록 목록에서 다시 찾는다.
-            if let log = logs.first(where: { $0.id == selection }) {
+            if let day {
                 NavigationStack {
-                    WorkoutDetailView(log: log) { delete(log) }
+                    WorkoutDayList(day: day, logs: logs, records: records, selection: $selection, onDelete: delete)
+                        .navigationDestination(item: $selection) { id in
+                            if let log = logs.first(where: { $0.id == id }) {
+                                WorkoutDetailView(log: log) { delete([log]) }
+                            }
+                        }
+                }
+            // 다른 기기에서 삭제된 기록을 참조하지 않도록 목록에서 다시 찾는다.
+            } else if let log = logs.first(where: { $0.id == selection }) {
+                NavigationStack {
+                    WorkoutDetailView(log: log) { delete([log]) }
                 }
                 .id(log.id)
             } else {
@@ -106,11 +161,11 @@ struct WorkoutSelectionView: View {
         .alert("삭제하지 못했습니다", isPresented: $isDeleteFailed) {}
     }
 
-    private func delete(_ log: WorkoutLog) {
+    private func delete(_ targets: [WorkoutLog]) {
         selection = nil
         withAnimation {
             do {
-                try modelContext.deleteAndSave([log])
+                try modelContext.deleteAndSave(targets)
             } catch {
                 isDeleteFailed = true
             }
