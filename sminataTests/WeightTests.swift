@@ -42,13 +42,6 @@ struct WeightTests {
         #expect(Weight(value: 1000, unit: .kg).text == "1000kg")
     }
 
-    @Test func 무게와_횟수로_1RM을_추정한다() {
-        let weight = Weight(value: 100, unit: .kg)
-        #expect(weight.estimatedOneRepMax(reps: 1) == weight)
-        #expect(weight.estimatedOneRepMax(reps: 5).text == "116.7kg")
-        #expect(weight.estimatedOneRepMax(reps: 30).text == "200kg")
-    }
-
     @Test func 숫자_칸에는_0_이상의_숫자만_받는다() {
         #expect(Weight.value(from: "102.5") == 102.5)
         #expect(Weight.value(from: "102,5") == 102.5)
@@ -58,8 +51,27 @@ struct WeightTests {
 
     @Test func 퍼센트_표는_같은_단위로_5퍼센트_간격의_무게를_보여_준다() throws {
         let weight = try #require(Weight(load: "102.5kg"))
-        #expect(PercentageTable.percentages == [100, 95, 90, 85, 80, 75, 70, 65, 60, 55, 50])
+        #expect(PercentageRows.percentages == [100, 95, 90, 85, 80, 75, 70, 65, 60, 55, 50])
         #expect(weight.percentage(100).text == "102.5kg")
         #expect(weight.percentage(80).text == "82kg")
+    }
+
+    @Test func 퍼센트_무게를_고른_방법으로_소수_첫째_자리에_맞춘다() {
+        func texts(_ value: Double, _ percentage: Int) -> [String] {
+            let weight = Weight(value: value, unit: .kg).percentage(percentage)
+            return [Weight.Rounding.nearest, .up, .down].map { weight.rounded($0).text }
+        }
+        #expect(texts(102.5, 75) == ["76.9kg", "76.9kg", "76.8kg"])
+        #expect(texts(101.3, 80) == ["81kg", "81.1kg", "81kg"])
+        #expect(texts(101, 75) == ["75.8kg", "75.8kg", "75.7kg"])
+        // 나누어떨어지는 값은 방법과 관계없이 같다.
+        #expect(texts(102.5, 80) == ["82kg", "82kg", "82kg"])
+    }
+
+    @Test func 자는_민_쪽의_눈금에_맞추고_범위를_벗어나지_않는다() {
+        #expect(WeightRuler.snapped(100.3, to: .kg) == Weight(value: 100.5, unit: .kg))
+        #expect(WeightRuler.snapped(100, to: .lb) == Weight(value: 220, unit: .lb))
+        #expect(WeightRuler.snapped(-3, to: .kg) == Weight(value: 0, unit: .kg))
+        #expect(WeightRuler.snapped(5000, to: .kg) == Weight(value: 1000, unit: .kg))
     }
 }

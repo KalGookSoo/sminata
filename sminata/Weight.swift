@@ -9,6 +9,21 @@ struct Weight: Equatable {
         case lb
     }
 
+    /// 소수 첫째 자리로 맞추는 방법.
+    enum Rounding: String, CaseIterable {
+        case nearest
+        case up
+        case down
+
+        var title: String {
+            switch self {
+            case .nearest: "반올림"
+            case .up: "올림"
+            case .down: "버림"
+            }
+        }
+    }
+
     static let kilogramsPerPound = 0.45359237
 
     var value: Double
@@ -46,13 +61,19 @@ struct Weight: Equatable {
         }
     }
 
-    /// Epley 공식으로 추정한 1RM. 1회이면 무게 그대로다.
-    func estimatedOneRepMax(reps: Int) -> Weight {
-        reps == 1 ? self : Weight(value: value * (1 + Double(reps) / 30), unit: unit)
-    }
-
     func percentage(_ percentage: Int) -> Weight {
         Weight(value: value * Double(percentage) / 100, unit: unit)
+    }
+
+    func rounded(_ rounding: Rounding) -> Weight {
+        let rule: FloatingPointRoundingRule = switch rounding {
+        case .nearest: .toNearestOrAwayFromZero
+        case .up: .up
+        case .down: .down
+        }
+        // 102.5 × 0.8 = 82.00000000000001 같은 계산 오차를 올리지 않도록 먼저 없앤다.
+        let tenths = (value * 10 * 1e6).rounded() / 1e6
+        return Weight(value: tenths.rounded(rule) / 10, unit: unit)
     }
 
     /// 도구의 숫자 칸에 입력한 값. 소수점 자리에 쉼표를 쓰는 키보드도 받고, 백만 이상은 받지 않는다.

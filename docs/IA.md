@@ -29,8 +29,7 @@ flowchart LR
     Exercise --> Card[PR 카드]
     RMEditor --> Card
 
-    Tools --> Estimate[1RM 계산기]
-    Tools --> Plate[원판 계산기]
+    Tools --> Percentage[퍼센트 계산기]
     Tools --> Unit[단위 변환]
 
     Settings --> Import[CSV 가져오기]
@@ -56,9 +55,8 @@ flowchart LR
 | 1RM 작성·수정 | 종목, 부하, 달성일 입력 | UC-05 |
 | PR 카드 | 이미지 미리보기, 공유 | UC-18 |
 | 텍스트 공유 | 시스템 공유 시트 | UC-09 |
-| 1RM 계산기 | 무게와 횟수로 1RM 추정 | UC-19 |
-| 원판 계산기 | 목표 무게에 맞는 바벨 한쪽 원판 구성 | UC-19 |
-| 단위 변환 | kg과 lb 변환 | UC-19 |
+| 퍼센트 계산기 | 1RM의 특정 퍼센트 무게 계산, 소수점 처리 선택 | UC-19 |
+| 단위 변환 | kg과 lb 눈금을 맞댄 자로 변환 | UC-19 |
 | 설정 | CSV 가져오기와 내보내기, 일정 알림 | UC-06, UC-10, UC-15 |
 | 가져오기 미리보기 | 추가, 건너뜀, 오류 행 확인 | UC-06 |
 | 운동계획 미리보기 | 받은 파일이나 고른 프로그램의 정보와 주차별 계획 확인, 시작일 선택, 추가 | UC-13, UC-21 |
