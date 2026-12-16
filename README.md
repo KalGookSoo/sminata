@@ -72,6 +72,7 @@
 | PR 카드 | 1RM 기록을 이미지로 만들어 공유 | [#20](https://github.com/KalGookSoo/sminata/issues/20) |
 | 1RM 계산기 | 무게와 횟수로 1RM 추정 | [#36](https://github.com/KalGookSoo/sminata/issues/36) |
 | 원판 계산기 | 목표 무게에 맞는 바벨 한쪽 원판 구성 | [#37](https://github.com/KalGookSoo/sminata/issues/37) |
+| 단위 변환 | kg과 lb 변환 | [#38](https://github.com/KalGookSoo/sminata/issues/38) |
 
 ### 내보내기의 제약
 

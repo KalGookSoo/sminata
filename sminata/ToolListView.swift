@@ -6,11 +6,13 @@ import SwiftUI
 enum Tool: CaseIterable {
     case oneRepMax
     case plates
+    case unit
 
     var title: String {
         switch self {
         case .oneRepMax: "1RM 계산기"
         case .plates: "원판 계산기"
+        case .unit: "단위 변환"
         }
     }
 
@@ -18,6 +20,7 @@ enum Tool: CaseIterable {
         switch self {
         case .oneRepMax: "trophy"
         case .plates: "circle.circle"
+        case .unit: "arrow.left.arrow.right"
         }
     }
 }
@@ -44,6 +47,7 @@ struct ToolSelectionView: View {
                     switch selection {
                     case .oneRepMax: OneRepMaxCalculatorView()
                     case .plates: PlateCalculatorView()
+                    case .unit: UnitConverterView()
                     }
                 }
                 .formStyle(.grouped)
