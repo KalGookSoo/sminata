@@ -64,3 +64,40 @@ flowchart LR
 - Mac의 캘린더는 사이드바를 뺀 너비를 모두 쓰고 날짜 칸에 종목과 부하를 적는다. 고른 날의 일정은 오른쪽에 보여 주고, 상세는 화면 이동으로 연다.
 - Mac에서 설정은 사이드바가 아니라 앱 메뉴의 설정 창(`⌘,`)으로 연다.
 - 건강 내보내기는 Mac에서 숨긴다.
+
+## v1.2 개편안
+
+아직 구현하지 않은 제안이다. [#32](https://github.com/KalGookSoo/sminata/issues/32)를 구현할 때 유즈케이스와 위 내용에 합치고 이 절을 지운다.
+
+1RM 탭을 성장으로 넓히고 도구 탭을 추가한다. 내 기록을 보는 화면은 성장에, 기록 없이도 쓰는 계산은 도구에 둔다.
+
+```mermaid
+flowchart LR
+    App([Sminata])
+
+    App --> Log[일정]
+    App --> Growth[성장]
+    App --> Tools[도구]
+    App --> Settings[설정]
+
+    Growth --> Exercise[종목별 성장]
+    Growth --> RMEditor[1RM 작성·수정]
+    Growth --> Share[텍스트 공유]
+    Exercise --> RMEditor
+
+    Tools --> Estimate[1RM 계산기]
+    Tools --> Plate[원판 계산기]
+    Tools --> Unit[단위 변환]
+```
+
+일정과 설정의 하위 화면은 지금과 같다.
+
+| 화면 | 내용 | 이슈 |
+| --- | --- | --- |
+| 성장 | 종목별 최신 1RM | [#32](https://github.com/KalGookSoo/sminata/issues/32) |
+| 종목별 성장 | 성장 그래프, 퍼센트 표, 1RM 이력 | [#34](https://github.com/KalGookSoo/sminata/issues/34), [#35](https://github.com/KalGookSoo/sminata/issues/35), [#39](https://github.com/KalGookSoo/sminata/issues/39) |
+| 1RM 계산기 | 무게와 횟수로 1RM 추정 | [#36](https://github.com/KalGookSoo/sminata/issues/36) |
+| 원판 계산기 | 목표 무게에 맞는 한쪽 원판 구성 | [#37](https://github.com/KalGookSoo/sminata/issues/37) |
+| 단위 변환 | kg과 lb 변환 | [#38](https://github.com/KalGookSoo/sminata/issues/38) |
+
+iPhone은 하단 탭, iPad와 Mac은 사이드바에 일정, 성장, 도구, 설정 순서로 보여 준다. Mac의 설정은 지금처럼 설정 창으로 연다.
