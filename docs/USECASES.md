@@ -23,7 +23,7 @@
 | UC-17 | 위젯으로 일정과 1RM 보기 | [#17](https://github.com/KalGookSoo/sminata/issues/17), [#18](https://github.com/KalGookSoo/sminata/issues/18), [#19](https://github.com/KalGookSoo/sminata/issues/19) |
 | UC-18 | PR 카드 공유 | [#21](https://github.com/KalGookSoo/sminata/issues/21), [#22](https://github.com/KalGookSoo/sminata/issues/22), [#24](https://github.com/KalGookSoo/sminata/issues/24) |
 | UC-19 | 무게 계산 | [#36](https://github.com/KalGookSoo/sminata/issues/36), [#37](https://github.com/KalGookSoo/sminata/issues/37), [#38](https://github.com/KalGookSoo/sminata/issues/38) |
-| UC-20 | 종목별 성장 확인 | [#34](https://github.com/KalGookSoo/sminata/issues/34), [#35](https://github.com/KalGookSoo/sminata/issues/35) |
+| UC-20 | 종목별 성장 확인 | [#34](https://github.com/KalGookSoo/sminata/issues/34), [#35](https://github.com/KalGookSoo/sminata/issues/35), [#39](https://github.com/KalGookSoo/sminata/issues/39) |
 
 기기 간 동기화([#1](https://github.com/KalGookSoo/sminata/issues/1))는 사용자가 따로 조작하지 않으며, 모든 유즈케이스에 적용된다.
 
@@ -243,9 +243,11 @@
 - **사전 조건:** 저장된 1RM 기록이 있다.
 - **기본 흐름**
   1. 사용자가 성장 화면에서 종목을 고른다.
-  2. 앱이 달성일에 따른 1RM 변화를 그래프로 보여 주고, 그 아래에 이력을 보여 준다.
+  2. 앱이 달성일에 따른 1RM 변화를 그래프로 보여 주고, 성공한 일정으로 추정한 1RM을 다른 모양의 점으로 겹쳐 보여 준다. 그 아래에는 이력을 보여 준다.
   3. 사용자가 퍼센트 표를 펼치면 앱이 최신 1RM의 50%부터 100%까지 무게를 보여 준다.
 - **대안 흐름**
   - 2a. 무게를 읽을 수 있는 기록이 하나뿐이면 그래프 대신 안내를 보여 준다.
   - 2b. 단위가 없거나 무게로 읽을 수 없는 기록은 그래프에서 빼고 개수를 알린다.
+  - 2c. 사용자가 추정 1RM 표시를 끄면 실제 1RM만 보여 준다.
+  - 2d. 10회를 넘거나 부하와 횟수를 숫자 하나로 읽을 수 없는 일정은 추정에 쓰지 않는다.
   - 3a. 최신 1RM을 무게로 읽을 수 없으면 표 대신 이유를 알린다.

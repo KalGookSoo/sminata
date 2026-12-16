@@ -71,6 +71,7 @@
 | 위젯 | 홈 화면의 오늘 일정과 종목별 최신 1RM, 잠금 화면의 다음 일정 | [#15](https://github.com/KalGookSoo/sminata/issues/15) |
 | PR 카드 | 1RM 기록을 이미지로 만들어 공유 | [#20](https://github.com/KalGookSoo/sminata/issues/20) |
 | 성장 그래프 | 종목별 1RM 변화 | [#34](https://github.com/KalGookSoo/sminata/issues/34) |
+| 추정 1RM | 성공한 일정으로 추정한 1RM을 그래프에 겹쳐 표시 | [#39](https://github.com/KalGookSoo/sminata/issues/39) |
 | 퍼센트 표 | 최신 1RM의 50~100% 무게 | [#35](https://github.com/KalGookSoo/sminata/issues/35) |
 | 1RM 계산기 | 무게와 횟수로 1RM 추정 | [#36](https://github.com/KalGookSoo/sminata/issues/36) |
 | 원판 계산기 | 목표 무게에 맞는 바벨 한쪽 원판 구성 | [#37](https://github.com/KalGookSoo/sminata/issues/37) |
