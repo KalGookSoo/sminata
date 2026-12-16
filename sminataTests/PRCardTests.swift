@@ -2,6 +2,7 @@
 
 import Foundation
 import ImageIO
+import SwiftData
 import SwiftUI
 import Testing
 @testable import sminata
@@ -32,5 +33,21 @@ struct PRCardTests {
             #expect(image.width == 1080)
             #expect(image.height == 1920)
         }
+    }
+
+    @Test func 달성일이_가장_늦은_기록을_추가했을_때만_최신이다() throws {
+        let configuration = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+        let context = ModelContext(try ModelContainer(for: WorkoutLog.self, OneRepMax.self, configurations: configuration))
+        func add(_ load: String, after days: Double, exercise: String = "백스쿼트") throws -> Bool {
+            let record = record(load, after: days, exercise: exercise)
+            context.insert(record)
+            try context.save()
+            return try record.isLatest(in: context)
+        }
+        #expect(try add("100kg", after: 10))
+        #expect(try !add("120kg", after: 9))
+        // 무게가 줄어도, 같은 날이어도 나중에 작성했으면 최신이다.
+        #expect(try add("90kg", after: 10, exercise: "백스쿼트 "))
+        #expect(try add("140kg", after: 0, exercise: "데드리프트"))
     }
 }

@@ -23,6 +23,8 @@ flowchart LR
     RM --> RMEditor[1RM 작성·수정]
     RM --> Share[텍스트 공유]
     RMHistory --> RMEditor
+    RMHistory --> Card[PR 카드]
+    RMEditor --> Card
 
     Settings --> Import[CSV 가져오기]
     Import --> Preview[가져오기 미리보기]
@@ -44,6 +46,7 @@ flowchart LR
 | 1RM | 종목별 최신 기록 | UC-05 |
 | 종목별 1RM 이력 | 한 종목의 모든 기록, 삭제 | UC-05 |
 | 1RM 작성·수정 | 종목, 부하, 달성일 입력 | UC-05 |
+| PR 카드 | 이미지 미리보기, 공유 | UC-18 |
 | 텍스트 공유 | 시스템 공유 시트 | UC-09 |
 | 설정 | CSV 가져오기와 내보내기, 일정 알림 | UC-06, UC-10, UC-15 |
 | 가져오기 미리보기 | 추가, 건너뜀, 오류 행 확인 | UC-06 |

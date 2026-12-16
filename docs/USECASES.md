@@ -21,6 +21,7 @@
 | UC-15 | 일정 알림 받기 | [#13](https://github.com/KalGookSoo/sminata/issues/13) |
 | UC-16 | 캘린더로 일정 보기 | [#14](https://github.com/KalGookSoo/sminata/issues/14) |
 | UC-17 | 위젯으로 일정과 1RM 보기 | [#17](https://github.com/KalGookSoo/sminata/issues/17), [#18](https://github.com/KalGookSoo/sminata/issues/18), [#19](https://github.com/KalGookSoo/sminata/issues/19) |
+| UC-18 | PR 카드 공유 | [#21](https://github.com/KalGookSoo/sminata/issues/21), [#22](https://github.com/KalGookSoo/sminata/issues/22), [#24](https://github.com/KalGookSoo/sminata/issues/24) |
 
 기기 간 동기화([#1](https://github.com/KalGookSoo/sminata/issues/1))는 사용자가 따로 조작하지 않으며, 모든 유즈케이스에 적용된다.
 
@@ -216,3 +217,13 @@
 - **대안 흐름**
   - 1a. 오늘 일정이 없거나 남아 있지 않으면 위젯이 그 상태를 알린다.
   - 1b. 1RM 위젯이면 위젯 편집에서 고른 종목의 최신 1RM을 보여 주고, 누르면 그 종목의 이력을 연다.
+
+## UC-18 PR 카드 공유
+
+- **사전 조건:** 저장된 1RM 기록이 있다.
+- **기본 흐름**
+  1. 사용자가 종목별 1RM 이력에서 기록을 골라 PR 카드를 연다.
+  2. 앱이 종목, 부하, 달성일과 직전 부하를 넣은 이미지를 보여 준다.
+  3. 사용자가 공유를 누르고 사진에 저장하거나 보낼 앱을 고른다.
+- **대안 흐름**
+  - 1a. 새 1RM이 그 종목의 최신 기록이면 저장한 직후에 앱이 카드를 만들지 묻는다. 닫으면 다시 묻지 않는다.

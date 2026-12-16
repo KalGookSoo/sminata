@@ -69,6 +69,7 @@
 | 상태 자동 판단 | 오늘 예정 모아 보기, 결과 입력, 미수행 일정 옮기기와 건너뛰기, 알림 | [#13](https://github.com/KalGookSoo/sminata/issues/13) |
 | 캘린더 보기 | 월간과 주간 캘린더에서 상태와 1RM 달성일 확인, 날짜별 목록과 추가 | [#14](https://github.com/KalGookSoo/sminata/issues/14) |
 | 위젯 | 홈 화면의 오늘 일정과 종목별 최신 1RM, 잠금 화면의 다음 일정 | [#15](https://github.com/KalGookSoo/sminata/issues/15) |
+| PR 카드 | 1RM 기록을 이미지로 만들어 공유 | [#20](https://github.com/KalGookSoo/sminata/issues/20) |
 
 ### 내보내기의 제약
 

@@ -29,6 +29,12 @@ final class OneRepMax {
             .map { (exercise: $0.key, records: $0.value) }
     }
 
+    /// 같은 종목에서 이 기록보다 달성일이 늦은 기록이 없는지. 같은 날이면 나중에 작성한 기록이 최신이다.
+    func isLatest(in context: ModelContext) throws -> Bool {
+        let records = try context.fetch(FetchDescriptor(sortBy: Self.listOrder))
+        return Self.groupedByExercise(records).contains { $0.records[0].id == id }
+    }
+
     /// 현재 시간대로 나타낸 달성일의 시작 시각.
     var date: Date {
         get { storedDay.localDay() }

@@ -4,12 +4,17 @@ import SwiftUI
 import SwiftData
 
 struct OneRepMaxListView: View {
+    @Environment(\.modelContext) private var modelContext
     @Query(sort: OneRepMax.listOrder)
     private var records: [OneRepMax]
 
     @Binding var selection: String?
     @State private var isAdding = false
     @State private var isSharing = false
+    /// 방금 추가해 PR 카드를 제안할 기록.
+    @State private var proposed: OneRepMax?
+    @State private var isProposing = false
+    @State private var sharing: OneRepMax?
 
     var body: some View {
         let groups = OneRepMax.groupedByExercise(records)
@@ -46,7 +51,22 @@ struct OneRepMaxListView: View {
             }
         }
         .sheet(isPresented: $isAdding) {
-            OneRepMaxEditorView()
+            isProposing = proposed != nil
+        } content: {
+            OneRepMaxEditorView { record in
+                if (try? record.isLatest(in: modelContext)) == true { proposed = record }
+            }
+        }
+        .alert("PR 카드를 만들까요?", isPresented: $isProposing, presenting: proposed) { record in
+            Button("만들기") { sharing = record }
+            Button("닫기", role: .cancel) {}
+        } message: { record in
+            Text("\(record.exercise) \(record.load) 기록을 이미지로 공유할 수 있습니다.")
+        }
+        .onChange(of: isProposing) { if !isProposing { proposed = nil } }
+        .sheet(item: $sharing) { record in
+            let group = groups.first { $0.records.contains { $0.id == record.id } }
+            PRCardView(card: PRCard(record: record, in: group?.records ?? []))
         }
         .sheet(isPresented: $isSharing) {
             OneRepMaxShareView()

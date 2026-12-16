@@ -10,13 +10,16 @@ struct OneRepMaxEditorView: View {
     /// 수정할 기록. 새로 작성할 때는 `nil`이다.
     private let record: OneRepMax?
     private let original: OneRepMaxDraft
+    /// 새 기록을 저장한 뒤에 부른다. 기존 기록을 수정할 때는 부르지 않는다.
+    private let onAdd: (OneRepMax) -> Void
     @State private var draft: OneRepMaxDraft
     @State private var isSaveFailed = false
 
-    init(record: OneRepMax? = nil) {
+    init(record: OneRepMax? = nil, onAdd: @escaping (OneRepMax) -> Void = { _ in }) {
         let draft = record.map { OneRepMaxDraft($0) } ?? OneRepMaxDraft()
         self.record = record
         original = draft
+        self.onAdd = onAdd
         _draft = State(initialValue: draft)
     }
 
@@ -59,14 +62,18 @@ struct OneRepMaxEditorView: View {
     }
 
     private func save() {
+        var added: OneRepMax?
         if let record {
             draft.apply(to: record)
         } else {
-            modelContext.insert(OneRepMax(date: draft.date, exercise: draft.exercise, load: draft.load))
+            let record = OneRepMax(date: draft.date, exercise: draft.exercise, load: draft.load)
+            modelContext.insert(record)
+            added = record
         }
         // 자동 저장을 기다리는 동안 앱이 종료되면 입력이 사라지므로 바로 저장한다.
         do {
             try modelContext.save()
+            if let added { onAdd(added) }
             dismiss()
         } catch {
             modelContext.rollback()
