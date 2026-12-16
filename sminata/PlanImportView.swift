@@ -14,10 +14,18 @@ struct PlanImportView: View {
     var body: some View {
         let items = planImport.items
         let addedCount = items.count { !$0.isSkipped }
+        let days = days(items)
+        let weekCount = items.map(\.week).max() ?? 1
         NavigationStack {
             Form {
+                if let program = planImport.program {
+                    ProgramSection(program: program)
+                }
                 Section {
                     DatePicker("시작일", selection: $planImport.startDate, displayedComponents: .date)
+                    LabeledContent("기간") {
+                        Text("\(weekCount)주, 운동일 \(days.count)일").monospacedDigit()
+                    }
                     LabeledContent("추가") {
                         Text("\(addedCount)개").monospacedDigit()
                     }
@@ -29,13 +37,14 @@ struct PlanImportView: View {
                 } footer: {
                     Text("시작일을 바꾸면 간격을 유지한 채 전체 일정이 옮겨집니다.")
                 }
-                ForEach(days(items), id: \.date) { day in
+                ForEach(days, id: \.date) { day in
                     Section {
                         ForEach(day.items) { item in
                             PlanRow(plan: item.plan, isSkipped: item.isSkipped)
                         }
                     } header: {
-                        Text(day.date, format: .dateTime.year().month().day().weekday())
+                        let date = day.date.formatted(.dateTime.year().month().day().weekday())
+                        Text(weekCount > 1 ? "\(day.items[0].week)주차 · \(date)" : date)
                             .monospacedDigit()
                     }
                 }
@@ -73,6 +82,28 @@ struct PlanImportView: View {
             dismiss()
         } catch {
             isSaveFailed = true
+        }
+    }
+}
+
+/// 보낸 사람이 적은 프로그램 정보. 적지 않은 항목은 보여 주지 않는다.
+private struct ProgramSection: View {
+    let program: PlanFile.Program
+
+    var body: some View {
+        Section("프로그램") {
+            if let name = program.name {
+                Text(name).font(.headline)
+            }
+            if let description = program.description {
+                Text(description)
+            }
+            if let difficulty = program.difficulty {
+                LabeledContent("난이도", value: difficulty)
+            }
+            if let author = program.author {
+                LabeledContent("만든 사람", value: author)
+            }
         }
     }
 }

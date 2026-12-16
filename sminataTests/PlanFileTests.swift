@@ -39,6 +39,26 @@ struct PlanFileTests {
         #expect(!text.contains("failure"))
     }
 
+    @Test func 프로그램_정보는_적은_항목만_넣고_다시_읽는다() throws {
+        var file = sampleFile()
+        file.program = PlanFile.Program(name: " 기초 ", description: "", difficulty: "초급", author: " ")
+        let data = try file.encoded()
+        let json = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        #expect(json["program"] as? [String: String] == ["name": "기초", "difficulty": "초급"])
+        #expect(json["version"] as? Int == 1)
+        #expect(try PlanFile(data: data) == file)
+        #expect(PlanFile.Program(name: "", description: " ", difficulty: "", author: "\n") == nil)
+    }
+
+    @Test func 시작일부터_7일씩_주차를_센다() throws {
+        let file = PlanFile(logs: [0, 6, 7, 21].map {
+            WorkoutLog(date: day(2026, 1, 5 + $0), exercise: "백스쿼트")
+        })
+        var planImport = try PlanImport(file: file, context: makeContext())
+        planImport.startDate = day(2026, 12, 30)
+        #expect(planImport.items.map(\.week) == [1, 1, 2, 4])
+    }
+
     @Test func 시작일을_바꾸면_간격을_유지한_채_옮기고_예정_상태로_추가한다() throws {
         let context = try makeContext()
         let file = try PlanFile(data: sampleFile().encoded())

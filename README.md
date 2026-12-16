@@ -65,7 +65,7 @@
 | 건강 | 하루 운동을 근력 강화 운동 한 건으로 내보내기 | [#8](https://github.com/KalGookSoo/sminata/issues/8) |
 | 공유 | 텍스트 공유와 CSV 내보내기 | [#9](https://github.com/KalGookSoo/sminata/issues/9) |
 | 단축어와 Siri | 일지 추가와 조회, 최신 1RM 조회 | [#10](https://github.com/KalGookSoo/sminata/issues/10) |
-| 운동계획 공유 | 계획을 파일로 보내고, 받은 파일을 원하는 시작일에 맞춰 내 일지에 추가 | [#11](https://github.com/KalGookSoo/sminata/issues/11) |
+| 운동계획 공유 | 계획을 프로그램 정보와 함께 파일로 보내고, 받은 파일을 원하는 시작일에 맞춰 내 일지에 추가 | [#11](https://github.com/KalGookSoo/sminata/issues/11), [#27](https://github.com/KalGookSoo/sminata/issues/27) |
 | 상태 자동 판단 | 오늘 예정 모아 보기, 결과 입력, 미수행 일정 옮기기와 건너뛰기, 알림 | [#13](https://github.com/KalGookSoo/sminata/issues/13) |
 | 캘린더 보기 | 월간과 주간 캘린더에서 상태와 1RM 달성일 확인, 날짜별 목록과 추가 | [#14](https://github.com/KalGookSoo/sminata/issues/14) |
 | 위젯 | 홈 화면의 오늘 일정과 종목별 최신 1RM, 잠금 화면의 다음 일정 | [#15](https://github.com/KalGookSoo/sminata/issues/15) |

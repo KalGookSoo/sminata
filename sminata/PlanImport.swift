@@ -9,6 +9,8 @@ struct PlanImport: Identifiable {
         let plan: PlanFile.Plan
         /// 시작일에 맞춰 옮긴 운동일.
         let date: Date
+        /// 시작일이 속한 주를 1로 센 주차.
+        let week: Int
         let isSkipped: Bool
 
         var id: String { plan.id }
@@ -29,14 +31,18 @@ struct PlanImport: Identifiable {
         startDate = firstDay.localDay()
     }
 
+    var program: PlanFile.Program? { file.program }
+
     /// 운동일 사이의 간격을 유지한 채 시작일에 맞춰 옮긴 계획.
     var items: [Item] {
         // UTC 자정끼리 더하고 빼므로 서머 타임의 영향을 받지 않는다.
         let offset = startDate.storedDay().timeIntervalSince(firstDay)
         return file.plans.map { plan in
-            Item(
+            let day = plan.storedDay!
+            return Item(
                 plan: plan,
-                date: plan.storedDay!.addingTimeInterval(offset).localDay(),
+                date: day.addingTimeInterval(offset).localDay(),
+                week: Int(day.timeIntervalSince(firstDay) / 86_400) / 7 + 1,
                 isSkipped: existingIDs.contains(plan.id)
             )
         }

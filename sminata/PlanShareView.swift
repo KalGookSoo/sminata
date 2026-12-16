@@ -6,7 +6,11 @@ import SwiftUI
 struct PlanShareView: View {
     @Environment(\.dismiss) private var dismiss
 
-    let file: PlanFile
+    @State var file: PlanFile
+    @State private var name = ""
+    @State private var description = ""
+    @State private var difficulty = ""
+    @State private var author = ""
 
     var body: some View {
         NavigationStack {
@@ -14,6 +18,16 @@ struct PlanShareView: View {
                 Section {
                     Text("아래 내용이 그대로 전달됩니다. 결과와 상태는 넣지 않습니다. 보낸 뒤에는 되돌릴 수 없습니다.")
                         .foregroundStyle(.secondary)
+                }
+                Section {
+                    TextField("이름", text: $name)
+                    TextField("설명", text: $description, axis: .vertical)
+                    TextField("난이도", text: $difficulty)
+                    TextField("만든 사람", text: $author)
+                } header: {
+                    Text("프로그램 정보")
+                } footer: {
+                    Text("적은 항목만 파일에 넣습니다. 비워 두어도 보낼 수 있습니다.")
                 }
                 ForEach(days, id: \.date) { day in
                     Section {
@@ -27,6 +41,7 @@ struct PlanShareView: View {
                 }
             }
             .formStyle(.grouped)
+            .onChange(of: program) { file.program = program }
             .navigationTitle("운동계획 보내기")
 #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -44,6 +59,10 @@ struct PlanShareView: View {
 #if os(macOS)
         .frame(minWidth: 420, minHeight: 520)
 #endif
+    }
+
+    private var program: PlanFile.Program? {
+        PlanFile.Program(name: name, description: description, difficulty: difficulty, author: author)
     }
 
     private var days: [(date: Date, plans: [PlanFile.Plan])] {

@@ -15,8 +15,8 @@
 | UC-09 | 텍스트로 공유 | [#9](https://github.com/KalGookSoo/sminata/issues/9) |
 | UC-10 | CSV로 내보내기 | [#9](https://github.com/KalGookSoo/sminata/issues/9) |
 | UC-11 | 단축어와 Siri로 기록, 조회 | [#10](https://github.com/KalGookSoo/sminata/issues/10) |
-| UC-12 | 운동계획 파일 보내기 | [#11](https://github.com/KalGookSoo/sminata/issues/11) |
-| UC-13 | 받은 운동계획 추가 | [#11](https://github.com/KalGookSoo/sminata/issues/11) |
+| UC-12 | 운동계획 파일 보내기 | [#11](https://github.com/KalGookSoo/sminata/issues/11), [#27](https://github.com/KalGookSoo/sminata/issues/27) |
+| UC-13 | 받은 운동계획 추가 | [#11](https://github.com/KalGookSoo/sminata/issues/11), [#27](https://github.com/KalGookSoo/sminata/issues/27) |
 | UC-14 | 미수행 일정 정리 | [#13](https://github.com/KalGookSoo/sminata/issues/13) |
 | UC-15 | 일정 알림 받기 | [#13](https://github.com/KalGookSoo/sminata/issues/13) |
 | UC-16 | 캘린더로 일정 보기 | [#14](https://github.com/KalGookSoo/sminata/issues/14) |
@@ -162,13 +162,14 @@
   4. 사용자가 AirDrop, 메시지, 메일 등을 고른다.
 - **대안 흐름**
   - 2a. 사용자가 취소하면 파일을 보내지 않는다.
+  - 2b. 사용자가 프로그램 이름, 설명, 난이도, 만든 사람을 적으면 적은 항목만 파일에 넣는다.
 
 ## UC-13 받은 운동계획 추가
 
 - **사전 조건:** 앱이 설치되어 있고 `.sminata` 파일을 받았다.
 - **기본 흐름**
   1. 사용자가 파일을 연다.
-  2. 앱이 계획 목록을 미리 보여 준다. 시작일은 파일의 첫 운동일로 채운다.
+  2. 앱이 프로그램 정보와 기간, 주차별 계획 목록을 미리 보여 준다. 시작일은 파일의 첫 운동일로 채운다.
   3. 사용자가 필요하면 시작일을 바꾼다. 앱이 운동일 사이의 간격을 유지한 채 전체 일정을 옮겨 보여 준다.
   4. 사용자가 확인하면 앱이 예정 상태의 일정으로 추가한다.
 - **대안 흐름**

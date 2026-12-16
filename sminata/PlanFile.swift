@@ -9,6 +9,7 @@ nonisolated extension UTType {
 }
 
 /// 다른 사람과 주고받는 운동계획 파일. 결과, 상태, 1RM 기록, 보낸 사람의 정보는 넣지 않는다.
+/// 만든 사람은 사용자가 직접 적었을 때만 넣는다.
 nonisolated struct PlanFile: Codable, Equatable {
     struct Plan: Codable, Equatable, Identifiable {
         /// 같은 계획을 두 번 추가하지 않도록 비교하는 임의의 값.
@@ -21,6 +22,27 @@ nonisolated struct PlanFile: Codable, Equatable {
         let sets: String
         let method: String
         let plan: String
+    }
+
+    /// 어떤 프로그램인지 알려 주는 선택 항목. 적지 않은 항목은 `nil`이다.
+    struct Program: Codable, Equatable {
+        let name: String?
+        let description: String?
+        let difficulty: String?
+        let author: String?
+
+        /// 모든 항목이 비어 있으면 `nil`이다.
+        init?(name: String, description: String, difficulty: String, author: String) {
+            func filled(_ text: String) -> String? {
+                let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                return text.isEmpty ? nil : text
+            }
+            self.name = filled(name)
+            self.description = filled(description)
+            self.difficulty = filled(difficulty)
+            self.author = filled(author)
+            if self.name == nil, self.description == nil, self.difficulty == nil, self.author == nil { return nil }
+        }
     }
 
     enum FileError: LocalizedError {
@@ -43,6 +65,8 @@ nonisolated struct PlanFile: Codable, Equatable {
     fileprivate static let dayFormat = Date.ISO8601FormatStyle().year().month().day()
 
     let version: Int
+    /// 이 항목을 모르는 이전 버전의 앱은 무시하고 일정만 읽는다.
+    var program: Program?
     let plans: [Plan]
 
     /// 운동일과 작성한 순서대로 넣는다. 여러 기기에서 같은 파일을 추가해 식별자가 겹치는 기록은 하나만 넣는다.
@@ -80,6 +104,14 @@ nonisolated struct PlanFile: Codable, Equatable {
               })
         else { throw FileError.damaged }
         self = file
+        program = file.program.flatMap {
+            Program(
+                name: $0.name ?? "",
+                description: $0.description ?? "",
+                difficulty: $0.difficulty ?? "",
+                author: $0.author ?? ""
+            )
+        }
     }
 
     func encoded() throws -> Data {
