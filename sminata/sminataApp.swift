@@ -10,6 +10,8 @@ struct sminataApp: App {
             ContentView()
         }
         .modelContainer(.shared)
+        // 캘린더의 날짜 칸에 종목이 들어가는 크기. iPhone과 iPad에서는 쓰이지 않는다.
+        .defaultSize(width: 1200, height: 800)
 #if os(macOS)
         Settings {
             SettingsView()

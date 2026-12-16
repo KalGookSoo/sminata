@@ -96,19 +96,32 @@ struct ContentView: View {
                     }
                 }
             }
+        } else if showsCalendar && (screen ?? .workouts) == .workouts {
+            // 캘린더는 목록 칸에 넣지 않고 남은 너비를 모두 쓴다.
+            NavigationSplitView {
+                sidebar
+            } detail: {
+                NavigationStack {
+                    list(for: .workouts)
+                }
+            }
         } else {
             NavigationSplitView {
-                List(Screen.allCases, id: \.self, selection: $screen) { screen in
-                    Label(screen.title, systemImage: screen.systemImage)
-                }
-                .navigationSplitViewColumnWidth(min: 140, ideal: 180)
+                sidebar
             } content: {
                 list(for: screen ?? .workouts)
-                    .navigationSplitViewColumnWidth(min: showsCalendar ? 320 : 240, ideal: 320)
+                    .navigationSplitViewColumnWidth(min: 240, ideal: 320)
             } detail: {
                 detail(for: screen ?? .workouts)
             }
         }
+    }
+
+    private var sidebar: some View {
+        List(Screen.allCases, id: \.self, selection: $screen) { screen in
+            Label(screen.title, systemImage: screen.systemImage)
+        }
+        .navigationSplitViewColumnWidth(min: 140, ideal: 180)
     }
 
     @ViewBuilder
@@ -119,7 +132,7 @@ struct ContentView: View {
                 selection: $selectedLog,
                 showsCalendar: $showsCalendar,
                 day: $selectedDay,
-                showsDayList: horizontalSizeClass == .compact
+                isCompact: horizontalSizeClass == .compact
             )
         case .oneRepMax: OneRepMaxListView(selection: $selectedExercise)
 #if !os(macOS)
@@ -131,11 +144,7 @@ struct ContentView: View {
     @ViewBuilder
     private func detail(for screen: Screen) -> some View {
         switch screen {
-        case .workouts:
-            WorkoutSelectionView(
-                selection: $selectedLog,
-                day: showsCalendar && horizontalSizeClass != .compact ? selectedDay : nil
-            )
+        case .workouts: WorkoutSelectionView(selection: $selectedLog)
         case .oneRepMax: OneRepMaxSelectionView(selection: selectedExercise)
 #if !os(macOS)
         case .settings: ContentUnavailableView("설정", systemImage: "gearshape")

@@ -15,8 +15,7 @@ struct WorkoutListView: View {
     @Binding var showsCalendar: Bool
     /// 캘린더에서 고른 날.
     @Binding var day: Date
-    /// 고른 날의 일정을 캘린더 아래에 보여 줄지. 넓은 화면에서는 옆 칸에 보여 준다.
-    let showsDayList: Bool
+    let isCompact: Bool
 
     @State private var isAdding = false
     @State private var isExporting = false
@@ -26,13 +25,13 @@ struct WorkoutListView: View {
         Group {
             if !showsCalendar {
                 list
-            } else if showsDayList {
+            } else if isCompact {
                 VStack(spacing: 0) {
                     calendar
-                    WorkoutDayList(day: day, logs: logs, records: records, selection: $selection, onDelete: delete)
+                    dayList
                 }
             } else {
-                ScrollView { calendar }
+                wideCalendar
             }
         }
         .safeAreaBar(edge: .top) {
@@ -42,6 +41,7 @@ struct WorkoutListView: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
+            .frame(maxWidth: isCompact ? .infinity : 320)
             .padding(.horizontal, Spacing.large)
             .padding(.bottom, Spacing.medium)
         }
@@ -79,7 +79,35 @@ struct WorkoutListView: View {
     }
 
     private var calendar: some View {
-        WorkoutCalendarView(logs: logs, records: records, day: $day, isCollapsible: showsDayList)
+        WorkoutCalendarView(logs: logs, records: records, day: $day, isCompact: isCompact)
+    }
+
+    private var dayList: some View {
+        WorkoutDayList(day: day, logs: logs, records: records, selection: $selection, onDelete: delete)
+    }
+
+    /// 너비가 넉넉하면 고른 날의 일정을 캘린더 오른쪽에, 아니면 아래에 둔다.
+    private var wideCalendar: some View {
+        GeometryReader { geometry in
+            if geometry.size.width >= 950 {
+                HStack(spacing: 0) {
+                    calendar
+                    Divider()
+                    dayList.frame(width: 320)
+                }
+            } else {
+                VStack(spacing: 0) {
+                    calendar
+                    Divider()
+                    dayList.frame(height: geometry.size.height / 3)
+                }
+            }
+        }
+        .navigationDestination(item: $selection) { id in
+            if let log = logs.first(where: { $0.id == id }) {
+                WorkoutDetailView(log: log) { delete([log]) }
+            }
+        }
     }
 
     @ViewBuilder
@@ -124,34 +152,20 @@ struct WorkoutListView: View {
     }
 }
 
-/// 목록에서 선택한 기록의 상세. 선택한 기록이 없으면 안내를, 캘린더에서는 고른 날의 일정을 보여 준다.
+/// 목록에서 선택한 기록의 상세. 선택한 기록이 없으면 안내를 보여 준다.
 struct WorkoutSelectionView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query(sort: WorkoutLog.listOrder)
-    private var logs: [WorkoutLog]
-    @Query(sort: OneRepMax.listOrder)
-    private var records: [OneRepMax]
+    @Query private var logs: [WorkoutLog]
 
     @Binding var selection: WorkoutLog.ID?
-    /// 캘린더에서 고른 날. 고른 날의 일정을 이 칸에 보여 주지 않으면 `nil`이다.
-    let day: Date?
     @State private var isDeleteFailed = false
 
     var body: some View {
         Group {
-            if let day {
-                NavigationStack {
-                    WorkoutDayList(day: day, logs: logs, records: records, selection: $selection, onDelete: delete)
-                        .navigationDestination(item: $selection) { id in
-                            if let log = logs.first(where: { $0.id == id }) {
-                                WorkoutDetailView(log: log) { delete([log]) }
-                            }
-                        }
-                }
             // 다른 기기에서 삭제된 기록을 참조하지 않도록 목록에서 다시 찾는다.
-            } else if let log = logs.first(where: { $0.id == selection }) {
+            if let log = logs.first(where: { $0.id == selection }) {
                 NavigationStack {
-                    WorkoutDetailView(log: log) { delete([log]) }
+                    WorkoutDetailView(log: log) { delete(log) }
                 }
                 .id(log.id)
             } else {
@@ -161,11 +175,11 @@ struct WorkoutSelectionView: View {
         .alert("삭제하지 못했습니다", isPresented: $isDeleteFailed) {}
     }
 
-    private func delete(_ targets: [WorkoutLog]) {
+    private func delete(_ log: WorkoutLog) {
         selection = nil
         withAnimation {
             do {
-                try modelContext.deleteAndSave(targets)
+                try modelContext.deleteAndSave([log])
             } catch {
                 isDeleteFailed = true
             }
