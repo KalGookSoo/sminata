@@ -20,6 +20,7 @@
 | UC-14 | 미수행 일정 정리 | [#13](https://github.com/KalGookSoo/sminata/issues/13) |
 | UC-15 | 일정 알림 받기 | [#13](https://github.com/KalGookSoo/sminata/issues/13) |
 | UC-16 | 캘린더로 일정 보기 | [#14](https://github.com/KalGookSoo/sminata/issues/14) |
+| UC-17 | 위젯으로 일정과 1RM 보기 | [#17](https://github.com/KalGookSoo/sminata/issues/17), [#18](https://github.com/KalGookSoo/sminata/issues/18), [#19](https://github.com/KalGookSoo/sminata/issues/19) |
 
 기기 간 동기화([#1](https://github.com/KalGookSoo/sminata/issues/1))는 사용자가 따로 조작하지 않으며, 모든 유즈케이스에 적용된다.
 
@@ -205,3 +206,13 @@
 - **대안 흐름**
   - 2a. 이전 달이나 다음 달로 옮기거나 오늘로 돌아온다.
   - 2b. iPhone에서 캘린더를 위로 밀면 한 주만 보이고, 아래로 밀면 한 달이 보인다.
+
+## UC-17 위젯으로 일정과 1RM 보기
+
+- **사전 조건:** 앱을 한 번 이상 열었고 위젯을 추가했다.
+- **기본 흐름**
+  1. 사용자가 홈 화면이나 잠금 화면에서 오늘 일정을 확인한다. 자정이 지나면 새 날짜의 일정으로 바뀐다.
+  2. 사용자가 위젯을 누르면 앱이 오늘 일정을 연다.
+- **대안 흐름**
+  - 1a. 오늘 일정이 없거나 남아 있지 않으면 위젯이 그 상태를 알린다.
+  - 1b. 1RM 위젯이면 위젯 편집에서 고른 종목의 최신 1RM을 보여 주고, 누르면 그 종목의 이력을 연다.

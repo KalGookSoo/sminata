@@ -10,7 +10,7 @@ nonisolated struct ExerciseOptionsProvider: DynamicOptionsProvider {
     }
 }
 
-nonisolated struct OneRepMaxWidgetIntent: WidgetConfigurationIntent {
+struct OneRepMaxWidgetIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "1RM"
     static let description = IntentDescription("보여 줄 종목을 고릅니다.")
 
@@ -33,15 +33,15 @@ nonisolated struct OneRepMaxProvider: AppIntentTimelineProvider {
     }
 
     func snapshot(for configuration: OneRepMaxWidgetIntent, in context: Context) async -> OneRepMaxEntry {
-        context.isPreview ? placeholder(in: context) : entry(for: configuration)
+        context.isPreview ? placeholder(in: context) : await entry(for: configuration)
     }
 
     func timeline(for configuration: OneRepMaxWidgetIntent, in context: Context) async -> Timeline<OneRepMaxEntry> {
         // 날짜가 지나도 내용이 바뀌지 않으므로, 앱이 갱신할 때까지 그대로 둔다.
-        Timeline(entries: [entry(for: configuration)], policy: .never)
+        Timeline(entries: [await entry(for: configuration)], policy: .never)
     }
 
-    private func entry(for configuration: OneRepMaxWidgetIntent) -> OneRepMaxEntry {
+    @MainActor private func entry(for configuration: OneRepMaxWidgetIntent) -> OneRepMaxEntry {
         let records = WidgetSnapshot.load().records
         let record = if let exercise = configuration.exercise {
             records.first { $0.exercise == exercise }
@@ -76,6 +76,9 @@ private struct OneRepMaxWidgetView: View {
                     .font(.headline)
                     .lineLimit(2)
                 Spacer(minLength: 0)
+                Text("1RM")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 Text(record.load)
                     .font(.title.weight(.semibold))
                     .lineLimit(2)

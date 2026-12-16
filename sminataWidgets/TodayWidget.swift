@@ -43,7 +43,15 @@ struct TodayWidget: Widget {
         }
         .configurationDisplayName("오늘 일정")
         .description("오늘 할 운동을 보여 줍니다.")
-        .supportedFamilies([.systemSmall, .systemMedium])
+        .supportedFamilies(families)
+    }
+
+    private var families: [WidgetFamily] {
+#if os(iOS)
+        [.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline]
+#else
+        [.systemSmall, .systemMedium]
+#endif
     }
 }
 
@@ -52,14 +60,75 @@ private struct TodayWidgetView: View {
     let entry: TodayEntry
 
     var body: some View {
-        if entry.workouts.isEmpty {
+        switch family {
+#if os(iOS)
+        case .accessoryCircular: circular
+        case .accessoryRectangular: rectangular
+        case .accessoryInline: inline
+#endif
+        case _ where entry.workouts.isEmpty:
             ContentUnavailableView("오늘 일정이 없습니다", systemImage: "calendar")
-        } else if family == .systemSmall {
-            small
-        } else {
-            medium
+        case .systemSmall: small
+        default: medium
         }
     }
+
+#if os(iOS)
+    /// 아직 결과를 기다리는 일정.
+    private var remaining: [WidgetSnapshot.Workout] {
+        entry.workouts.filter { $0.progress == .planned }
+    }
+
+    private var circular: some View {
+        ZStack {
+            AccessoryWidgetBackground()
+            if remaining.isEmpty {
+                Image(systemName: "checkmark")
+                    .font(.title2)
+                    .accessibilityLabel("남은 일정이 없습니다")
+            } else {
+                VStack(spacing: 0) {
+                    Text("\(remaining.count)")
+                        .font(.title2.weight(.semibold))
+                        .monospacedDigit()
+                    Text("남음").font(.caption2)
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("남은 일정 \(remaining.count)개")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var rectangular: some View {
+        if let next = remaining.first {
+            VStack(alignment: .leading, spacing: 0) {
+                Text("다음 일정").font(.caption)
+                Text(next.exercise)
+                    .font(.headline)
+                    .lineLimit(1)
+                    .privacySensitive()
+                Text(next.summary)
+                    .lineLimit(1)
+                    .monospacedDigit()
+                    .privacySensitive()
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            Text("오늘 남은 일정이 없습니다")
+        }
+    }
+
+    @ViewBuilder
+    private var inline: some View {
+        if let next = remaining.first {
+            Text([next.exercise, next.load].filter { !$0.isEmpty }.joined(separator: " "))
+                .privacySensitive()
+        } else {
+            Text("남은 일정 없음")
+        }
+    }
+#endif
 
     private var header: some View {
         HStack {
