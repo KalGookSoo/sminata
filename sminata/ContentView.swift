@@ -94,8 +94,15 @@ struct ContentView: View {
 
     private func openPlan(_ url: URL) {
         do {
-            let file = try PlanFile(data: try Data(securityScoped: url))
-            planImport = try PlanImport(file: file, context: modelContext)
+            if url.isFileURL {
+                let file = try PlanFile(data: try Data(securityScoped: url))
+                planImport = try PlanImport(file: file, context: modelContext)
+            } else {
+                var planImport = try PlanImport(file: PlanLink.file(from: url), context: modelContext)
+                // 공식 프로그램의 날짜는 예시이고 링크는 나중에 열 수 있으므로, 지난 날짜로 시작하지 않게 한다.
+                planImport.startDate = max(planImport.startDate, today)
+                self.planImport = planImport
+            }
         } catch {
             planError = error.localizedDescription
         }

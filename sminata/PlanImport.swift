@@ -17,7 +17,7 @@ struct PlanImport: Identifiable {
     }
 
     let id = UUID()
-    private let file: PlanFile
+    let file: PlanFile
     private let firstDay: Date
     private let existingIDs: Set<String>
 

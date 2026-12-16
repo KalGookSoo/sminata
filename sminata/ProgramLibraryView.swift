@@ -68,7 +68,7 @@ struct ProgramLibraryView: View {
                 if let opening { await open(opening) }
             }
             .sheet(item: $planImport) { planImport in
-                PlanImportView(planImport: planImport)
+                PlanImportView(planImport: planImport, link: try? PlanLink.url(for: planImport.file))
             }
             .alert(
                 "프로그램을 열지 못했습니다",

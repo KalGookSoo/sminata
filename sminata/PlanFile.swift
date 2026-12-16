@@ -52,7 +52,7 @@ nonisolated struct PlanFile: Codable, Equatable {
         var errorDescription: String? {
             switch self {
             case .damaged: "파일이 손상되었거나 운동계획 파일이 아닙니다."
-            case .unsupportedVersion: "지원하지 않는 버전의 파일입니다. 앱을 최신 버전으로 업데이트한 뒤 다시 여세요."
+            case .unsupportedVersion: "지원하지 않는 버전의 운동계획입니다. 앱을 최신 버전으로 업데이트한 뒤 다시 여세요."
             }
         }
     }

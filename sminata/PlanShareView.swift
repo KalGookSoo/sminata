@@ -16,8 +16,11 @@ struct PlanShareView: View {
         NavigationStack {
             Form {
                 Section {
-                    Text("아래 내용이 그대로 전달됩니다. 결과와 상태는 넣지 않습니다. 보낸 뒤에는 되돌릴 수 없습니다.")
+                    Text("아래 내용이 그대로 전달됩니다. 결과와 상태는 넣지 않습니다. 보낸 뒤에는 되돌릴 수 없고, 링크를 가진 사람은 누구나 내용을 볼 수 있습니다.")
                         .foregroundStyle(.secondary)
+                    if link == nil {
+                        Text("내용이 길어 링크에 담을 수 없습니다. 파일로 보내세요.")
+                    }
                 }
                 Section {
                     TextField("이름", text: $name)
@@ -27,7 +30,7 @@ struct PlanShareView: View {
                 } header: {
                     Text("프로그램 정보")
                 } footer: {
-                    Text("적은 항목만 파일에 넣습니다. 비워 두어도 보낼 수 있습니다.")
+                    Text("적은 항목만 넣습니다. 비워 두어도 보낼 수 있습니다.")
                 }
                 ForEach(days, id: \.date) { day in
                     Section {
@@ -51,14 +54,28 @@ struct PlanShareView: View {
                     Button("닫기") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    ShareLink("보내기", item: file, preview: SharePreview("운동계획 \(file.plans.count)개"))
-                        .help("보내기")
+                    Menu("보내기", systemImage: "square.and.arrow.up") {
+                        ShareLink(item: file, preview: SharePreview("운동계획 \(file.plans.count)개")) {
+                            Label("파일로 보내기", systemImage: "doc")
+                        }
+                        if let link {
+                            ShareLink(item: link) {
+                                Label("링크로 보내기", systemImage: "link")
+                            }
+                        }
+                    }
+                    .help("보내기")
                 }
             }
         }
 #if os(macOS)
         .frame(minWidth: 420, minHeight: 520)
 #endif
+    }
+
+    /// 링크에 담기에 너무 길면 `nil`이다.
+    private var link: URL? {
+        try? PlanLink.url(for: file)
     }
 
     private var program: PlanFile.Program? {

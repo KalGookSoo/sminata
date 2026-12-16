@@ -9,6 +9,8 @@ struct PlanImportView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State var planImport: PlanImport
+    /// 공식 프로그램을 다른 사람에게 보낼 링크. 받은 운동계획이면 `nil`이다.
+    var link: URL?
     @State private var isSaveFailed = false
 
     var body: some View {
@@ -20,6 +22,9 @@ struct PlanImportView: View {
             Form {
                 if let program = planImport.program {
                     ProgramSection(program: program)
+                }
+                if let link {
+                    ShareLink("링크로 보내기", item: link)
                 }
                 Section {
                     DatePicker("시작일", selection: $planImport.startDate, displayedComponents: .date)

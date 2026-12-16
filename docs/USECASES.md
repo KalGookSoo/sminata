@@ -15,8 +15,8 @@
 | UC-09 | 텍스트로 공유 | [#9](https://github.com/KalGookSoo/sminata/issues/9) |
 | UC-10 | CSV로 내보내기 | [#9](https://github.com/KalGookSoo/sminata/issues/9) |
 | UC-11 | 단축어와 Siri로 기록, 조회 | [#10](https://github.com/KalGookSoo/sminata/issues/10) |
-| UC-12 | 운동계획 파일 보내기 | [#11](https://github.com/KalGookSoo/sminata/issues/11), [#27](https://github.com/KalGookSoo/sminata/issues/27) |
-| UC-13 | 받은 운동계획 추가 | [#11](https://github.com/KalGookSoo/sminata/issues/11), [#27](https://github.com/KalGookSoo/sminata/issues/27) |
+| UC-12 | 운동계획 보내기 | [#11](https://github.com/KalGookSoo/sminata/issues/11), [#27](https://github.com/KalGookSoo/sminata/issues/27), [#40](https://github.com/KalGookSoo/sminata/issues/40) |
+| UC-13 | 받은 운동계획 추가 | [#11](https://github.com/KalGookSoo/sminata/issues/11), [#27](https://github.com/KalGookSoo/sminata/issues/27), [#40](https://github.com/KalGookSoo/sminata/issues/40) |
 | UC-14 | 미수행 일정 정리 | [#13](https://github.com/KalGookSoo/sminata/issues/13) |
 | UC-15 | 일정 알림 받기 | [#13](https://github.com/KalGookSoo/sminata/issues/13) |
 | UC-16 | 캘린더로 일정 보기 | [#14](https://github.com/KalGookSoo/sminata/issues/14) |
@@ -155,27 +155,29 @@
   - 1b. 종목의 최신 1RM 가져오기를 실행하면 앱이 달성일이 가장 최근인 기록을 돌려준다.
   - 1c. 조회할 일정이 없으면 이유를 알린다.
 
-## UC-12 운동계획 파일 보내기
+## UC-12 운동계획 보내기
 
 - **사전 조건:** 저장된 일정이 있다.
 - **기본 흐름**
   1. 사용자가 일정을 하나 이상 선택하고 운동계획 보내기를 고른다.
-  2. 앱이 파일에 들어갈 내용을 보여 준다. 결과, 상태, 1RM 기록은 넣지 않는다.
-  3. 사용자가 확인하면 앱이 `.sminata` 파일을 만들어 시스템 공유 시트를 연다.
+  2. 앱이 전달할 내용을 보여 준다. 결과, 상태, 1RM 기록은 넣지 않는다.
+  3. 사용자가 파일이나 링크를 고르면 앱이 `.sminata` 파일이나 같은 내용을 담은 링크를 만들어 시스템 공유 시트를 연다.
   4. 사용자가 AirDrop, 메시지, 메일 등을 고른다.
 - **대안 흐름**
-  - 2a. 사용자가 취소하면 파일을 보내지 않는다.
-  - 2b. 사용자가 프로그램 이름, 설명, 난이도, 만든 사람을 적으면 적은 항목만 파일에 넣는다.
+  - 2a. 사용자가 취소하면 아무것도 보내지 않는다.
+  - 2b. 사용자가 프로그램 이름, 설명, 난이도, 만든 사람을 적으면 적은 항목만 넣는다.
+  - 2c. 링크에 담기에 너무 길면 앱이 이유를 알리고 파일만 고를 수 있게 한다.
 
 ## UC-13 받은 운동계획 추가
 
-- **사전 조건:** 앱이 설치되어 있고 `.sminata` 파일을 받았다.
+- **사전 조건:** 앱이 설치되어 있고 `.sminata` 파일이나 운동계획 링크를 받았다.
 - **기본 흐름**
-  1. 사용자가 파일을 연다.
-  2. 앱이 프로그램 정보와 기간, 주차별 계획 목록을 미리 보여 준다. 시작일은 파일의 첫 운동일로 채운다.
+  1. 사용자가 파일이나 링크를 연다.
+  2. 앱이 프로그램 정보와 기간, 주차별 계획 목록을 미리 보여 준다. 시작일은 첫 운동일로 채운다. 링크의 첫 운동일이 지났으면 오늘로 채운다.
   3. 사용자가 필요하면 시작일을 바꾼다. 앱이 운동일 사이의 간격을 유지한 채 전체 일정을 옮겨 보여 준다.
   4. 사용자가 확인하면 앱이 예정 상태의 일정으로 추가한다.
 - **대안 흐름**
+  - 1a. 앱이 없으면 링크가 앱을 소개하는 웹 페이지를 연다.
   - 2a. 손상되었거나 지원하지 않는 버전이면 앱이 이유를 알리고 중단한다.
   - 2b. 이미 추가한 계획은 건너뛸 항목으로 표시한다.
   - 4a. 사용자가 취소하면 아무것도 저장하지 않는다.
@@ -267,6 +269,7 @@
 - **대안 흐름**
   - 2a. 오프라인이거나 목록을 읽지 못하면 앱이 이유를 알린다. 사용자가 다시 시도할 수 있다.
   - 3a. 파일을 읽지 못하면 앱이 이유를 알리고 목록으로 돌아간다.
+  - 3b. 미리보기에서 프로그램을 링크로 보낼 수 있다.
 
 ## UC-22 프로그램 제안
 
