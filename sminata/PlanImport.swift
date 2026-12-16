@@ -19,7 +19,7 @@ struct PlanImport: Identifiable {
     let id = UUID()
     let file: PlanFile
     private let firstDay: Date
-    private let existingIDs: Set<String>
+    private let existing: Set<[String]>
 
     /// 첫 운동일이 될 날짜. 기본값은 파일의 첫 운동일이다.
     var startDate: Date
@@ -27,11 +27,14 @@ struct PlanImport: Identifiable {
     init(file: PlanFile, context: ModelContext) throws {
         self.file = file
         firstDay = file.plans.compactMap(\.storedDay).min()!
-        existingIDs = Set(try context.fetch(FetchDescriptor<WorkoutLog>()).map(\.planID))
+        existing = Set(try context.fetch(FetchDescriptor<WorkoutLog>()).map { Self.key(id: $0.planID, day: $0.storedDay) })
         startDate = firstDay.localDay()
     }
 
     var program: PlanFile.Program? { file.program }
+
+    /// 같은 계획도 다른 날짜에는 다시 추가할 수 있도록 운동일까지 비교한다.
+    private static func key(id: String, day: Date) -> [String] { [id, "\(day)"] }
 
     /// 운동일 사이의 간격을 유지한 채 시작일에 맞춰 옮긴 계획.
     var items: [Item] {
@@ -39,11 +42,12 @@ struct PlanImport: Identifiable {
         let offset = startDate.storedDay().timeIntervalSince(firstDay)
         return file.plans.map { plan in
             let day = plan.storedDay!
+            let movedDay = day.addingTimeInterval(offset)
             return Item(
                 plan: plan,
-                date: day.addingTimeInterval(offset).localDay(),
+                date: movedDay.localDay(),
                 week: Int(day.timeIntervalSince(firstDay) / 86_400) / 7 + 1,
-                isSkipped: existingIDs.contains(plan.id)
+                isSkipped: existing.contains(Self.key(id: plan.id, day: movedDay))
             )
         }
     }

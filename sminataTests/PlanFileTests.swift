@@ -79,21 +79,37 @@ struct PlanFileTests {
             == ["60kg", "5", "5", "E2MOM", "같은 속도 유지"])
     }
 
-    @Test func 이미_추가한_계획은_건너뛴다() throws {
+    @Test func 같은_날짜에_이미_추가한_계획은_건너뛴다() throws {
         let context = try makeContext()
         let file = sampleFile()
         try PlanImport(file: file, context: context).save(in: context)
-        // 추가한 뒤 날짜를 고쳐도 같은 계획으로 본다.
-        let log = try #require(try context.fetch(FetchDescriptor<WorkoutLog>()).first)
-        log.date = day(2030, 1, 1)
-
         let again = try PlanImport(file: file, context: context)
         #expect(again.items.map(\.isSkipped) == [true, true])
         try again.save(in: context)
         #expect(try context.fetchCount(FetchDescriptor<WorkoutLog>()) == 2)
 
         // 받은 계획을 다시 보내도 식별자가 유지된다.
+        let log = try #require(try context.fetch(FetchDescriptor<WorkoutLog>()).first)
         #expect(PlanFile(logs: [log, log]).plans.map(\.id) == [log.shareID])
+    }
+
+    @Test func 같은_계획도_다른_날짜에는_다시_추가하고_모두_보낼_수_있다() throws {
+        let context = try makeContext()
+        let file = sampleFile()
+        try PlanImport(file: file, context: context).save(in: context)
+
+        var again = try PlanImport(file: file, context: context)
+        again.startDate = day(2026, 3, 1)
+        #expect(again.items.map(\.isSkipped) == [false, false])
+        try again.save(in: context)
+        // 동기화로 겹친 기록을 지울 때도 다시 추가한 기록은 남는다.
+        try context.deleteDuplicates()
+        let logs = try context.fetch(FetchDescriptor<WorkoutLog>())
+        #expect(logs.count == 4)
+
+        let shared = try PlanFile(data: PlanFile(logs: logs).encoded())
+        #expect(shared.plans.map(\.date) == ["2026-02-27", "2026-03-01", "2026-03-01", "2026-03-03"])
+        #expect(Set(file.plans.map(\.id)).isSubset(of: shared.plans.map(\.id)))
     }
 
     @Test func 손상되었거나_지원하지_않는_버전이면_이유를_구분해_알린다() throws {

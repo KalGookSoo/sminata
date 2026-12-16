@@ -12,7 +12,7 @@ nonisolated extension UTType {
 /// 만든 사람은 사용자가 직접 적었을 때만 넣는다.
 nonisolated struct PlanFile: Codable, Equatable {
     struct Plan: Codable, Equatable, Identifiable {
-        /// 같은 계획을 두 번 추가하지 않도록 비교하는 임의의 값.
+        /// 같은 계획을 같은 날짜에 두 번 추가하지 않도록 비교하는 임의의 값.
         let id: String
         /// `2026-01-05` 형식의 운동일.
         let date: String
@@ -69,17 +69,22 @@ nonisolated struct PlanFile: Codable, Equatable {
     var program: Program?
     let plans: [Plan]
 
-    /// 운동일과 작성한 순서대로 넣는다. 여러 기기에서 같은 파일을 추가해 식별자가 겹치는 기록은 하나만 넣는다.
+    /// 운동일과 작성한 순서대로 넣는다. 여러 기기에서 같은 파일을 추가해 식별자와 운동일이 겹치는 기록은 하나만 넣는다.
     @MainActor init(logs: [WorkoutLog]) {
         version = Self.currentVersion
+        var added: Set<[String]> = []
         var ids: Set<String> = []
         plans = logs
             .sorted { ($0.storedDay, $0.createdAt) < ($1.storedDay, $1.createdAt) }
-            .filter { ids.insert($0.planID).inserted }
+            .filter { added.insert([$0.planID, "\($0.storedDay)"]).inserted }
             .map { log in
-                Plan(
-                    id: log.planID,
-                    date: log.storedDay.formatted(Self.dayFormat),
+                let date = log.storedDay.formatted(Self.dayFormat)
+                // 같은 계획을 여러 날짜에 추가했으면 파일 안에서 식별자가 겹치지 않도록 운동일을 붙인다.
+                var id = log.planID
+                while !ids.insert(id).inserted { id += "/\(date)" }
+                return Plan(
+                    id: id,
+                    date: date,
                     exercise: log.exercise,
                     load: log.load,
                     reps: log.reps,

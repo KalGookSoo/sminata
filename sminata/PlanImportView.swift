@@ -126,7 +126,7 @@ struct PlanRow: View {
                 Text(plan.plan)
             }
             if isSkipped {
-                Text("이미 추가한 계획이라 건너뜁니다")
+                Text("이 날짜에 이미 추가한 계획이라 건너뜁니다")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
