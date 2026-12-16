@@ -10,8 +10,6 @@ struct OneRepMaxHistoryView: View {
     /// 한 종목의 기록. 최신 달성일부터 정렬되어 있고 비어 있지 않다.
     let records: [OneRepMax]
 
-    @Query private var logs: [WorkoutLog]
-
     @State private var editing: OneRepMax?
     @State private var sharing: OneRepMax?
     @State private var deleting: OneRepMax?
@@ -20,7 +18,7 @@ struct OneRepMaxHistoryView: View {
     var body: some View {
         List {
             Section {
-                GrowthChart(growth: Growth(records: records, logs: exerciseLogs))
+                GrowthChart(growth: Growth(records: records))
             }
             Section {
                 PercentageTable(load: records[0].load)
@@ -47,10 +45,6 @@ struct OneRepMaxHistoryView: View {
             PRCardView(card: PRCard(record: record, in: records))
         }
         .alert("삭제하지 못했습니다", isPresented: $isDeleteFailed) {}
-    }
-
-    private var exerciseLogs: [WorkoutLog] {
-        logs.filter { $0.exercise.trimmingCharacters(in: .whitespacesAndNewlines) == exercise }
     }
 
     private func row(_ record: OneRepMax) -> some View {
