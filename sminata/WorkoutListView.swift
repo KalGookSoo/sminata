@@ -22,6 +22,7 @@ struct WorkoutListView: View {
 
     @State private var isAdding = false
     @State private var isExporting = false
+    @State private var isBrowsingPrograms = false
     @State private var isDeleteFailed = false
 
     var body: some View {
@@ -65,6 +66,12 @@ struct WorkoutListView: View {
         }
         .toolbar {
             ToolbarItem {
+                Button("프로그램", systemImage: "books.vertical") {
+                    isBrowsingPrograms = true
+                }
+                .help("프로그램")
+            }
+            ToolbarItem {
                 Button("내보내기", systemImage: "square.and.arrow.up") {
                     isExporting = true
                 }
@@ -83,6 +90,9 @@ struct WorkoutListView: View {
         }
         .sheet(isPresented: $isExporting) {
             WorkoutExportView()
+        }
+        .sheet(isPresented: $isBrowsingPrograms) {
+            ProgramLibraryView()
         }
         .alert("삭제하지 못했습니다", isPresented: $isDeleteFailed) {}
     }

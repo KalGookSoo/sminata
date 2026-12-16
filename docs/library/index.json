@@ -1,0 +1,10 @@
+{
+  "programs": [
+    {
+      "file": "first-strength-4-weeks.sminata",
+      "name": "처음 시작하는 근력 4주",
+      "description": "일주일에 세 번, 여섯 가지 기본 종목을 번갈아 하며 자세와 무게를 익힌다. 4주차에는 양을 줄인다. 통증이 있으면 멈춘다.",
+      "difficulty": "초급"
+    }
+  ]
+}

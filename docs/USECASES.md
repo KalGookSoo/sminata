@@ -24,6 +24,7 @@
 | UC-18 | PR 카드 공유 | [#21](https://github.com/KalGookSoo/sminata/issues/21), [#22](https://github.com/KalGookSoo/sminata/issues/22), [#24](https://github.com/KalGookSoo/sminata/issues/24) |
 | UC-19 | 무게 계산 | [#36](https://github.com/KalGookSoo/sminata/issues/36), [#37](https://github.com/KalGookSoo/sminata/issues/37), [#38](https://github.com/KalGookSoo/sminata/issues/38) |
 | UC-20 | 종목별 성장 확인 | [#34](https://github.com/KalGookSoo/sminata/issues/34), [#35](https://github.com/KalGookSoo/sminata/issues/35), [#39](https://github.com/KalGookSoo/sminata/issues/39) |
+| UC-21 | 라이브러리에서 프로그램 추가 | [#28](https://github.com/KalGookSoo/sminata/issues/28) |
 
 기기 간 동기화([#1](https://github.com/KalGookSoo/sminata/issues/1))는 사용자가 따로 조작하지 않으며, 모든 유즈케이스에 적용된다.
 
@@ -252,3 +253,14 @@
   - 2c. 사용자가 추정 1RM 표시를 끄면 실제 1RM만 보여 준다.
   - 2d. 10회를 넘거나 부하와 횟수를 숫자 하나로 읽을 수 없는 일정은 추정에 쓰지 않는다.
   - 3a. 최신 1RM을 무게로 읽을 수 없으면 표 대신 이유를 알린다.
+
+## UC-21 라이브러리에서 프로그램 추가
+
+- **사전 조건:** 인터넷에 연결되어 있다.
+- **기본 흐름**
+  1. 사용자가 일정 화면에서 프로그램을 연다.
+  2. 앱이 개발자가 올린 프로그램 목록을 내려받아 이름, 설명, 난이도를 보여 준다.
+  3. 사용자가 프로그램을 고르면 앱이 운동계획 미리보기를 연다. 시작일은 오늘로 채운다. 이후는 UC-13과 같다.
+- **대안 흐름**
+  - 2a. 오프라인이거나 목록을 읽지 못하면 앱이 이유를 알린다. 사용자가 다시 시도할 수 있다.
+  - 3a. 파일을 읽지 못하면 앱이 이유를 알리고 목록으로 돌아간다.
