@@ -41,6 +41,7 @@ struct OneRepMaxShareView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     ShareLink("공유", item: OneRepMax.shareText(of: records.filter { selection.contains($0.id) }))
+                        .help("공유")
                         .disabled(selection.isEmpty)
                 }
             }

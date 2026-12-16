@@ -29,12 +29,14 @@ struct OneRepMaxListView: View {
                 Button("공유", systemImage: "square.and.arrow.up") {
                     isSharing = true
                 }
+                .help("공유")
                 .disabled(groups.isEmpty)
             }
             ToolbarItem(placement: .primaryAction) {
                 Button("1RM 추가", systemImage: "plus") {
                     isAdding = true
                 }
+                .help("1RM 추가")
             }
         }
         // 마지막 기록을 삭제하거나 종목을 바꿔 묶음이 사라지면 목록으로 돌아간다.

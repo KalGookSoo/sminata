@@ -40,12 +40,14 @@ struct WorkoutListView: View {
                 Button("내보내기", systemImage: "square.and.arrow.up") {
                     isExporting = true
                 }
+                .help("내보내기")
                 .disabled(logs.isEmpty)
             }
             ToolbarItem(placement: .primaryAction) {
                 Button("기록 추가", systemImage: "plus") {
                     isAdding = true
                 }
+                .help("기록 추가")
             }
         }
         .sheet(isPresented: $isAdding) {

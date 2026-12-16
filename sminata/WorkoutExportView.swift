@@ -73,6 +73,7 @@ struct WorkoutExportMenu: View {
                 isSharingPlan = true
             }
         }
+        .help("내보내기")
         .sheet(isPresented: $isSharingPlan) {
             PlanShareView(file: PlanFile(logs: logs))
         }

@@ -37,6 +37,7 @@ struct PlanShareView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     ShareLink("보내기", item: file, preview: SharePreview("운동계획 \(file.plans.count)개"))
+                        .help("보내기")
                 }
             }
         }
