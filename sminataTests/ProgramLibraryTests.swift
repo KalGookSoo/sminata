@@ -22,14 +22,14 @@ struct ProgramLibraryTests {
     @Test func 이름이나_설명으로_찾는다() throws {
         let library = try ProgramLibrary(data: Data(#"""
         {"programs":[
-            {"file":"a","name":"Fran","description":"스러스터와 풀업","difficulty":"중급"},
-            {"file":"b","name":"Karen","description":"월볼 샷","difficulty":"초급"}
+            {"file":"a","name":"Strength A","description":"백스쿼트와 풀업","difficulty":"중급"},
+            {"file":"b","name":"Strength B","description":"데드리프트","difficulty":"초급"}
         ]}
         """#.utf8))
         func names(_ query: String) -> [String] { library.programs.filter { $0.matches(query) }.map(\.name) }
-        #expect(names("") == ["Fran", "Karen"])
-        #expect(names(" fran ") == ["Fran"])
-        #expect(names("월볼") == ["Karen"])
+        #expect(names("") == ["Strength A", "Strength B"])
+        #expect(names(" strength a ") == ["Strength A"])
+        #expect(names("데드") == ["Strength B"])
         #expect(names("없음").isEmpty)
     }
 
