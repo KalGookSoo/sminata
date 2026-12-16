@@ -7,6 +7,9 @@ import SwiftUI
 struct GrowthChart: View {
     let growth: Growth
 
+    /// 마지막 눈금이 오른쪽 끝에 가까워도 날짜 이름이 잘리지 않을 만큼의 오른쪽 여백.
+    @ScaledMetric(relativeTo: .caption) private var endPadding = 48.0
+
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.medium) {
             if growth.points.count > 1 {
@@ -36,6 +39,7 @@ struct GrowthChart: View {
             }
         }
         .foregroundStyle(.primary)
+        .chartXScale(range: .plotDimension(endPadding: endPadding))
         .chartYScale(domain: .automatic(includesZero: false))
         .chartYAxisLabel(growth.points[0].weight.unit.rawValue)
         .frame(minHeight: 200)

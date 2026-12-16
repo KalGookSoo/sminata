@@ -12,7 +12,7 @@ private struct TopTabs<Selection: Hashable, Tabs: View>: ViewModifier {
 #if os(macOS)
         // 목록 위에 겹치면 첫 머리글이 겹친 만큼 늘어나므로 따로 쌓는다.
         VStack(spacing: 0) {
-            picker
+            picker.padding(.top, Spacing.medium)
             content.frame(maxWidth: .infinity, maxHeight: .infinity)
         }
 #else
