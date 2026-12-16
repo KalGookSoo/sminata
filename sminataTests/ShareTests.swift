@@ -36,7 +36,7 @@ struct ShareTests {
 
         \(nextDate)
         데드리프트
-        상태: 예정
+        상태: 미수행
         """)
         #expect(OneRepMax.shareText(of: [OneRepMax(date: day, exercise: "백스쿼트", load: "100kg")])
             == "\(date)\n백스쿼트\n부하: 100kg")
@@ -50,6 +50,7 @@ struct ShareTests {
         ))
         source.insert(WorkoutLog(date: day, exercise: "데드리프트", status: .failure, createdAt: day.addingTimeInterval(1)))
         source.insert(WorkoutLog(date: day.addingTimeInterval(86400), exercise: "벤치프레스"))
+        source.insert(WorkoutLog(date: day.addingTimeInterval(2 * 86400), exercise: "풀업", status: .skipped))
         try source.save()
         let logs = try source.fetch(FetchDescriptor<WorkoutLog>(sortBy: WorkoutLog.listOrder))
         let data = Data(CSVFile(logs: logs).text.utf8)
@@ -63,7 +64,7 @@ struct ShareTests {
         #expect(restored.map(\.csvID) == logs.map(\.csvID))
 
         // 내보낸 앱에서 다시 가져와도 중복되지 않는다.
-        #expect(try CSVImport(data: data, context: source).skippedCount == 3)
+        #expect(try CSVImport(data: data, context: source).skippedCount == 4)
     }
 
     @Test func 내보낸_1RM을_빈_앱에서_가져오면_그대로_복원된다() throws {

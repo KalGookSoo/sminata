@@ -5,6 +5,7 @@ import SwiftData
 
 struct WorkoutListView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.today) private var today
     @Query(sort: WorkoutLog.listOrder)
     private var logs: [WorkoutLog]
 
@@ -14,15 +15,15 @@ struct WorkoutListView: View {
     @State private var isDeleteFailed = false
 
     var body: some View {
+        let todayPlans = logs.filter { $0.date == today && $0.progress(on: today) == .planned }
+        let others = logs.filter { !todayPlans.contains($0) }
         List(selection: $selection) {
-            ForEach(WorkoutLog.groupedByDay(logs), id: \.date) { day in
+            if !todayPlans.isEmpty {
+                Section("오늘 예정") { rows(todayPlans) }
+            }
+            ForEach(WorkoutLog.groupedByDay(others), id: \.date) { day in
                 Section {
-                    ForEach(day.logs) { log in
-                        WorkoutRow(log: log)
-                    }
-                    .onDelete { offsets in
-                        delete(offsets.map { day.logs[$0] })
-                    }
+                    rows(day.logs)
                 } header: {
                     Text(day.date, format: .dateTime.year().month().day().weekday())
                         .monospacedDigit()
@@ -57,6 +58,15 @@ struct WorkoutListView: View {
             WorkoutExportView()
         }
         .alert("삭제하지 못했습니다", isPresented: $isDeleteFailed) {}
+    }
+
+    private func rows(_ logs: [WorkoutLog]) -> some View {
+        ForEach(logs) { log in
+            WorkoutRow(log: log)
+        }
+        .onDelete { offsets in
+            delete(offsets.map { logs[$0] })
+        }
     }
 
     private func delete(_ targets: [WorkoutLog]) {

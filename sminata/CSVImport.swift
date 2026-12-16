@@ -152,6 +152,7 @@ struct CSVImport: Identifiable {
         case "": draft.status = .planned
         case "성공": draft.status = .success
         case "실패": draft.status = .failure
+        case "건너뜀": draft.status = .skipped
         default: throw RowError(reason: "성공여부 ‘\(status)’을(를) 읽을 수 없습니다.")
         }
         guard draft.canSave else { throw RowError(reason: "운동종목이 없습니다.") }

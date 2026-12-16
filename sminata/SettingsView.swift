@@ -3,6 +3,7 @@
 import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
+import UserNotifications
 
 struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
@@ -15,6 +16,9 @@ struct SettingsView: View {
     @State private var isChoosingFile = false
     @State private var csvImport: CSVImport?
     @State private var importError: String?
+
+    @AppStorage(WorkoutReminder.isEnabledKey) private var isReminderEnabled = false
+    @State private var isReminderDenied = false
 
     var body: some View {
         Form {
@@ -32,6 +36,11 @@ struct SettingsView: View {
                     .disabled(records.isEmpty)
             } footer: {
                 Text("저장된 내용 전체를 가져오기와 같은 형식의 파일로 만듭니다.")
+            }
+            Section {
+                Toggle("일정 알림", isOn: Binding { isReminderEnabled } set: { setReminder($0) })
+            } footer: {
+                Text("예정일 오전 8시에 알리고, 결과가 없으면 다음 날 오전 9시에 한 번 더 알립니다. 이 기기에만 적용됩니다.")
             }
         }
         .formStyle(.grouped)
@@ -52,6 +61,23 @@ struct SettingsView: View {
         ) { _ in
         } message: { message in
             Text(message)
+        }
+        .alert("알림 권한이 없습니다", isPresented: $isReminderDenied) {
+        } message: {
+            Text("시스템 설정의 알림에서 Sminata를 허용하세요.")
+        }
+    }
+
+    /// 권한을 얻은 뒤에 켠다. 이미 거부했으면 시스템이 묻지 않으므로 안내를 보여 준다.
+    private func setReminder(_ isOn: Bool) {
+        guard isOn else {
+            isReminderEnabled = false
+            return
+        }
+        Task {
+            let center = UNUserNotificationCenter.current()
+            isReminderEnabled = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
+            isReminderDenied = !isReminderEnabled
         }
     }
 }

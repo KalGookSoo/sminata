@@ -115,7 +115,7 @@ struct EventKitExporter {
         setCommonValues(of: reminder, log, calendar)
         // 시각을 넣지 않아야 종일 마감으로 표시된다.
         reminder.dueDateComponents = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: log.date)
-        let isCompleted = log.status != .planned
+        let isCompleted = log.progress().isDone
         if reminder.isCompleted != isCompleted {
             reminder.isCompleted = isCompleted
         }

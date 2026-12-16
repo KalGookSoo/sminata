@@ -3,24 +3,31 @@
 import SwiftUI
 
 struct WorkoutRow: View {
+    @Environment(\.today) private var today
     let log: WorkoutLog
 
     var body: some View {
+        let progress = log.progress(on: today)
         VStack(alignment: .leading, spacing: Spacing.small) {
             ViewThatFits(in: .horizontal) {
                 HStack {
                     exercise
                     Spacer()
-                    StatusBadge(status: log.status)
+                    StatusBadge(progress: progress)
                 }
                 VStack(alignment: .leading, spacing: Spacing.small) {
                     exercise
-                    StatusBadge(status: log.status)
+                    StatusBadge(progress: progress)
                 }
                 // 긴 종목을 잘라내지 않고 줄을 바꾼다.
                 .fixedSize(horizontal: false, vertical: true)
             }
             WorkoutSummary(load: log.load, reps: log.reps, sets: log.sets, method: log.method)
+            // 수행한 일정은 결과를, 아직 수행하지 않은 일정은 계획을 보여 준다.
+            let note = progress.isDone ? log.result : log.plan
+            if !note.isEmpty {
+                Text(note).lineLimit(2)
+            }
         }
     }
 

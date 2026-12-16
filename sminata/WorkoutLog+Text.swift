@@ -19,7 +19,7 @@ extension WorkoutLog {
     var exportNotes: String {
         [
             method.isEmpty ? "" : "운동 방식: \(method)",
-            "상태: \(status.title)",
+            "상태: \(progress().title)",
             plan.isEmpty ? "" : "계획: \(plan)",
             result.isEmpty ? "" : "결과: \(result)",
         ]

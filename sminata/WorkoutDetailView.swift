@@ -4,14 +4,20 @@ import SwiftUI
 import SwiftData
 
 struct WorkoutDetailView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.today) private var today
+
     let log: WorkoutLog
     let onDelete: () -> Void
 
+    @State private var isEnteringResult = false
+    @State private var isSaveFailed = false
     @State private var isEditing = false
     @State private var isCopying = false
     @State private var isConfirmingDelete = false
 
     var body: some View {
+        let progress = log.progress(on: today)
         Form {
             Section {
                 LabeledContent("운동일") {
@@ -20,7 +26,26 @@ struct WorkoutDetailView: View {
                 }
                 row("종목", log.exercise)
                 LabeledContent("상태") {
-                    StatusBadge(status: log.status)
+                    StatusBadge(progress: progress)
+                }
+            }
+            if progress.isPending {
+                Section {
+                    Button("결과 입력", systemImage: "square.and.pencil") {
+                        isEnteringResult = true
+                    }
+                    if progress == .missed {
+                        Button("오늘로 옮기기", systemImage: "calendar") {
+                            update { $0.date = today }
+                        }
+                        Button("건너뛰기", systemImage: "forward") {
+                            update { $0.status = .skipped }
+                        }
+                    }
+                } footer: {
+                    if progress == .missed {
+                        Text("운동일이 지났지만 결과가 없습니다.")
+                    }
                 }
             }
             if ![log.load, log.reps, log.sets, log.method].allSatisfy(\.isEmpty) {
@@ -31,11 +56,13 @@ struct WorkoutDetailView: View {
                     row("운동 방식", log.method)
                 }
             }
-            if !log.plan.isEmpty {
-                Section("계획") { Text(log.plan) }
-            }
-            if !log.result.isEmpty {
-                Section("결과") { Text(log.result) }
+            // 수행한 일정은 결과를, 아직 수행하지 않은 일정은 계획을 먼저 크게 보여 준다.
+            if progress.isDone {
+                note("결과", log.result, isEmphasized: true)
+                note("계획", log.plan, isEmphasized: false)
+            } else {
+                note("계획", log.plan, isEmphasized: true)
+                note("결과", log.result, isEmphasized: false)
             }
         }
         .formStyle(.grouped)
@@ -74,6 +101,31 @@ struct WorkoutDetailView: View {
         }
         .sheet(isPresented: $isCopying) {
             WorkoutEditorView(copying: log)
+        }
+        .sheet(isPresented: $isEnteringResult) {
+            WorkoutResultView(log: log)
+        }
+        .alert("저장하지 못했습니다", isPresented: $isSaveFailed) {}
+    }
+
+    private func update(_ change: (WorkoutLog) -> Void) {
+        change(log)
+        do {
+            try modelContext.save()
+        } catch {
+            modelContext.rollback()
+            isSaveFailed = true
+        }
+    }
+
+    @ViewBuilder
+    private func note(_ title: String, _ text: String, isEmphasized: Bool) -> some View {
+        if !text.isEmpty {
+            Section(title) {
+                Text(text)
+                    .font(isEmphasized ? .title3 : .body)
+                    .foregroundStyle(isEmphasized ? .primary : .secondary)
+            }
         }
     }
 

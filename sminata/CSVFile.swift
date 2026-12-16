@@ -23,7 +23,7 @@ nonisolated struct CSVFile: Transferable {
             .map { log in
                 let status = switch log.status {
                 case .planned: ""
-                case .success, .failure: log.status.title
+                case .success, .failure, .skipped: log.status.title
                 }
                 return [
                     log.csvID, Self.day(log.date), log.exercise, log.load, log.reps, log.sets,

@@ -33,7 +33,7 @@ struct HealthExportView: View {
                         Text("\(finishedCount)개").monospacedDigit()
                     }
                 } footer: {
-                    Text("그날 상태가 성공이나 실패인 일정을 묶어 근력 강화 운동 한 건으로 저장합니다.")
+                    Text("그날 결과나 성공 여부를 입력한 일정을 묶어 근력 강화 운동 한 건으로 저장합니다.")
                 }
                 Section {
                     DatePicker("시작 시각", selection: $start, displayedComponents: .hourAndMinute)
@@ -84,7 +84,7 @@ struct HealthExportView: View {
 
     private var finishedCount: Int {
         let day = start.storedDay()
-        return logs.count { $0.storedDay == day && $0.status != .planned }
+        return logs.count { $0.storedDay == day && $0.progress().isDone }
     }
 
     private var isFuture: Bool {

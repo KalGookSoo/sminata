@@ -72,6 +72,7 @@ struct AddWorkoutIntent: AppIntent {
             context.rollback()
             throw error
         }
+        try await WorkoutReminder.refresh(in: context)
         return .result(dialog: "\(log.date.formatted(.dateTime.month().day())) 운동일지에 \(exercise)을(를) 추가했습니다.")
     }
 }

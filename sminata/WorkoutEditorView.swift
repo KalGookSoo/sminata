@@ -62,7 +62,7 @@ struct WorkoutEditorView: View {
                         longField("계획", text: $draft.plan)
                     }
                     Section("결과") {
-                        Picker("상태", selection: $draft.status) {
+                        Picker("성공 여부", selection: $draft.status) {
                             ForEach(WorkoutStatus.allCases, id: \.self) { status in
                                 Text(status.title).tag(status)
                             }

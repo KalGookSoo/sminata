@@ -1,5 +1,6 @@
 //
 
+import Combine
 import SwiftUI
 import SwiftData
 
@@ -42,6 +43,7 @@ struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var planImport: PlanImport?
     @State private var planError: String?
+    @State private var today = Calendar.current.startOfDay(for: .now)
 
     var body: some View {
         navigation
@@ -60,6 +62,11 @@ struct ContentView: View {
             ) { _ in
             } message: { message in
                 Text(message)
+            }
+            .schedulesWorkoutReminders()
+            .environment(\.today, today)
+            .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: DispatchQueue.main)) { _ in
+                today = Calendar.current.startOfDay(for: .now)
             }
     }
 

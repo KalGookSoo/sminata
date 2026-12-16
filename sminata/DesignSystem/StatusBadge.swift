@@ -5,6 +5,8 @@ import SwiftUI
 private struct BadgeStyle: ViewModifier {
     @Environment(\.backgroundProminence) private var backgroundProminence
     let color: Color
+    /// 아직 수행하지 않은 일정은 채우지 않고 점선 테두리로 구분한다.
+    let isOutlined: Bool
 
     func body(content: Content) -> some View {
         // 선택된 목록 행처럼 강조색 배경 위에서는 상태색이 묻히므로 흰색을 쓴다.
@@ -14,49 +16,61 @@ private struct BadgeStyle: ViewModifier {
             .foregroundStyle(color)
             .padding(.horizontal, Spacing.medium)
             .padding(.vertical, Spacing.small)
-            .background(color.opacity(0.15), in: Capsule())
+            .background(color.opacity(isOutlined ? 0 : 0.15), in: Capsule())
+            .overlay {
+                if isOutlined {
+                    Capsule().strokeBorder(color, style: StrokeStyle(lineWidth: 1, dash: [3, 2]))
+                }
+            }
     }
 }
 
 struct StatusBadge: View {
-    let status: WorkoutStatus
+    let progress: WorkoutProgress
 
     var body: some View {
         // Label은 목록 안에서 아이콘 너비를 넓게 잡으므로 직접 배치한다.
         HStack(spacing: Spacing.small) {
             Image(systemName: systemImage)
                 .accessibilityHidden(true)
-            Text(status.title)
+            Text(progress.title)
         }
-        .modifier(BadgeStyle(color: color))
+        .modifier(BadgeStyle(color: progress.color, isOutlined: progress.isPending))
     }
 
     private var systemImage: String {
-        switch status {
+        switch progress {
         case .planned: "calendar"
+        case .missed: "exclamationmark"
+        case .completed: "flag"
         case .success: "checkmark"
         case .failure: "xmark"
+        case .skipped: "forward"
         }
     }
+}
 
-    private var color: Color {
-        switch status {
+extension WorkoutProgress {
+    var color: Color {
+        switch self {
         case .planned: .statusPlanned
         case .success: .statusSuccess
         case .failure: .statusFailure
+        case .completed: .primary
+        case .missed, .skipped: .secondary
         }
     }
 }
 
 #Preview {
     VStack(alignment: .leading, spacing: Spacing.large) {
-        ForEach(WorkoutStatus.allCases, id: \.self) { status in
+        ForEach(WorkoutProgress.allCases, id: \.self) { progress in
             VStack(alignment: .leading, spacing: Spacing.medium) {
                 HStack {
                     Text("백스쿼트")
                         .font(.headline)
                     Spacer()
-                    StatusBadge(status: status)
+                    StatusBadge(progress: progress)
                 }
                 Text("60kg · 5회 · 5세트")
                     .monospacedDigit()
