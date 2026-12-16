@@ -29,11 +29,11 @@ struct HealthExportView: View {
             Form {
                 Section {
                     DatePicker("운동일", selection: $start, displayedComponents: .date)
-                    LabeledContent("완료한 기록") {
+                    LabeledContent("완료한 일정") {
                         Text("\(finishedCount)개").monospacedDigit()
                     }
                 } footer: {
-                    Text("그날 상태가 성공이나 실패인 기록을 묶어 근력 강화 운동 한 건으로 저장합니다.")
+                    Text("그날 상태가 성공이나 실패인 일정을 묶어 근력 강화 운동 한 건으로 저장합니다.")
                 }
                 Section {
                     DatePicker("시작 시각", selection: $start, displayedComponents: .hourAndMinute)

@@ -29,10 +29,10 @@ struct WorkoutListView: View {
                 }
             }
         }
-        .navigationTitle("기록")
+        .navigationTitle("일정")
         .overlay {
             if logs.isEmpty {
-                ContentUnavailableView("기록이 없습니다", systemImage: "square.and.pencil")
+                ContentUnavailableView("일정이 없습니다", systemImage: "square.and.pencil")
             }
         }
         .toolbar {
@@ -44,10 +44,10 @@ struct WorkoutListView: View {
                 .disabled(logs.isEmpty)
             }
             ToolbarItem(placement: .primaryAction) {
-                Button("기록 추가", systemImage: "plus") {
+                Button("일정 추가", systemImage: "plus") {
                     isAdding = true
                 }
-                .help("기록 추가")
+                .help("일정 추가")
             }
         }
         .sheet(isPresented: $isAdding) {
@@ -90,7 +90,7 @@ struct WorkoutSelectionView: View {
                 }
                 .id(log.id)
             } else {
-                ContentUnavailableView("기록을 선택하세요", systemImage: "list.bullet")
+                ContentUnavailableView("일정을 선택하세요", systemImage: "list.bullet")
             }
         }
         .alert("삭제하지 못했습니다", isPresented: $isDeleteFailed) {}

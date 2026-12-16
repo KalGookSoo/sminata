@@ -22,7 +22,7 @@ struct CSVImportView: View {
                 }
                 if csvImport.skippedCount > 0 {
                     Section {
-                        Text("이미 가져온 기록은 건너뜁니다.")
+                        Text("이미 가져온 항목은 건너뜁니다.")
                             .foregroundStyle(.secondary)
                     }
                 }

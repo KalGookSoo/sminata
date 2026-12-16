@@ -11,7 +11,7 @@ enum WorkoutIntentError: Error, CustomLocalizedStringResourceConvertible {
     var localizedStringResource: LocalizedStringResource {
         switch self {
         case .emptyExercise:
-            "종목이 비어 있어 기록을 추가하지 못했습니다."
+            "종목이 비어 있어 일정을 추가하지 못했습니다."
         case .noWorkouts(let date):
             "\(date.formatted(.dateTime.year().month().day()))에 작성한 운동일지가 없습니다."
         case .noOneRepMax(let exercise):
@@ -78,7 +78,7 @@ struct AddWorkoutIntent: AppIntent {
 
 struct GetWorkoutsIntent: AppIntent {
     static let title: LocalizedStringResource = "특정 날짜의 일지 가져오기"
-    static let description = IntentDescription("한 운동일의 기록을 모두 텍스트로 가져옵니다.")
+    static let description = IntentDescription("한 운동일의 일정을 모두 텍스트로 가져옵니다.")
 
     @Parameter(title: "운동일", kind: .date, requestValueDialog: "며칠의 일지를 가져올까요?")
     var date: Date

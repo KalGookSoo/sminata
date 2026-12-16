@@ -31,7 +31,7 @@ struct SettingsView: View {
                 CSVExportButton(title: "1RM CSV 내보내기", file: CSVFile(records: records))
                     .disabled(records.isEmpty)
             } footer: {
-                Text("전체 기록을 가져오기와 같은 형식의 파일로 만듭니다.")
+                Text("저장된 내용 전체를 가져오기와 같은 형식의 파일로 만듭니다.")
             }
         }
         .formStyle(.grouped)

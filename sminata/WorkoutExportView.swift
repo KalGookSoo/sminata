@@ -28,7 +28,7 @@ struct WorkoutExportView: View {
 #if !os(macOS)
             .environment(\.editMode, .constant(.active))
 #endif
-            .navigationTitle(selection.isEmpty ? "내보낼 기록 선택" : "\(selection.count)개 선택")
+            .navigationTitle(selection.isEmpty ? "내보낼 일정 선택" : "\(selection.count)개 선택")
 #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
 #endif

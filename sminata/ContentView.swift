@@ -13,7 +13,7 @@ struct ContentView: View {
 
         var title: String {
             switch self {
-            case .workouts: "기록"
+            case .workouts: "일정"
             case .oneRepMax: "1RM"
 #if !os(macOS)
             case .settings: "설정"

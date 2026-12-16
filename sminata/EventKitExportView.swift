@@ -88,11 +88,11 @@ struct EventKitExportView: View {
                         Text(calendar.title).tag(calendar.calendarIdentifier)
                     }
                 }
-                LabeledContent("기록") {
+                LabeledContent("일정") {
                     Text("\(logs.count)개").monospacedDigit()
                 }
             } footer: {
-                Text("이미 내보낸 기록은 새로 만들지 않고 갱신합니다. 메모 끝의 Sminata ID를 지우면 같은 기록을 찾을 수 없습니다.")
+                Text("이미 내보낸 일정은 새로 만들지 않고 갱신합니다. 메모 끝의 Sminata ID를 지우면 같은 일정을 찾을 수 없습니다.")
             }
         }
         .formStyle(.grouped)

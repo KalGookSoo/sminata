@@ -7,7 +7,7 @@
 ## 설계 원칙
 
 - **텍스트로 기록한다.** 종목, 부하, 횟수, 세트 수, 운동 방식은 입력한 그대로 저장합니다. 그래서 볼륨 합계나 강도(%)는 자동으로 계산하지 않습니다.
-- **계획과 결과를 나눈다.** 한 기록 안에서 운동 전의 계획과 운동 후의 결과를 따로 적습니다.
+- **계획과 결과를 나눈다.** 한 일정 안에서 운동 전의 계획과 운동 후의 결과를 따로 적습니다.
 - **앱이 원본이다.** 내보내기는 앱에서 다른 앱으로 가는 단방향입니다.
 
 ## 데이터
@@ -27,7 +27,7 @@
 | 상태 | 예정 / 성공 / 실패 | 실패 |
 | 작성 일시 | 날짜와 시각 | 2026. 1. 5 09:30 |
 
-종목과 운동일만 필수입니다. 작성 일시는 앱이 자동으로 저장하며, 같은 날의 기록을 작성한 순서로 정렬할 때 씁니다.
+종목과 운동일만 필수입니다. 작성 일시는 앱이 자동으로 저장하며, 같은 날의 일정을 작성한 순서로 정렬할 때 씁니다.
 
 ### 1RM 기록
 
@@ -48,11 +48,11 @@
 | --- | --- | --- |
 | 저장과 동기화 | SwiftData와 CloudKit으로 기기 간 동기화 | [#1](https://github.com/KalGookSoo/sminata/issues/1) |
 | 운동일지 | 날짜별 목록, 계획과 결과 작성 | [#2](https://github.com/KalGookSoo/sminata/issues/2) |
-| 빠른 입력 | 이전 입력 자동완성, 기록 복사 | [#3](https://github.com/KalGookSoo/sminata/issues/3) |
+| 빠른 입력 | 이전 입력 자동완성, 일정 복사 | [#3](https://github.com/KalGookSoo/sminata/issues/3) |
 | 1RM 기록 | 종목별 최신 기록과 이력 | [#4](https://github.com/KalGookSoo/sminata/issues/4) |
 | CSV 가져오기 | 기존 구글 시트의 일지와 1RM 기록 이전 | [#5](https://github.com/KalGookSoo/sminata/issues/5) |
-| 캘린더 | 기록을 종일 일정으로 내보내기 | [#6](https://github.com/KalGookSoo/sminata/issues/6) |
-| 미리 알림 | 기록을 할 일로 내보내기 | [#7](https://github.com/KalGookSoo/sminata/issues/7) |
+| 캘린더 | 일정을 종일 이벤트로 내보내기 | [#6](https://github.com/KalGookSoo/sminata/issues/6) |
+| 미리 알림 | 일정을 할 일로 내보내기 | [#7](https://github.com/KalGookSoo/sminata/issues/7) |
 | 건강 | 하루 운동을 근력 강화 운동 한 건으로 내보내기 | [#8](https://github.com/KalGookSoo/sminata/issues/8) |
 | 공유 | 텍스트 공유와 CSV 내보내기 | [#9](https://github.com/KalGookSoo/sminata/issues/9) |
 | 단축어와 Siri | 일지 추가와 조회, 최신 1RM 조회 | [#10](https://github.com/KalGookSoo/sminata/issues/10) |
@@ -60,7 +60,7 @@
 
 ### 내보내기의 제약
 
-- **캘린더, 미리 알림:** 권한은 처음 내보낼 때 요청합니다. 같은 기록을 다시 내보내면 기존 항목을 갱신합니다.
+- **캘린더, 미리 알림:** 권한은 처음 내보낼 때 요청합니다. 같은 일정을 다시 내보내면 기존 항목을 갱신합니다.
 - **건강:** Mac에서는 쓸 수 없어 iPhone이나 iPad에서 내보냅니다. 종목과 부하 같은 세부 내용은 건강 앱 화면에 표시되지 않습니다.
 - **메모:** 공개 API가 없어 직접 저장할 수 없습니다. 공유 시트에서 메모를 선택해 보냅니다.
 - **운동계획 공유:** 회원가입이나 서버 없이 `.sminata` 파일로 주고받습니다. 결과, 상태, 1RM 기록은 파일에 넣지 않습니다.

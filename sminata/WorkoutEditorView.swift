@@ -78,7 +78,7 @@ struct WorkoutEditorView: View {
                     }
                 }
             }
-            .navigationTitle(log == nil ? "새 기록" : "기록 수정")
+            .navigationTitle(log == nil ? "새 일정" : "일정 수정")
 #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
 #endif

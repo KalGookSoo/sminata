@@ -49,7 +49,7 @@ struct WorkoutDetailView: View {
                     isConfirmingDelete = true
                 }
                 .help("삭제")
-                .confirmationDialog("이 기록을 삭제할까요?", isPresented: $isConfirmingDelete, titleVisibility: .visible) {
+                .confirmationDialog("이 일정을 삭제할까요?", isPresented: $isConfirmingDelete, titleVisibility: .visible) {
                     Button("삭제", role: .destructive, action: onDelete)
                 }
             }
@@ -57,10 +57,10 @@ struct WorkoutDetailView: View {
                 WorkoutExportMenu(logs: [log])
             }
             ToolbarItem {
-                Button("복사해 새 기록 작성", systemImage: "plus.square.on.square") {
+                Button("복사해 새 일정 작성", systemImage: "plus.square.on.square") {
                     isCopying = true
                 }
-                .help("복사해 새 기록 작성")
+                .help("복사해 새 일정 작성")
             }
             ToolbarItem {
                 Button("수정", systemImage: "pencil") {
