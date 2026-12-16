@@ -29,6 +29,8 @@
 	<string>건강 데이터를 읽지 않으며, 운동 일정을 저장할 때만 건강 앱을 사용합니다.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>하루의 운동 일정을 건강 앱에 근력 강화 운동으로 저장합니다.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>공유 화면에서 이미지 저장을 고르면 PR 카드를 사진에 저장합니다.</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
 	<string>운동 일정을 미리 알림으로 내보내고, 이미 내보낸 항목을 찾아 갱신합니다.</string>
 	<key>UIBackgroundModes</key>

@@ -11,6 +11,7 @@ struct OneRepMaxHistoryView: View {
     let records: [OneRepMax]
 
     @State private var editing: OneRepMax?
+    @State private var sharing: OneRepMax?
     @State private var deleting: OneRepMax?
     @State private var isDeleteFailed = false
 
@@ -34,30 +35,42 @@ struct OneRepMaxHistoryView: View {
         .sheet(item: $editing) { record in
             OneRepMaxEditorView(record: record)
         }
+        .sheet(item: $sharing) { record in
+            PRCardView(card: PRCard(record: record, in: records))
+        }
         .alert("삭제하지 못했습니다", isPresented: $isDeleteFailed) {}
     }
 
     private func row(_ record: OneRepMax) -> some View {
-        Button {
-            editing = record
-        } label: {
-            HStack {
-                VStack(alignment: .leading, spacing: Spacing.small) {
-                    Text(record.load)
-                        .font(.headline)
-                    Text(record.date, format: .dateTime.year().month().day().weekday())
-                        .foregroundStyle(.secondary)
+        HStack(spacing: Spacing.large) {
+            Button {
+                editing = record
+            } label: {
+                HStack {
+                    VStack(alignment: .leading, spacing: Spacing.small) {
+                        Text(record.load)
+                            .font(.headline)
+                        Text(record.date, format: .dateTime.year().month().day().weekday())
+                            .foregroundStyle(.secondary)
+                    }
+                    .monospacedDigit()
+                    Spacer()
+                    Image(systemName: "pencil")
+                        .foregroundStyle(.tint)
+                        .accessibilityHidden(true)
                 }
-                .monospacedDigit()
-                Spacer()
-                Image(systemName: "pencil")
-                    .foregroundStyle(.tint)
-                    .accessibilityHidden(true)
+                .contentShape(.rect)
             }
-            .contentShape(.rect)
+            .buttonStyle(.plain)
+            .accessibilityHint("수정")
+            .help("수정")
+            Button("PR 카드", systemImage: "square.and.arrow.up") {
+                sharing = record
+            }
+            .labelStyle(.iconOnly)
+            .buttonStyle(.borderless)
+            .help("PR 카드")
         }
-        .buttonStyle(.plain)
-        .accessibilityHint("수정")
         .swipeActions {
             Button("삭제", systemImage: "trash", role: .destructive) {
                 delete(record)
@@ -66,6 +79,9 @@ struct OneRepMaxHistoryView: View {
         .contextMenu {
             Button("수정", systemImage: "pencil") {
                 editing = record
+            }
+            Button("PR 카드", systemImage: "square.and.arrow.up") {
+                sharing = record
             }
             Button("삭제", systemImage: "trash", role: .destructive) {
                 deleting = record
