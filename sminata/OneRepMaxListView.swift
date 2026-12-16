@@ -15,12 +15,28 @@ struct OneRepMaxListView: View {
     @State private var proposed: OneRepMax?
     @State private var isProposing = false
     @State private var sharing: OneRepMax?
+    /// 기록이 여러 개라 한 번 더 확인할 종목.
+    @State private var deleting: String?
+    @State private var isDeleteFailed = false
 
     var body: some View {
         let groups = OneRepMax.groupedByExercise(records)
         List(selection: $selection) {
             ForEach(groups, id: \.exercise) { group in
                 OneRepMaxRow(exercise: group.exercise, latest: group.records[0])
+                    .swipeActions {
+                        deleteButton(group.exercise, group.records)
+                    }
+                    .contextMenu {
+                        deleteButton(group.exercise, group.records)
+                    }
+                    .confirmationDialog(
+                        "\(group.exercise) 기록 \(group.records.count)개를 모두 삭제할까요?",
+                        isPresented: Binding { deleting == group.exercise } set: { if !$0 { deleting = nil } },
+                        titleVisibility: .visible
+                    ) {
+                        Button("모두 삭제", role: .destructive) { delete(group.records) }
+                    }
             }
         }
         .readableWidth()
@@ -77,6 +93,29 @@ struct OneRepMaxListView: View {
         }
         .sheet(isPresented: $isSharing) {
             OneRepMaxShareView()
+        }
+        .alert("삭제하지 못했습니다", isPresented: $isDeleteFailed) {}
+    }
+
+    private func deleteButton(_ exercise: String, _ records: [OneRepMax]) -> some View {
+        // 확인을 기다리는 동안 줄이 사라지지 않도록 바로 지울 때만 destructive로 둔다.
+        Button("삭제", systemImage: "trash", role: records.count > 1 ? nil : .destructive) {
+            if records.count > 1 {
+                deleting = exercise
+            } else {
+                delete(records)
+            }
+        }
+        .tint(.red)
+    }
+
+    private func delete(_ records: [OneRepMax]) {
+        withAnimation {
+            do {
+                try modelContext.deleteAndSave(records)
+            } catch {
+                isDeleteFailed = true
+            }
         }
     }
 }
