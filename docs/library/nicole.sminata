@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Nicole",
+    "description": "400m 달리기와 풀업 최대 횟수를 20분 동안 반복한다.",
+    "difficulty": "중급"
+  },
+  "plans": [
+    {
+      "id": "CAA536A2-5D18-55AB-81FE-CE0E6B8D1FEB",
+      "date": "2026-01-05",
+      "exercise": "Nicole",
+      "load": "",
+      "reps": "",
+      "sets": "",
+      "method": "AMRAP 20분",
+      "plan": "20분 동안 최대한 많은 라운드:\n400m 달리기\n풀업 최대 횟수\n라운드마다 풀업 횟수를 기록한다."
+    }
+  ]
+}

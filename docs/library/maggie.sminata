@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Maggie",
+    "description": "핸드스탠드 푸시업, 풀업, 한 발 스쿼트를 5라운드 한다.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "1F76CBE6-797A-506C-8391-771654524828",
+      "date": "2026-01-05",
+      "exercise": "Maggie",
+      "load": "",
+      "reps": "",
+      "sets": "5",
+      "method": "For Time",
+      "plan": "5라운드:\n핸드스탠드 푸시업 20회\n풀업 40회\n한 발 스쿼트 60회(좌우 번갈아)"
+    }
+  ]
+}

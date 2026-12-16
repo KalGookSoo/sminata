@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Helen",
+    "description": "400m 달리기, 케틀벨 스윙, 풀업을 3라운드 한다. 보통 10~12분 걸린다.",
+    "difficulty": "중급"
+  },
+  "plans": [
+    {
+      "id": "9A244095-BEDC-5876-BEB9-8633E880B455",
+      "date": "2026-01-05",
+      "exercise": "Helen",
+      "load": "케틀벨 남 24kg(53lb), 여 16kg(35lb)",
+      "reps": "",
+      "sets": "3",
+      "method": "For Time",
+      "plan": "3라운드:\n400m 달리기\n케틀벨 스윙 21회\n풀업 12회"
+    }
+  ]
+}

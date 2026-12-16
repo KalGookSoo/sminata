@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Amanda",
+    "description": "머슬업과 스내치를 9-7-5회 반복한다.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "691AFD14-63F7-5327-B88C-3853AEDABD89",
+      "date": "2026-01-05",
+      "exercise": "Amanda",
+      "load": "남 61kg(135lb), 여 43kg(95lb)",
+      "reps": "9-7-5",
+      "sets": "",
+      "method": "For Time",
+      "plan": "머슬업과 스내치를 9회씩, 7회씩, 5회씩 한다.\n머슬업\n스내치"
+    }
+  ]
+}

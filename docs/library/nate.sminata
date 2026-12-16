@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Nate",
+    "description": "머슬업, 핸드스탠드 푸시업, 무거운 케틀벨 스윙을 20분 동안 최대한 많이 반복한다. 2008년 이라크에서 전사한 미 해군 특수부대원 Nate Hardy에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "B1AA055F-8491-5499-ACED-C6052FCEEA4A",
+      "date": "2026-01-05",
+      "exercise": "Nate",
+      "load": "케틀벨 남 32kg(70lb), 여 24kg(53lb)",
+      "reps": "",
+      "sets": "",
+      "method": "AMRAP 20분",
+      "plan": "20분 동안 최대한 많은 라운드:\n머슬업 2회\n핸드스탠드 푸시업 4회\n케틀벨 스윙 8회"
+    }
+  ]
+}

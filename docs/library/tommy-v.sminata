@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Tommy V",
+    "description": "쓰러스터와 15피트 로프 클라임을 번갈아 줄여 간다. 2008년 훈련 중 순직한 미 해군 장병 Thomas Valentine에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "8A51F144-021D-529B-87B0-FB07E2AC2210",
+      "date": "2026-01-05",
+      "exercise": "Tommy V",
+      "load": "남 52kg(115lb), 여 34kg(75lb)",
+      "reps": "",
+      "sets": "",
+      "method": "For Time",
+      "plan": "쓰러스터 21회\n로프 클라임 12회\n쓰러스터 15회\n로프 클라임 9회\n쓰러스터 9회\n로프 클라임 6회\n로프 높이는 남녀 모두 15피트(4.6m)다."
+    }
+  ]
+}

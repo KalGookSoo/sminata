@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Glen",
+    "description": "클린 앤드 저크, 로프 클라임, 버피를 1마일 달리기 두 번으로 잇는다. 2012년 리비아 벵가지에서 숨진 전직 미 해군 특수부대원 Glen Doherty에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "6ABC1E88-3DC5-527C-B20E-AF4DB1E185AA",
+      "date": "2026-01-05",
+      "exercise": "Glen",
+      "load": "남 61kg(135lb), 여 43kg(95lb)",
+      "reps": "",
+      "sets": "",
+      "method": "For Time",
+      "plan": "클린 앤드 저크 30회\n1마일(1.6km) 달리기\n로프 클라임 10회(15피트, 4.6m)\n1마일(1.6km) 달리기\n버피 100회"
+    }
+  ]
+}

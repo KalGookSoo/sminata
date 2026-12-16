@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Daniel",
+    "description": "풀업, 달리기, 쓰러스터를 갔다가 거꾸로 되돌아온다. 2006년 이라크에서 전사한 미 육군 장병 Daniel Crabtree에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "F1F7AEF8-B61A-50E0-9EC4-993D5A3A6FE1",
+      "date": "2026-01-05",
+      "exercise": "Daniel",
+      "load": "남 43kg(95lb), 여 29kg(65lb)",
+      "reps": "",
+      "sets": "",
+      "method": "For Time",
+      "plan": "풀업 50회\n400m 달리기\n쓰러스터 21회\n800m 달리기\n쓰러스터 21회\n400m 달리기\n풀업 50회"
+    }
+  ]
+}

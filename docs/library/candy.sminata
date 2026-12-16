@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Candy",
+    "description": "풀업, 푸시업, 에어 스쿼트를 5라운드 한다.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "7D7978E0-862A-52C0-83D8-B4D2ACE696CE",
+      "date": "2026-01-05",
+      "exercise": "Candy",
+      "load": "",
+      "reps": "",
+      "sets": "5",
+      "method": "For Time",
+      "plan": "5라운드:\n풀업 20회\n푸시업 40회\n에어 스쿼트 60회"
+    }
+  ]
+}

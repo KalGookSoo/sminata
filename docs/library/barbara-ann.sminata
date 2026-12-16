@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Barbara Ann",
+    "description": "핸드스탠드 푸시업, 데드리프트, 싯업, 더블 언더를 5라운드 하고, 라운드마다 3분 쉰다.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "A9F085B1-23BB-5DC9-8695-268A3AB98F0D",
+      "date": "2026-01-05",
+      "exercise": "Barbara Ann",
+      "load": "남 61kg(135lb), 여 43kg(95lb)",
+      "reps": "",
+      "sets": "5",
+      "method": "For Time",
+      "plan": "5라운드, 라운드마다 시간을 잰다:\n핸드스탠드 푸시업 20회\n데드리프트 30회\n싯업 40회\n더블 언더 50회\n라운드 사이에 정확히 3분 쉰다. 전체 시간을 기록한다."
+    }
+  ]
+}

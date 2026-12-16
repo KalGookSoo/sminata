@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Michael",
+    "description": "800m 달리기, 백 익스텐션, 싯업을 3라운드 한다. 2005년 아프가니스탄에서 전사한 미 해군 장병 Michael McGreevy에게 바치는 히어로 와드.",
+    "difficulty": "중급"
+  },
+  "plans": [
+    {
+      "id": "9DC9D24B-C451-5C6F-BFD6-EAB950B81C2A",
+      "date": "2026-01-05",
+      "exercise": "Michael",
+      "load": "",
+      "reps": "",
+      "sets": "3",
+      "method": "For Time",
+      "plan": "3라운드:\n800m 달리기\n백 익스텐션 50회\n싯업 50회"
+    }
+  ]
+}

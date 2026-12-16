@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Ellen",
+    "description": "버피, 덤벨 스내치, 덤벨 쓰러스터를 3라운드 한다.",
+    "difficulty": "중급"
+  },
+  "plans": [
+    {
+      "id": "5966E155-7B2B-5498-94F3-D1AFAD343D29",
+      "date": "2026-01-05",
+      "exercise": "Ellen",
+      "load": "덤벨 남 23kg(50lb), 여 16kg(35lb)",
+      "reps": "",
+      "sets": "3",
+      "method": "For Time",
+      "plan": "3라운드:\n버피 20회\n덤벨 스내치 21회\n덤벨 쓰러스터 12회\n스내치는 덤벨 하나로, 쓰러스터는 덤벨 두 개로 한다."
+    }
+  ]
+}

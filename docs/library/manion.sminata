@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Manion",
+    "description": "400m 달리기와 백 스쿼트 29회를 7라운드 한다. 2007년 이라크에서 전사한 미 해병대원 Travis Manion에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "BF0EFE56-3B4F-54B3-81D6-55957FAD0F01",
+      "date": "2026-01-05",
+      "exercise": "Manion",
+      "load": "남 61kg(135lb), 여 43kg(95lb)",
+      "reps": "",
+      "sets": "7",
+      "method": "For Time",
+      "plan": "7라운드:\n400m 달리기\n백 스쿼트 29회"
+    }
+  ]
+}

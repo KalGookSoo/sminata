@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Jackie",
+    "description": "로잉 1,000m, 가벼운 쓰러스터 50회, 풀업 30회를 차례로 마친다. 보통 10분쯤 걸린다.",
+    "difficulty": "중급"
+  },
+  "plans": [
+    {
+      "id": "737B65F6-B69A-5C50-95B4-6504C17C8710",
+      "date": "2026-01-05",
+      "exercise": "Jackie",
+      "load": "남 20kg(45lb), 여 16kg(35lb)",
+      "reps": "",
+      "sets": "",
+      "method": "For Time",
+      "plan": "로잉 1,000m\n쓰러스터 50회\n풀업 30회"
+    }
+  ]
+}

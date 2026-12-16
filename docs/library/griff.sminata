@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Griff",
+    "description": "앞으로 800m, 뒤로 400m 달리기를 두 번 반복한다. 2008년 이라크에서 전사한 미 공군 장병 Travis Griffin에게 바치는 히어로 와드.",
+    "difficulty": "초급"
+  },
+  "plans": [
+    {
+      "id": "D810A58D-9C1E-5BD2-87F3-9232070DC66E",
+      "date": "2026-01-05",
+      "exercise": "Griff",
+      "load": "",
+      "reps": "",
+      "sets": "",
+      "method": "For Time",
+      "plan": "800m 달리기\n400m 뒤로 달리기\n800m 달리기\n400m 뒤로 달리기"
+    }
+  ]
+}

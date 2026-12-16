@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Erin",
+    "description": "덤벨 스플릿 클린과 풀업을 5라운드 한다. 2008년 아프가니스탄에서 전사한 캐나다 육군 장병 Erin Doyle에게 바치는 히어로 와드.",
+    "difficulty": "중급"
+  },
+  "plans": [
+    {
+      "id": "274F63C9-AB52-5DDC-89CE-FD44556CF28A",
+      "date": "2026-01-05",
+      "exercise": "Erin",
+      "load": "덤벨 남 18kg(40lb), 여 14kg(30lb)",
+      "reps": "",
+      "sets": "5",
+      "method": "For Time",
+      "plan": "5라운드:\n덤벨 스플릿 클린 15회\n풀업 21회"
+    }
+  ]
+}

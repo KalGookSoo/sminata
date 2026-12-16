@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "The Seven",
+    "description": "일곱 종목을 7회씩 7라운드 한다. 2009년 아프가니스탄에서 전사한 미 중앙정보국 소속 7명에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "62FFCB93-0C3D-573D-8E3B-D8C4B5057274",
+      "date": "2026-01-05",
+      "exercise": "The Seven",
+      "load": "",
+      "reps": "",
+      "sets": "7",
+      "method": "For Time",
+      "plan": "7라운드:\n핸드스탠드 푸시업 7회\n쓰러스터 7회(남 61kg(135lb), 여 43kg(95lb))\n니즈 투 엘보 7회\n데드리프트 7회(남 111kg(245lb), 여 75kg(165lb))\n버피 7회\n케틀벨 스윙 7회(남 32kg(70lb), 여 24kg(53lb))\n풀업 7회"
+    }
+  ]
+}

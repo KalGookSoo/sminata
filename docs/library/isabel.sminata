@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Isabel",
+    "description": "스내치 30회를 최대한 빨리 마친다.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "0C37F19A-BB03-51A1-AED6-1CCEE86CE4A8",
+      "date": "2026-01-05",
+      "exercise": "Isabel",
+      "load": "남 61kg(135lb), 여 43kg(95lb)",
+      "reps": "30",
+      "sets": "",
+      "method": "For Time",
+      "plan": "스내치 30회"
+    }
+  ]
+}

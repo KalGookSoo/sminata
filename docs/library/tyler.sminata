@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Tyler",
+    "description": "머슬업과 스모 데드리프트 하이풀을 5라운드 한다. 2009년 아프가니스탄에서 전사한 미 육군 장병 Tyler Parten에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "68DBAAA2-765B-5D0B-B4D4-CA4ADE4DE921",
+      "date": "2026-01-05",
+      "exercise": "Tyler",
+      "load": "남 43kg(95lb), 여 29kg(65lb)",
+      "reps": "",
+      "sets": "5",
+      "method": "For Time",
+      "plan": "5라운드:\n머슬업 7회\n스모 데드리프트 하이풀 21회"
+    }
+  ]
+}

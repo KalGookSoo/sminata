@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Wilmot",
+    "description": "에어 스쿼트와 링 딥을 6라운드 한다. 2008년 아프가니스탄에서 전사한 캐나다군 장병 Colin Wilmot에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "BA46642A-104B-557F-9142-09A2DAB2C511",
+      "date": "2026-01-05",
+      "exercise": "Wilmot",
+      "load": "",
+      "reps": "",
+      "sets": "6",
+      "method": "For Time",
+      "plan": "6라운드:\n에어 스쿼트 50회\n링 딥 25회"
+    }
+  ]
+}

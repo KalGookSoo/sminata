@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Badger",
+    "description": "스쿼트 클린, 풀업, 800m 달리기를 3라운드 한다. 2007년 이라크에서 전사한 미 해군 장병 Mark Carter에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "21F0B78B-0C94-58D0-9B8A-54A589257590",
+      "date": "2026-01-05",
+      "exercise": "Badger",
+      "load": "남 43kg(95lb), 여 29kg(65lb)",
+      "reps": "",
+      "sets": "3",
+      "method": "For Time",
+      "plan": "3라운드:\n스쿼트 클린 30회\n풀업 30회\n800m 달리기"
+    }
+  ]
+}

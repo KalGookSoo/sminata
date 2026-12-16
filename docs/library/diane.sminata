@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Diane",
+    "description": "데드리프트와 핸드스탠드 푸시업을 21-15-9회 반복한다. 보통 5~9분 걸린다.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "4FF8317D-51A2-5CA2-8696-AEB854396EE6",
+      "date": "2026-01-05",
+      "exercise": "Diane",
+      "load": "남 102kg(225lb), 여 70kg(155lb)",
+      "reps": "21-15-9",
+      "sets": "",
+      "method": "For Time",
+      "plan": "데드리프트와 핸드스탠드 푸시업을 21회씩, 15회씩, 9회씩 한다.\n데드리프트\n핸드스탠드 푸시업"
+    }
+  ]
+}

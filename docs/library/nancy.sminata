@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Nancy",
+    "description": "400m 달리기와 오버헤드 스쿼트를 5라운드 한다. 보통 15~18분 걸린다.",
+    "difficulty": "중급"
+  },
+  "plans": [
+    {
+      "id": "8690FE33-2803-5C3F-A121-1F789C60F640",
+      "date": "2026-01-05",
+      "exercise": "Nancy",
+      "load": "남 43kg(95lb), 여 29kg(65lb)",
+      "reps": "",
+      "sets": "5",
+      "method": "For Time",
+      "plan": "5라운드:\n400m 달리기\n오버헤드 스쿼트 15회"
+    }
+  ]
+}

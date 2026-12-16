@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Mary",
+    "description": "핸드스탠드 푸시업, 피스톨 스쿼트, 풀업을 20분 동안 최대한 많이 반복한다.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "1E928574-8640-51A1-8271-C60DCBB88870",
+      "date": "2026-01-05",
+      "exercise": "Mary",
+      "load": "",
+      "reps": "",
+      "sets": "",
+      "method": "AMRAP 20분",
+      "plan": "20분 동안 최대한 많은 라운드:\n핸드스탠드 푸시업 5회\n피스톨 스쿼트 10회\n풀업 15회"
+    }
+  ]
+}

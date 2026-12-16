@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Randy",
+    "description": "가벼운 파워 스내치 75회를 최대한 빨리 마친다. 2008년 순직한 로스앤젤레스 경찰관 Randy Simmons에게 바치는 히어로 와드.",
+    "difficulty": "중급"
+  },
+  "plans": [
+    {
+      "id": "B1B906ED-D2ED-5AD6-86CF-A8F747909CDF",
+      "date": "2026-01-05",
+      "exercise": "Randy",
+      "load": "남 34kg(75lb), 여 25kg(55lb)",
+      "reps": "75",
+      "sets": "",
+      "method": "For Time",
+      "plan": "파워 스내치 75회"
+    }
+  ]
+}

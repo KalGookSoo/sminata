@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "DT",
+    "description": "같은 바벨로 데드리프트, 행 파워 클린, 푸시 저크를 5라운드 한다. 2009년 작전 중 전사한 미 공군 장병 Timothy Davis에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "D71F52B8-AE89-57D4-8CC2-81C96157F396",
+      "date": "2026-01-05",
+      "exercise": "DT",
+      "load": "남 70kg(155lb), 여 48kg(105lb)",
+      "reps": "",
+      "sets": "5",
+      "method": "For Time",
+      "plan": "5라운드:\n데드리프트 12회\n행 파워 클린 9회\n푸시 저크 6회"
+    }
+  ]
+}

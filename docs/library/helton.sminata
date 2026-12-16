@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Helton",
+    "description": "800m 달리기, 덤벨 스쿼트 클린, 버피를 3라운드 한다. 2009년 이라크에서 전사한 미 공군 장병 Joseph Helton에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "5D948C46-5481-5CD3-A013-50A14ABE6645",
+      "date": "2026-01-05",
+      "exercise": "Helton",
+      "load": "덤벨 남 23kg(50lb), 여 16kg(35lb)",
+      "reps": "",
+      "sets": "3",
+      "method": "For Time",
+      "plan": "3라운드:\n800m 달리기\n덤벨 스쿼트 클린 30회\n버피 30회"
+    }
+  ]
+}

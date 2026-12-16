@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Adrian",
+    "description": "앞구르기, 월 클라임, 토즈 투 바, 높은 박스 점프를 7라운드 한다. 2007년 이라크에서 전사한 미 육군 장병 Adrian Elizalde에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "4CD083E3-6AC5-5F3A-85A1-97031E575BFA",
+      "date": "2026-01-05",
+      "exercise": "Adrian",
+      "load": "",
+      "reps": "",
+      "sets": "7",
+      "method": "For Time",
+      "plan": "7라운드:\n앞구르기 3회\n월 클라임 5회\n토즈 투 바 7회\n박스 점프 9회(남 30인치, 여 24인치)"
+    }
+  ]
+}

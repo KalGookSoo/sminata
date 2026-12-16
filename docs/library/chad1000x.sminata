@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Chad1000x",
+    "description": "배낭을 메고 박스 스텝업 1,000회를 마친다. 목표 시간은 90분 이내다. 2018년 세상을 떠난 미 해군 특수부대원 Chad Wilkinson에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "E9895B63-DD7C-5AF7-92AF-39523A764B3E",
+      "date": "2026-01-05",
+      "exercise": "Chad1000x",
+      "load": "배낭 남 20kg(45lb), 여 16kg(35lb)",
+      "reps": "1,000",
+      "sets": "",
+      "method": "For Time",
+      "plan": "중량 박스 스텝업 1,000회\n배낭을 메고 남녀 모두 20인치 박스를 쓴다."
+    }
+  ]
+}

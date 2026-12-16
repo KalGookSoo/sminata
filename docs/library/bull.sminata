@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Bull",
+    "description": "더블 언더, 오버헤드 스쿼트, 풀업, 1마일 달리기를 많은 양으로 2라운드 한다. 2010년 아프가니스탄에서 전사한 미 해병대원 Brandon Barrett에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "A2BCA557-D954-518D-9CC0-4FC63928411B",
+      "date": "2026-01-05",
+      "exercise": "Bull",
+      "load": "남 61kg(135lb), 여 43kg(95lb)",
+      "reps": "",
+      "sets": "2",
+      "method": "For Time",
+      "plan": "2라운드:\n더블 언더 200회\n오버헤드 스쿼트 50회\n풀업 50회\n1마일(1.6km) 달리기"
+    }
+  ]
+}

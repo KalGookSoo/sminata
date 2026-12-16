@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Bradshaw",
+    "description": "핸드스탠드 푸시업, 데드리프트, 풀업, 더블 언더를 10라운드 한다. 2009년 아프가니스탄에서 전사한 미 육군 장병 Brian Bradshaw에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "4488FEBB-AC06-5384-B4FD-F4CF7D99BC25",
+      "date": "2026-01-05",
+      "exercise": "Bradshaw",
+      "load": "남 102kg(225lb), 여 70kg(155lb)",
+      "reps": "",
+      "sets": "10",
+      "method": "For Time",
+      "plan": "10라운드:\n핸드스탠드 푸시업 3회\n데드리프트 6회\n풀업 12회\n더블 언더 24회"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Chelsea",
+    "description": "1분마다 풀업, 푸시업, 에어 스쿼트를 한 라운드씩 30분 동안 한다.",
+    "difficulty": "중급"
+  },
+  "plans": [
+    {
+      "id": "F3126C2D-EAE9-56E1-AAE2-FA99CE0B9C68",
+      "date": "2026-01-05",
+      "exercise": "Chelsea",
+      "load": "",
+      "reps": "",
+      "sets": "",
+      "method": "EMOM 30분",
+      "plan": "30분 동안 1분마다:\n풀업 5회\n푸시업 10회\n에어 스쿼트 15회\n1분 안에 마치지 못해도 30분까지 계속하고, 마친 라운드 수를 기록한다."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Annie",
+    "description": "더블 언더와 싯업을 50-40-30-20-10회 반복한다. 보통 8~10분 걸린다.",
+    "difficulty": "초급"
+  },
+  "plans": [
+    {
+      "id": "FCC5CBCF-C465-5F5D-874F-FF90AF465707",
+      "date": "2026-01-05",
+      "exercise": "Annie",
+      "load": "",
+      "reps": "50-40-30-20-10",
+      "sets": "",
+      "method": "For Time",
+      "plan": "더블 언더와 싯업을 50회씩, 40회씩, 30회씩, 20회씩, 10회씩 한다.\n더블 언더\n싯업"
+    }
+  ]
+}

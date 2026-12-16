@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Jerry",
+    "description": "1마일 달리기 사이에 로잉 2,000m를 한다. 2008년 훈련 중 순직한 미 육군 장병 Jerry Patton에게 바치는 히어로 와드.",
+    "difficulty": "중급"
+  },
+  "plans": [
+    {
+      "id": "AAB5989F-476B-5669-8A18-7F0BB0CC8B2E",
+      "date": "2026-01-05",
+      "exercise": "Jerry",
+      "load": "",
+      "reps": "",
+      "sets": "",
+      "method": "For Time",
+      "plan": "1마일(1.6km) 달리기\n로잉 2,000m\n1마일(1.6km) 달리기"
+    }
+  ]
+}

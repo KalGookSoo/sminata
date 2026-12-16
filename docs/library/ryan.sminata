@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Ryan",
+    "description": "머슬업과 버피를 5라운드 한다. 2008년 출동 중 총격으로 순직한 소방관 Ryan Hummert에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "A2260438-6B5C-59C8-8A7D-9A1146A786D9",
+      "date": "2026-01-05",
+      "exercise": "Ryan",
+      "load": "",
+      "reps": "",
+      "sets": "5",
+      "method": "For Time",
+      "plan": "5라운드:\n머슬업 7회\n버피 21회"
+    }
+  ]
+}

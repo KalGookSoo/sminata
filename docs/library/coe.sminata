@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Coe",
+    "description": "쓰러스터와 링 푸시업을 10회씩 10라운드 한다. 2010년 이라크에서 전사한 미 육군 장병 Keith Adam Coe에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "AB117DD2-EC4B-57BD-9D84-B440DBA6ED7E",
+      "date": "2026-01-05",
+      "exercise": "Coe",
+      "load": "남 43kg(95lb), 여 29kg(65lb)",
+      "reps": "",
+      "sets": "10",
+      "method": "For Time",
+      "plan": "10라운드:\n쓰러스터 10회\n링 푸시업 10회"
+    }
+  ]
+}

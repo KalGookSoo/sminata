@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Marguerita",
+    "description": "버피, 푸시업, 점핑 잭, 싯업, 핸드스탠드를 이어서 50회 반복한다.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "1FC096FF-2A11-5D04-880D-1E43DEA905D2",
+      "date": "2026-01-05",
+      "exercise": "Marguerita",
+      "load": "",
+      "reps": "50",
+      "sets": "",
+      "method": "For Time",
+      "plan": "50회 반복:\n버피 1회\n푸시업 1회\n점핑 잭 1회\n싯업 1회\n핸드스탠드 1회"
+    }
+  ]
+}

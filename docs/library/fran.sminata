@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Fran",
+    "description": "쓰러스터와 풀업을 21-15-9회 반복한다. 짧고 강하며 보통 4~7분 걸린다.",
+    "difficulty": "중급"
+  },
+  "plans": [
+    {
+      "id": "AC2C3BEE-B2B0-5F4C-B74C-4C63BA6000B0",
+      "date": "2026-01-05",
+      "exercise": "Fran",
+      "load": "남 43kg(95lb), 여 29kg(65lb)",
+      "reps": "21-15-9",
+      "sets": "",
+      "method": "For Time",
+      "plan": "쓰러스터와 풀업을 21회씩, 15회씩, 9회씩 한다.\n쓰러스터\n풀업"
+    }
+  ]
+}

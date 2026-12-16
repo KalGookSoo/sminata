@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Hotshots 19",
+    "description": "에어 스쿼트, 파워 클린, 스트릭트 풀업, 400m 달리기를 6라운드 한다. 2013년 애리조나 산불을 끄다 순직한 소방대원 19명에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "2C6CD7E0-A120-51FF-8036-28EA8AB1F1F4",
+      "date": "2026-01-05",
+      "exercise": "Hotshots 19",
+      "load": "남 61kg(135lb), 여 43kg(95lb)",
+      "reps": "",
+      "sets": "6",
+      "method": "For Time",
+      "plan": "6라운드:\n에어 스쿼트 30회\n파워 클린 19회\n스트릭트 풀업 7회\n400m 달리기"
+    }
+  ]
+}

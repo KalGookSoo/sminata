@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "McGhee",
+    "description": "무거운 데드리프트, 푸시업, 박스 점프를 30분 동안 최대한 많이 반복한다. 2009년 이라크에서 전사한 미 육군 장병 Ryan McGhee에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "5179326C-0189-5026-AB2D-A7BE00298FD4",
+      "date": "2026-01-05",
+      "exercise": "McGhee",
+      "load": "남 125kg(275lb), 여 84kg(185lb)",
+      "reps": "",
+      "sets": "",
+      "method": "AMRAP 30분",
+      "plan": "30분 동안 최대한 많은 라운드:\n데드리프트 5회\n푸시업 13회\n박스 점프 9회(남 24인치, 여 20인치)"
+    }
+  ]
+}

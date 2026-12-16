@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Cindy",
+    "description": "풀업, 푸시업, 에어 스쿼트를 20분 동안 최대한 많이 반복한다.",
+    "difficulty": "중급"
+  },
+  "plans": [
+    {
+      "id": "59630941-8085-5058-891E-6BD5154DE2A8",
+      "date": "2026-01-05",
+      "exercise": "Cindy",
+      "load": "",
+      "reps": "",
+      "sets": "",
+      "method": "AMRAP 20분",
+      "plan": "20분 동안 최대한 많은 라운드:\n풀업 5회\n푸시업 10회\n에어 스쿼트 15회"
+    }
+  ]
+}

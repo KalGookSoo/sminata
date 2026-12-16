@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Lynne",
+    "description": "체중 무게의 벤치 프레스와 풀업을 5라운드 동안 최대한 많이 한다.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "AF3EC45E-CEAB-5811-AB3B-E001708918AA",
+      "date": "2026-01-05",
+      "exercise": "Lynne",
+      "load": "체중",
+      "reps": "최대",
+      "sets": "5",
+      "method": "최대 횟수",
+      "plan": "5라운드, 종목마다 최대 횟수:\n벤치 프레스(체중)\n풀업\n횟수를 기록한다."
+    }
+  ]
+}

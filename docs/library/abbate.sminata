@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "Abbate",
+    "description": "달리기 사이에 무거운 클린 앤드 저크를 21회씩 두 번 한다. 2010년 아프가니스탄에서 전사한 미 해병대원 Matthew Abbate에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "5577DBE5-BA46-5CD6-BA94-D5EF502FE3D4",
+      "date": "2026-01-05",
+      "exercise": "Abbate",
+      "load": "남 70kg(155lb), 여 48kg(105lb)",
+      "reps": "",
+      "sets": "",
+      "method": "For Time",
+      "plan": "1마일(1.6km) 달리기\n클린 앤드 저크 21회\n800m 달리기\n클린 앤드 저크 21회\n1마일(1.6km) 달리기"
+    }
+  ]
+}

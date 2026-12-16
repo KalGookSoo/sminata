@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "program": {
+    "name": "War Frank",
+    "description": "머슬업, 에어 스쿼트, GHD 싯업을 3라운드 한다. 2008년 이라크에서 전사한 미 해병대원 Warren Frank에게 바치는 히어로 와드.",
+    "difficulty": "고급"
+  },
+  "plans": [
+    {
+      "id": "EABD2B00-3F82-50E9-9950-C02FF9C3A651",
+      "date": "2026-01-05",
+      "exercise": "War Frank",
+      "load": "",
+      "reps": "",
+      "sets": "3",
+      "method": "For Time",
+      "plan": "3라운드:\n머슬업 25회\n에어 스쿼트 100회\nGHD 싯업 35회"
+    }
+  ]
+}
