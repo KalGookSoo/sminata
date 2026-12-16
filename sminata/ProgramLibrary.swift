@@ -17,6 +17,14 @@ nonisolated struct ProgramLibrary: Decodable {
         let difficulty: String
 
         var id: String { file }
+
+        /// 이름이나 설명에 검색어가 있는지. 검색어가 비어 있으면 모두 맞는다.
+        func matches(_ query: String) -> Bool {
+            let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
+            return query.isEmpty
+                || name.localizedStandardContains(query)
+                || description.localizedStandardContains(query)
+        }
     }
 
     enum LibraryError: LocalizedError {

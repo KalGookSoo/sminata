@@ -19,6 +19,20 @@ struct ProgramLibraryTests {
         }
     }
 
+    @Test func 이름이나_설명으로_찾는다() throws {
+        let library = try ProgramLibrary(data: Data(#"""
+        {"programs":[
+            {"file":"a","name":"Fran","description":"스러스터와 풀업","difficulty":"중급"},
+            {"file":"b","name":"Karen","description":"월볼 샷","difficulty":"초급"}
+        ]}
+        """#.utf8))
+        func names(_ query: String) -> [String] { library.programs.filter { $0.matches(query) }.map(\.name) }
+        #expect(names("") == ["Fran", "Karen"])
+        #expect(names(" fran ") == ["Fran"])
+        #expect(names("월볼") == ["Karen"])
+        #expect(names("없음").isEmpty)
+    }
+
     @Test func 목록이_아니면_이유를_알린다() {
         #expect(throws: ProgramLibrary.LibraryError.unavailable) { try ProgramLibrary(data: Data("<html>".utf8)) }
     }

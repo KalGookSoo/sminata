@@ -10,6 +10,7 @@ struct ProgramLibraryView: View {
     @Environment(\.today) private var today
 
     @State private var programs: [ProgramLibrary.Entry]?
+    @State private var searchText = ""
     @State private var loadError: String?
     /// 미리보기를 열려고 파일을 받고 있는 프로그램.
     @State private var opening: ProgramLibrary.Entry?
@@ -17,10 +18,11 @@ struct ProgramLibraryView: View {
     @State private var openError: String?
 
     var body: some View {
+        let matches = programs?.filter { $0.matches(searchText) }
         NavigationStack {
             List {
-                if let programs {
-                    ForEach(programs) { program in
+                if let matches {
+                    ForEach(matches) { program in
                         Button {
                             opening = program
                         } label: {
@@ -29,10 +31,12 @@ struct ProgramLibraryView: View {
                         .buttonStyle(.plain)
                         .disabled(opening != nil)
                     }
-                    Section {
-                        Link("프로그램 제안하기", destination: .website.appending(path: "support"))
-                    } footer: {
-                        Text("직접 만든 프로그램을 보내는 방법을 웹 페이지에서 안내합니다.")
+                    if searchText.isEmpty {
+                        Section {
+                            Link("프로그램 제안하기", destination: .website.appending(path: "support"))
+                        } footer: {
+                            Text("직접 만든 프로그램을 보내는 방법을 웹 페이지에서 안내합니다.")
+                        }
                     }
                 }
             }
@@ -49,8 +53,11 @@ struct ProgramLibraryView: View {
                     ProgressView()
                 } else if programs?.isEmpty == true {
                     ContentUnavailableView("프로그램이 없습니다", systemImage: "books.vertical")
+                } else if matches?.isEmpty == true {
+                    ContentUnavailableView.search(text: searchText)
                 }
             }
+            .searchable(text: $searchText, prompt: "이름이나 종목 검색")
             .navigationTitle("프로그램")
 #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
