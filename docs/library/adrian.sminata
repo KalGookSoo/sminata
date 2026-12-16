@@ -2,19 +2,49 @@
   "version": 1,
   "program": {
     "name": "Adrian",
-    "description": "앞구르기, 월 클라임, 토즈 투 바, 높은 박스 점프를 7라운드 한다. 2007년 이라크에서 전사한 미 육군 장병 Adrian Elizalde에게 바치는 히어로 와드.",
+    "description": "앞구르기, 월클라임, 토즈투바, 높은 박스점프를 7라운드 한다. 2007년 이라크에서 전사한 미 육군 장병 Adrian Elizalde에게 바치는 히어로 와드.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "4CD083E3-6AC5-5F3A-85A1-97031E575BFA",
+      "id": "25EAFA2B-B387-5A32-BCA8-A66F2792F517",
       "date": "2026-01-05",
-      "exercise": "Adrian",
-      "load": "",
-      "reps": "",
+      "exercise": "앞구르기",
+      "load": "0lb",
+      "reps": "3",
       "sets": "7",
-      "method": "For Time",
-      "plan": "7라운드:\n앞구르기 3회\n월 클라임 5회\n토즈 투 바 7회\n박스 점프 9회(남 30인치, 여 24인치)"
+      "method": "Adrian, 7라운드 For Time (묶음: 앞구르기, 월클라임, 토즈투바, 박스점프)",
+      "plan": ""
+    },
+    {
+      "id": "AE1AE0A0-6A77-511F-A02C-7CAEF68655A5",
+      "date": "2026-01-05",
+      "exercise": "월클라임",
+      "load": "0lb",
+      "reps": "5",
+      "sets": "7",
+      "method": "Adrian, 7라운드 For Time (묶음: 앞구르기, 월클라임, 토즈투바, 박스점프)",
+      "plan": ""
+    },
+    {
+      "id": "53825EA3-B8E7-56A9-8259-C12F056A85DA",
+      "date": "2026-01-05",
+      "exercise": "토즈투바",
+      "load": "0lb",
+      "reps": "7",
+      "sets": "7",
+      "method": "Adrian, 7라운드 For Time (묶음: 앞구르기, 월클라임, 토즈투바, 박스점프)",
+      "plan": ""
+    },
+    {
+      "id": "F202BBDB-0EF1-520E-9652-8464692D195F",
+      "date": "2026-01-05",
+      "exercise": "박스점프",
+      "load": "0lb",
+      "reps": "9",
+      "sets": "7",
+      "method": "Adrian, 7라운드 For Time (묶음: 앞구르기, 월클라임, 토즈투바, 박스점프), 30인치, 여 24인치",
+      "plan": ""
     }
   ]
 }

@@ -2,19 +2,19 @@
   "version": 1,
   "program": {
     "name": "Grace",
-    "description": "클린 앤드 저크 30회를 최대한 빨리 마친다. 보통 4~7분 걸린다.",
+    "description": "클린앤저크 30회를 최대한 빨리 마친다. 보통 4~7분 걸린다.",
     "difficulty": "중급"
   },
   "plans": [
     {
-      "id": "37AE1B42-D9E6-53A0-991E-7B92E47E9036",
+      "id": "D9EAC222-221D-5400-960D-5D0949DD37A2",
       "date": "2026-01-05",
-      "exercise": "Grace",
-      "load": "남 135lb, 여 95lb",
+      "exercise": "클린앤저크",
+      "load": "135lb",
       "reps": "30",
-      "sets": "",
-      "method": "For Time",
-      "plan": "클린 앤드 저크 30회"
+      "sets": "1",
+      "method": "Grace, For Time, 여 95lb",
+      "plan": ""
     }
   ]
 }

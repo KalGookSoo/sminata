@@ -2,19 +2,49 @@
   "version": 1,
   "program": {
     "name": "Angie",
-    "description": "맨몸 네 종목을 100회씩 차례로 마친다.",
+    "description": "풀업, 푸시업, 싯업, 에어스쿼트를 100회씩 차례로 마친다.",
     "difficulty": "중급"
   },
   "plans": [
     {
-      "id": "478E67B0-F06B-54AD-B3D3-DCB76953FCF1",
+      "id": "EDF6FD5C-6287-5F89-B1CC-4048D4329AA3",
       "date": "2026-01-05",
-      "exercise": "Angie",
-      "load": "",
-      "reps": "",
-      "sets": "",
-      "method": "For Time",
-      "plan": "풀업 100회\n푸시업 100회\n싯업 100회\n에어 스쿼트 100회\n한 종목을 모두 마친 뒤 다음 종목으로 넘어간다."
+      "exercise": "풀업",
+      "load": "0lb",
+      "reps": "100",
+      "sets": "1",
+      "method": "Angie, For Time (묶음: 풀업, 푸시업, 싯업, 에어스쿼트), 한 종목을 모두 마친 뒤 다음 종목",
+      "plan": ""
+    },
+    {
+      "id": "648A9BE7-DA3A-52D9-B9D5-D968E2303586",
+      "date": "2026-01-05",
+      "exercise": "푸시업",
+      "load": "0lb",
+      "reps": "100",
+      "sets": "1",
+      "method": "Angie, For Time (묶음: 풀업, 푸시업, 싯업, 에어스쿼트), 한 종목을 모두 마친 뒤 다음 종목",
+      "plan": ""
+    },
+    {
+      "id": "0C3B07A9-F4A1-500D-B60C-843A995AE248",
+      "date": "2026-01-05",
+      "exercise": "싯업",
+      "load": "0lb",
+      "reps": "100",
+      "sets": "1",
+      "method": "Angie, For Time (묶음: 풀업, 푸시업, 싯업, 에어스쿼트), 한 종목을 모두 마친 뒤 다음 종목",
+      "plan": ""
+    },
+    {
+      "id": "7C3E90E7-8827-5023-B398-8C661B350047",
+      "date": "2026-01-05",
+      "exercise": "에어스쿼트",
+      "load": "0lb",
+      "reps": "100",
+      "sets": "1",
+      "method": "Angie, For Time (묶음: 풀업, 푸시업, 싯업, 에어스쿼트), 한 종목을 모두 마친 뒤 다음 종목",
+      "plan": ""
     }
   ]
 }

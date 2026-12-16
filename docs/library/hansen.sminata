@@ -2,19 +2,39 @@
   "version": 1,
   "program": {
     "name": "Hansen",
-    "description": "케틀벨 스윙, 버피, GHD 싯업을 30회씩 5라운드 한다. 2009년 아프가니스탄에서 전사한 미 해병대원 Daniel Hansen에게 바치는 히어로 와드.",
+    "description": "케틀벨스윙, 버피, GHD싯업을 30회씩 5라운드 한다. 2009년 아프가니스탄에서 전사한 미 해병대원 Daniel Hansen에게 바치는 히어로 와드.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "7E4B7C7B-1E88-52F8-8167-6E359DD176C0",
+      "id": "79A03A55-D574-5BD2-9902-698B9C1C26E9",
       "date": "2026-01-05",
-      "exercise": "Hansen",
-      "load": "케틀벨 남 70lb, 여 53lb",
-      "reps": "",
+      "exercise": "케틀벨스윙",
+      "load": "70lb",
+      "reps": "30",
       "sets": "5",
-      "method": "For Time",
-      "plan": "5라운드:\n케틀벨 스윙 30회\n버피 30회\nGHD 싯업 30회"
+      "method": "Hansen, 5라운드 For Time (묶음: 케틀벨스윙, 버피, GHD싯업), 여 53lb",
+      "plan": ""
+    },
+    {
+      "id": "F2D300A3-9C8A-5C35-8377-1050AFEAA89E",
+      "date": "2026-01-05",
+      "exercise": "버피",
+      "load": "0lb",
+      "reps": "30",
+      "sets": "5",
+      "method": "Hansen, 5라운드 For Time (묶음: 케틀벨스윙, 버피, GHD싯업)",
+      "plan": ""
+    },
+    {
+      "id": "07001FD1-A8B0-54D2-A092-FC19C853F041",
+      "date": "2026-01-05",
+      "exercise": "GHD싯업",
+      "load": "0lb",
+      "reps": "30",
+      "sets": "5",
+      "method": "Hansen, 5라운드 For Time (묶음: 케틀벨스윙, 버피, GHD싯업)",
+      "plan": ""
     }
   ]
 }

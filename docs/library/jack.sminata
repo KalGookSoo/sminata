@@ -2,19 +2,39 @@
   "version": 1,
   "program": {
     "name": "Jack",
-    "description": "푸시 프레스, 케틀벨 스윙, 박스 점프를 20분 동안 최대한 많이 반복한다. 2009년 필리핀에서 전사한 미 육군 장병 Jack Martin에게 바치는 히어로 와드.",
+    "description": "푸시프레스, 케틀벨스윙, 박스점프를 20분 동안 최대한 많이 반복한다. 2009년 필리핀에서 전사한 미 육군 장병 Jack Martin에게 바치는 히어로 와드.",
     "difficulty": "중급"
   },
   "plans": [
     {
-      "id": "4D163E84-275E-5543-AD0A-13445CF06262",
+      "id": "B1885B08-3BCE-5B7A-94FF-A7AE5A893CEE",
       "date": "2026-01-05",
-      "exercise": "Jack",
-      "load": "",
-      "reps": "",
+      "exercise": "푸시프레스",
+      "load": "115lb",
+      "reps": "10",
       "sets": "",
-      "method": "AMRAP 20분",
-      "plan": "20분 동안 최대한 많은 라운드:\n푸시 프레스 10회(남 115lb, 여 75lb)\n케틀벨 스윙 10회(남 53lb, 여 35lb)\n박스 점프 10회(남 24인치, 여 20인치)"
+      "method": "Jack, AMRAP 타임캡 20분 (묶음: 푸시프레스, 케틀벨스윙, 박스점프), 여 75lb",
+      "plan": ""
+    },
+    {
+      "id": "C956615A-40C7-5CF9-8E14-914E9351D368",
+      "date": "2026-01-05",
+      "exercise": "케틀벨스윙",
+      "load": "53lb",
+      "reps": "10",
+      "sets": "",
+      "method": "Jack, AMRAP 타임캡 20분 (묶음: 푸시프레스, 케틀벨스윙, 박스점프), 여 35lb",
+      "plan": ""
+    },
+    {
+      "id": "1DA31F0F-DC6C-5515-9FC7-ED48DC432DB2",
+      "date": "2026-01-05",
+      "exercise": "박스점프",
+      "load": "0lb",
+      "reps": "10",
+      "sets": "",
+      "method": "Jack, AMRAP 타임캡 20분 (묶음: 푸시프레스, 케틀벨스윙, 박스점프), 24인치, 여 20인치",
+      "plan": ""
     }
   ]
 }

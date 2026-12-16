@@ -2,19 +2,39 @@
   "version": 1,
   "program": {
     "name": "McGhee",
-    "description": "무거운 데드리프트, 푸시업, 박스 점프를 30분 동안 최대한 많이 반복한다. 2009년 이라크에서 전사한 미 육군 장병 Ryan McGhee에게 바치는 히어로 와드.",
+    "description": "무거운 데드리프트, 푸시업, 박스점프를 30분 동안 최대한 많이 반복한다. 2009년 이라크에서 전사한 미 육군 장병 Ryan McGhee에게 바치는 히어로 와드.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "5179326C-0189-5026-AB2D-A7BE00298FD4",
+      "id": "DB18F343-8B1F-5B79-8F23-9E3D7A8F5C75",
       "date": "2026-01-05",
-      "exercise": "McGhee",
-      "load": "남 275lb, 여 185lb",
-      "reps": "",
+      "exercise": "데드리프트",
+      "load": "275lb",
+      "reps": "5",
       "sets": "",
-      "method": "AMRAP 30분",
-      "plan": "30분 동안 최대한 많은 라운드:\n데드리프트 5회\n푸시업 13회\n박스 점프 9회(남 24인치, 여 20인치)"
+      "method": "McGhee, AMRAP 타임캡 30분 (묶음: 데드리프트, 푸시업, 박스점프), 여 185lb",
+      "plan": ""
+    },
+    {
+      "id": "2AC8748E-87CD-5803-B55C-A9DEAF63E20C",
+      "date": "2026-01-05",
+      "exercise": "푸시업",
+      "load": "0lb",
+      "reps": "13",
+      "sets": "",
+      "method": "McGhee, AMRAP 타임캡 30분 (묶음: 데드리프트, 푸시업, 박스점프)",
+      "plan": ""
+    },
+    {
+      "id": "19311947-0955-535D-82ED-15B83BB79131",
+      "date": "2026-01-05",
+      "exercise": "박스점프",
+      "load": "0lb",
+      "reps": "9",
+      "sets": "",
+      "method": "McGhee, AMRAP 타임캡 30분 (묶음: 데드리프트, 푸시업, 박스점프), 24인치, 여 20인치",
+      "plan": ""
     }
   ]
 }

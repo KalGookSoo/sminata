@@ -2,19 +2,59 @@
   "version": 1,
   "program": {
     "name": "Glen",
-    "description": "클린 앤드 저크, 로프 클라임, 버피를 1마일 달리기 두 번으로 잇는다. 2012년 리비아 벵가지에서 숨진 전직 미 해군 특수부대원 Glen Doherty에게 바치는 히어로 와드.",
+    "description": "클린앤저크, 로프클라임, 버피를 1마일 달리기 두 번으로 잇는다. 2012년 리비아 벵가지에서 숨진 전직 미 해군 특수부대원 Glen Doherty에게 바치는 히어로 와드.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "6ABC1E88-3DC5-527C-B20E-AF4DB1E185AA",
+      "id": "72297B9E-F124-572A-B2C8-6EBC90EB0114",
       "date": "2026-01-05",
-      "exercise": "Glen",
-      "load": "남 135lb, 여 95lb",
-      "reps": "",
-      "sets": "",
-      "method": "For Time",
-      "plan": "클린 앤드 저크 30회\n1마일 달리기\n로프 클라임 10회(15피트)\n1마일 달리기\n버피 100회"
+      "exercise": "클린앤저크",
+      "load": "135lb",
+      "reps": "30",
+      "sets": "1",
+      "method": "Glen, For Time (묶음: 클린앤저크, 달리기, 로프클라임, 버피), 여 95lb",
+      "plan": ""
+    },
+    {
+      "id": "0BBBF74A-A22F-52F7-8F10-3710976C3383",
+      "date": "2026-01-05",
+      "exercise": "달리기",
+      "load": "0lb",
+      "reps": "1마일",
+      "sets": "1",
+      "method": "Glen, For Time (묶음: 클린앤저크, 달리기, 로프클라임, 버피)",
+      "plan": ""
+    },
+    {
+      "id": "4C43A390-D8FE-5428-ADC0-A1BA01F1DD86",
+      "date": "2026-01-05",
+      "exercise": "로프클라임",
+      "load": "0lb",
+      "reps": "10",
+      "sets": "1",
+      "method": "Glen, For Time (묶음: 클린앤저크, 달리기, 로프클라임, 버피), 15피트",
+      "plan": ""
+    },
+    {
+      "id": "46A28D66-AD1D-5567-8CB3-7A26CBD70A51",
+      "date": "2026-01-05",
+      "exercise": "달리기",
+      "load": "0lb",
+      "reps": "1마일",
+      "sets": "1",
+      "method": "Glen, For Time (묶음: 클린앤저크, 달리기, 로프클라임, 버피)",
+      "plan": ""
+    },
+    {
+      "id": "3D554663-C1D2-577A-B8C5-A47B7B06B9C8",
+      "date": "2026-01-05",
+      "exercise": "버피",
+      "load": "0lb",
+      "reps": "100",
+      "sets": "1",
+      "method": "Glen, For Time (묶음: 클린앤저크, 달리기, 로프클라임, 버피)",
+      "plan": ""
     }
   ]
 }

@@ -9,109 +9,109 @@
     {
       "file": "angie.sminata",
       "name": "Angie",
-      "description": "맨몸 네 종목을 100회씩 차례로 마친다.",
+      "description": "풀업, 푸시업, 싯업, 에어스쿼트를 100회씩 차례로 마친다.",
       "difficulty": "중급"
     },
     {
       "file": "annie.sminata",
       "name": "Annie",
-      "description": "더블 언더와 싯업을 50-40-30-20-10회 반복한다. 보통 8~10분 걸린다.",
+      "description": "더블언더와 싯업을 50-40-30-20-10회 반복한다. 보통 8~10분 걸린다.",
       "difficulty": "초급"
     },
     {
       "file": "barbara.sminata",
       "name": "Barbara",
-      "description": "맨몸 네 종목을 5라운드 하고, 라운드마다 3분 쉰다.",
+      "description": "풀업, 푸시업, 싯업, 에어스쿼트를 5라운드 하고, 라운드마다 3분 쉰다.",
       "difficulty": "고급"
     },
     {
       "file": "barbara-ann.sminata",
       "name": "Barbara Ann",
-      "description": "핸드스탠드 푸시업, 데드리프트, 싯업, 더블 언더를 5라운드 하고, 라운드마다 3분 쉰다.",
+      "description": "핸드스탠드푸시업, 데드리프트, 싯업, 더블언더를 5라운드 하고, 라운드마다 3분 쉰다.",
       "difficulty": "고급"
     },
     {
       "file": "candy.sminata",
       "name": "Candy",
-      "description": "풀업, 푸시업, 에어 스쿼트를 5라운드 한다.",
+      "description": "풀업, 푸시업, 에어스쿼트를 5라운드 한다.",
       "difficulty": "고급"
     },
     {
       "file": "chelsea.sminata",
       "name": "Chelsea",
-      "description": "1분마다 풀업, 푸시업, 에어 스쿼트를 한 라운드씩 30분 동안 한다.",
+      "description": "1분마다 풀업, 푸시업, 에어스쿼트를 한 라운드씩 30분 동안 한다.",
       "difficulty": "중급"
     },
     {
       "file": "cindy.sminata",
       "name": "Cindy",
-      "description": "풀업, 푸시업, 에어 스쿼트를 20분 동안 최대한 많이 반복한다.",
+      "description": "풀업, 푸시업, 에어스쿼트를 20분 동안 최대한 많이 반복한다.",
       "difficulty": "중급"
     },
     {
       "file": "diane.sminata",
       "name": "Diane",
-      "description": "데드리프트와 핸드스탠드 푸시업을 21-15-9회 반복한다. 보통 5~9분 걸린다.",
+      "description": "데드리프트와 핸드스탠드푸시업을 21-15-9회 반복한다. 보통 5~9분 걸린다.",
       "difficulty": "고급"
     },
     {
       "file": "elizabeth.sminata",
       "name": "Elizabeth",
-      "description": "클린과 링 딥을 21-15-9회 반복한다.",
+      "description": "클린과 링딥을 21-15-9회 반복한다.",
       "difficulty": "고급"
     },
     {
       "file": "ellen.sminata",
       "name": "Ellen",
-      "description": "버피, 덤벨 스내치, 덤벨 쓰러스터를 3라운드 한다.",
+      "description": "버피, 덤벨스내치, 덤벨스러스터를 3라운드 한다.",
       "difficulty": "중급"
     },
     {
       "file": "eva.sminata",
       "name": "Eva",
-      "description": "800m 달리기, 무거운 케틀벨 스윙, 풀업을 5라운드 한다.",
+      "description": "800m 달리기, 무거운 케틀벨스윙, 풀업을 5라운드 한다.",
       "difficulty": "고급"
     },
     {
       "file": "fran.sminata",
       "name": "Fran",
-      "description": "쓰러스터와 풀업을 21-15-9회 반복한다. 짧고 강하며 보통 4~7분 걸린다.",
+      "description": "스러스터와 풀업을 21-15-9회 반복한다. 짧고 강하며 보통 4~7분 걸린다.",
       "difficulty": "중급"
     },
     {
       "file": "grace.sminata",
       "name": "Grace",
-      "description": "클린 앤드 저크 30회를 최대한 빨리 마친다. 보통 4~7분 걸린다.",
+      "description": "클린앤저크 30회를 최대한 빨리 마친다. 보통 4~7분 걸린다.",
       "difficulty": "중급"
     },
     {
       "file": "grettel.sminata",
       "name": "Grettel",
-      "description": "클린 앤드 저크와 바를 넘는 버피를 3회씩 10라운드 한다.",
+      "description": "클린앤저크와 바오버버피를 3회씩 10라운드 한다.",
       "difficulty": "중급"
     },
     {
       "file": "gwen.sminata",
       "name": "Gwen",
-      "description": "클린 앤드 저크 15-12-9회를 끊지 않고 같은 무게로 한다. 사용한 무게가 기록이다.",
+      "description": "클린앤저크 15-12-9회를 끊지 않고 같은 무게로 한다. 사용한 무게가 기록이다.",
       "difficulty": "고급"
     },
     {
       "file": "helen.sminata",
       "name": "Helen",
-      "description": "400m 달리기, 케틀벨 스윙, 풀업을 3라운드 한다. 보통 10~12분 걸린다.",
+      "description": "400m 달리기, 케틀벨스윙, 풀업을 3라운드 한다. 보통 10~12분 걸린다.",
       "difficulty": "중급"
     },
     {
       "file": "hope.sminata",
       "name": "Hope",
-      "description": "다섯 종목을 1분씩 이어서 3라운드 하고, 전체 횟수를 기록한다.",
+      "description": "버피, 파워스내치, 박스점프, 스러스터, 체스트투바풀업을 1분씩 이어서 3라운드 하고, 전체 횟수를 기록한다.",
       "difficulty": "고급"
     },
     {
       "file": "ingrid.sminata",
       "name": "Ingrid",
-      "description": "스내치와 바를 넘는 버피를 3회씩 10라운드 한다.",
+      "description": "스내치와 바오버버피를 3회씩 10라운드 한다.",
       "difficulty": "중급"
     },
     {
@@ -123,67 +123,67 @@
     {
       "file": "jackie.sminata",
       "name": "Jackie",
-      "description": "로잉 1,000m, 가벼운 쓰러스터 50회, 풀업 30회를 차례로 마친다. 보통 10분쯤 걸린다.",
+      "description": "로잉 1,000m, 가벼운 스러스터 50회, 풀업 30회를 차례로 마친다. 보통 10분쯤 걸린다.",
       "difficulty": "중급"
     },
     {
       "file": "karen.sminata",
       "name": "Karen",
-      "description": "월볼 샷 150회를 최대한 빨리 마친다. 보통 10~12분 걸린다.",
+      "description": "월볼샷 150회를 최대한 빨리 마친다. 보통 10~12분 걸린다.",
       "difficulty": "초급"
     },
     {
       "file": "kelly.sminata",
       "name": "Kelly",
-      "description": "400m 달리기, 박스 점프, 월볼 샷을 5라운드 한다.",
+      "description": "400m 달리기, 박스점프, 월볼샷을 5라운드 한다.",
       "difficulty": "고급"
     },
     {
       "file": "lane.sminata",
       "name": "Lane",
-      "description": "행 파워 스내치와 핸드스탠드 푸시업을 5라운드 동안 최대한 많이 한다.",
+      "description": "행파워스내치와 핸드스탠드푸시업을 5라운드 동안 최대한 많이 한다.",
       "difficulty": "고급"
     },
     {
       "file": "linda.sminata",
       "name": "Linda",
-      "description": "데드리프트, 벤치 프레스, 스쿼트 클린을 10회부터 1회까지 줄여 간다. 보통 15분쯤 걸린다.",
+      "description": "데드리프트, 벤치프레스, 스쿼트클린을 10회부터 1회까지 줄여 간다. 보통 15분쯤 걸린다.",
       "difficulty": "고급"
     },
     {
       "file": "lyla.sminata",
       "name": "Lyla",
-      "description": "머슬업과 체중 무게의 클린 앤드 저크를 10회부터 1회까지 줄여 간다.",
+      "description": "머슬업과 체중 무게의 클린앤저크를 10회부터 1회까지 줄여 간다.",
       "difficulty": "고급"
     },
     {
       "file": "lynne.sminata",
       "name": "Lynne",
-      "description": "체중 무게의 벤치 프레스와 풀업을 5라운드 동안 최대한 많이 한다.",
+      "description": "체중 무게의 벤치프레스와 풀업을 5라운드 동안 최대한 많이 한다.",
       "difficulty": "고급"
     },
     {
       "file": "maggie.sminata",
       "name": "Maggie",
-      "description": "핸드스탠드 푸시업, 풀업, 한 발 스쿼트를 5라운드 한다.",
+      "description": "핸드스탠드푸시업, 풀업, 피스톨스쿼트를 5라운드 한다.",
       "difficulty": "고급"
     },
     {
       "file": "marguerita.sminata",
       "name": "Marguerita",
-      "description": "버피, 푸시업, 점핑 잭, 싯업, 핸드스탠드를 이어서 50회 반복한다.",
+      "description": "버피, 푸시업, 점핑잭, 싯업, 핸드스탠드를 이어서 50회 반복한다.",
       "difficulty": "고급"
     },
     {
       "file": "mary.sminata",
       "name": "Mary",
-      "description": "핸드스탠드 푸시업, 피스톨 스쿼트, 풀업을 20분 동안 최대한 많이 반복한다.",
+      "description": "핸드스탠드푸시업, 피스톨스쿼트, 풀업을 20분 동안 최대한 많이 반복한다.",
       "difficulty": "고급"
     },
     {
       "file": "nancy.sminata",
       "name": "Nancy",
-      "description": "400m 달리기와 오버헤드 스쿼트를 5라운드 한다. 보통 15~18분 걸린다.",
+      "description": "400m 달리기와 오버헤드스쿼트를 5라운드 한다. 보통 15~18분 걸린다.",
       "difficulty": "중급"
     },
     {
@@ -195,73 +195,73 @@
     {
       "file": "abbate.sminata",
       "name": "Abbate",
-      "description": "달리기 사이에 무거운 클린 앤드 저크를 21회씩 두 번 한다. 2010년 아프가니스탄에서 전사한 미 해병대원 Matthew Abbate에게 바치는 히어로 와드.",
+      "description": "달리기 사이에 무거운 클린앤저크를 21회씩 두 번 한다. 2010년 아프가니스탄에서 전사한 미 해병대원 Matthew Abbate에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "adrian.sminata",
       "name": "Adrian",
-      "description": "앞구르기, 월 클라임, 토즈 투 바, 높은 박스 점프를 7라운드 한다. 2007년 이라크에서 전사한 미 육군 장병 Adrian Elizalde에게 바치는 히어로 와드.",
+      "description": "앞구르기, 월클라임, 토즈투바, 높은 박스점프를 7라운드 한다. 2007년 이라크에서 전사한 미 육군 장병 Adrian Elizalde에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "badger.sminata",
       "name": "Badger",
-      "description": "스쿼트 클린, 풀업, 800m 달리기를 3라운드 한다. 2007년 이라크에서 전사한 미 해군 장병 Mark Carter에게 바치는 히어로 와드.",
+      "description": "스쿼트클린, 풀업, 800m 달리기를 3라운드 한다. 2007년 이라크에서 전사한 미 해군 장병 Mark Carter에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "bradshaw.sminata",
       "name": "Bradshaw",
-      "description": "핸드스탠드 푸시업, 데드리프트, 풀업, 더블 언더를 10라운드 한다. 2009년 아프가니스탄에서 전사한 미 육군 장병 Brian Bradshaw에게 바치는 히어로 와드.",
+      "description": "핸드스탠드푸시업, 데드리프트, 풀업, 더블언더를 10라운드 한다. 2009년 아프가니스탄에서 전사한 미 육군 장병 Brian Bradshaw에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "bull.sminata",
       "name": "Bull",
-      "description": "더블 언더, 오버헤드 스쿼트, 풀업, 1마일 달리기를 많은 양으로 2라운드 한다. 2010년 아프가니스탄에서 전사한 미 해병대원 Brandon Barrett에게 바치는 히어로 와드.",
+      "description": "더블언더, 오버헤드스쿼트, 풀업, 1마일 달리기를 많은 양으로 2라운드 한다. 2010년 아프가니스탄에서 전사한 미 해병대원 Brandon Barrett에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "chad1000x.sminata",
       "name": "Chad1000x",
-      "description": "배낭을 메고 박스 스텝업 1,000회를 마친다. 목표 시간은 90분 이내다. 2018년 세상을 떠난 미 해군 특수부대원 Chad Wilkinson에게 바치는 히어로 와드.",
+      "description": "배낭을 메고 박스스텝업 1,000회를 마친다. 목표 시간은 90분 이내다. 2018년 세상을 떠난 미 해군 특수부대원 Chad Wilkinson에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "coe.sminata",
       "name": "Coe",
-      "description": "쓰러스터와 링 푸시업을 10회씩 10라운드 한다. 2010년 이라크에서 전사한 미 육군 장병 Keith Adam Coe에게 바치는 히어로 와드.",
+      "description": "스러스터와 링푸시업을 10회씩 10라운드 한다. 2010년 이라크에서 전사한 미 육군 장병 Keith Adam Coe에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "daniel.sminata",
       "name": "Daniel",
-      "description": "풀업, 달리기, 쓰러스터를 갔다가 거꾸로 되돌아온다. 2006년 이라크에서 전사한 미 육군 장병 Daniel Crabtree에게 바치는 히어로 와드.",
+      "description": "풀업, 달리기, 스러스터를 갔다가 거꾸로 되돌아온다. 2006년 이라크에서 전사한 미 육군 장병 Daniel Crabtree에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "danny.sminata",
       "name": "Danny",
-      "description": "박스 점프, 푸시 프레스, 풀업을 20분 동안 최대한 많이 반복한다. 2009년 순직한 오클랜드 경찰관 Daniel Sakai에게 바치는 히어로 와드.",
+      "description": "박스점프, 푸시프레스, 풀업을 20분 동안 최대한 많이 반복한다. 2009년 순직한 오클랜드 경찰관 Daniel Sakai에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "dt.sminata",
       "name": "DT",
-      "description": "같은 바벨로 데드리프트, 행 파워 클린, 푸시 저크를 5라운드 한다. 2009년 작전 중 전사한 미 공군 장병 Timothy Davis에게 바치는 히어로 와드.",
+      "description": "같은 바벨로 데드리프트, 행파워클린, 푸시저크를 5라운드 한다. 2009년 작전 중 전사한 미 공군 장병 Timothy Davis에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "erin.sminata",
       "name": "Erin",
-      "description": "덤벨 스플릿 클린과 풀업을 5라운드 한다. 2008년 아프가니스탄에서 전사한 캐나다 육군 장병 Erin Doyle에게 바치는 히어로 와드.",
+      "description": "덤벨스플릿클린과 풀업을 5라운드 한다. 2008년 아프가니스탄에서 전사한 캐나다 육군 장병 Erin Doyle에게 바치는 히어로 와드.",
       "difficulty": "중급"
     },
     {
       "file": "glen.sminata",
       "name": "Glen",
-      "description": "클린 앤드 저크, 로프 클라임, 버피를 1마일 달리기 두 번으로 잇는다. 2012년 리비아 벵가지에서 숨진 전직 미 해군 특수부대원 Glen Doherty에게 바치는 히어로 와드.",
+      "description": "클린앤저크, 로프클라임, 버피를 1마일 달리기 두 번으로 잇는다. 2012년 리비아 벵가지에서 숨진 전직 미 해군 특수부대원 Glen Doherty에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
@@ -273,37 +273,37 @@
     {
       "file": "hansen.sminata",
       "name": "Hansen",
-      "description": "케틀벨 스윙, 버피, GHD 싯업을 30회씩 5라운드 한다. 2009년 아프가니스탄에서 전사한 미 해병대원 Daniel Hansen에게 바치는 히어로 와드.",
+      "description": "케틀벨스윙, 버피, GHD싯업을 30회씩 5라운드 한다. 2009년 아프가니스탄에서 전사한 미 해병대원 Daniel Hansen에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "helton.sminata",
       "name": "Helton",
-      "description": "800m 달리기, 덤벨 스쿼트 클린, 버피를 3라운드 한다. 2009년 이라크에서 전사한 미 공군 장병 Joseph Helton에게 바치는 히어로 와드.",
+      "description": "800m 달리기, 덤벨스쿼트클린, 버피를 3라운드 한다. 2009년 이라크에서 전사한 미 공군 장병 Joseph Helton에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "holleyman.sminata",
       "name": "Holleyman",
-      "description": "월볼 샷, 핸드스탠드 푸시업, 무거운 파워 클린을 짧게 30라운드 한다. 2004년 이라크에서 전사한 미 육군 장병 Aaron Holleyman에게 바치는 히어로 와드.",
+      "description": "월볼샷, 핸드스탠드푸시업, 무거운 파워클린을 짧게 30라운드 한다. 2004년 이라크에서 전사한 미 육군 장병 Aaron Holleyman에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "hotshots-19.sminata",
       "name": "Hotshots 19",
-      "description": "에어 스쿼트, 파워 클린, 스트릭트 풀업, 400m 달리기를 6라운드 한다. 2013년 애리조나 산불을 끄다 순직한 소방대원 19명에게 바치는 히어로 와드.",
+      "description": "에어스쿼트, 파워클린, 스트릭트풀업, 400m 달리기를 6라운드 한다. 2013년 애리조나 산불을 끄다 순직한 소방대원 19명에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "jack.sminata",
       "name": "Jack",
-      "description": "푸시 프레스, 케틀벨 스윙, 박스 점프를 20분 동안 최대한 많이 반복한다. 2009년 필리핀에서 전사한 미 육군 장병 Jack Martin에게 바치는 히어로 와드.",
+      "description": "푸시프레스, 케틀벨스윙, 박스점프를 20분 동안 최대한 많이 반복한다. 2009년 필리핀에서 전사한 미 육군 장병 Jack Martin에게 바치는 히어로 와드.",
       "difficulty": "중급"
     },
     {
       "file": "jason.sminata",
       "name": "Jason",
-      "description": "에어 스쿼트는 줄이고 머슬업은 늘려 간다. 2007년 이라크에서 전사한 미 해군 특수부대원 Jason Lewis에게 바치는 히어로 와드.",
+      "description": "에어스쿼트는 줄이고 머슬업은 늘려 간다. 2007년 이라크에서 전사한 미 해군 특수부대원 Jason Lewis에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
@@ -315,73 +315,73 @@
     {
       "file": "josh.sminata",
       "name": "Josh",
-      "description": "오버헤드 스쿼트 21-15-9회와 그 두 배의 풀업을 번갈아 한다. 2007년 이라크에서 전사한 미 육군 장병 Joshua Hager에게 바치는 히어로 와드.",
+      "description": "오버헤드스쿼트 21-15-9회와 그 두 배의 풀업을 번갈아 한다. 2007년 이라크에서 전사한 미 육군 장병 Joshua Hager에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "joshie.sminata",
       "name": "Joshie",
-      "description": "한 팔 덤벨 스내치와 L 풀업을 3라운드 한다. 2007년 아프가니스탄에서 전사한 미 육군 장병 Joshua Whitaker에게 바치는 히어로 와드.",
+      "description": "한 팔 덤벨스내치와 L풀업을 3라운드 한다. 2007년 아프가니스탄에서 전사한 미 육군 장병 Joshua Whitaker에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "jt.sminata",
       "name": "JT",
-      "description": "핸드스탠드 푸시업, 링 딥, 푸시업을 21-15-9회 반복한다. 2005년 아프가니스탄에서 전사한 미 해군 장병 Jeff Taylor에게 바치는 히어로 와드.",
+      "description": "핸드스탠드푸시업, 링딥, 푸시업을 21-15-9회 반복한다. 2005년 아프가니스탄에서 전사한 미 해군 장병 Jeff Taylor에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "loredo.sminata",
       "name": "Loredo",
-      "description": "에어 스쿼트, 푸시업, 워킹 런지, 400m 달리기를 장비 없이 6라운드 한다. 2010년 아프가니스탄에서 전사한 미 육군 장병 Edwardo Loredo에게 바치는 히어로 와드.",
+      "description": "에어스쿼트, 푸시업, 워킹런지, 400m 달리기를 장비 없이 6라운드 한다. 2010년 아프가니스탄에서 전사한 미 육군 장병 Edwardo Loredo에게 바치는 히어로 와드.",
       "difficulty": "중급"
     },
     {
       "file": "lumberjack-20.sminata",
       "name": "Lumberjack 20",
-      "description": "일곱 종목을 20회씩 하고, 종목마다 400m를 달린다. 2009년 포트후드 총격 사건으로 희생된 이들에게 바치는 히어로 와드.",
+      "description": "데드리프트, 케틀벨스윙, 오버헤드스쿼트, 버피, 체스트투바풀업, 박스점프, 덤벨스쿼트클린을 20회씩 하고, 종목마다 400m 달리기를 한다. 2009년 포트후드 총격 사건으로 희생된 이들에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "manion.sminata",
       "name": "Manion",
-      "description": "400m 달리기와 백 스쿼트 29회를 7라운드 한다. 2007년 이라크에서 전사한 미 해병대원 Travis Manion에게 바치는 히어로 와드.",
+      "description": "400m 달리기와 백스쿼트 29회를 7라운드 한다. 2007년 이라크에서 전사한 미 해병대원 Travis Manion에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "mcghee.sminata",
       "name": "McGhee",
-      "description": "무거운 데드리프트, 푸시업, 박스 점프를 30분 동안 최대한 많이 반복한다. 2009년 이라크에서 전사한 미 육군 장병 Ryan McGhee에게 바치는 히어로 와드.",
+      "description": "무거운 데드리프트, 푸시업, 박스점프를 30분 동안 최대한 많이 반복한다. 2009년 이라크에서 전사한 미 육군 장병 Ryan McGhee에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "michael.sminata",
       "name": "Michael",
-      "description": "800m 달리기, 백 익스텐션, 싯업을 3라운드 한다. 2005년 아프가니스탄에서 전사한 미 해군 장병 Michael McGreevy에게 바치는 히어로 와드.",
+      "description": "800m 달리기, 백익스텐션, 싯업을 3라운드 한다. 2005년 아프가니스탄에서 전사한 미 해군 장병 Michael McGreevy에게 바치는 히어로 와드.",
       "difficulty": "중급"
     },
     {
       "file": "murph.sminata",
       "name": "Murph",
-      "description": "1마일 달리기 사이에 풀업 100회, 푸시업 200회, 에어 스쿼트 300회를 한다. 2005년 아프가니스탄에서 전사한 미 해군 특수부대원 Michael Murphy에게 바치는 히어로 와드.",
+      "description": "1마일 달리기 사이에 풀업 100회, 푸시업 200회, 에어스쿼트 300회를 한다. 2005년 아프가니스탄에서 전사한 미 해군 특수부대원 Michael Murphy에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "nate.sminata",
       "name": "Nate",
-      "description": "머슬업, 핸드스탠드 푸시업, 무거운 케틀벨 스윙을 20분 동안 최대한 많이 반복한다. 2008년 이라크에서 전사한 미 해군 특수부대원 Nate Hardy에게 바치는 히어로 와드.",
+      "description": "머슬업, 핸드스탠드푸시업, 무거운 케틀벨스윙을 20분 동안 최대한 많이 반복한다. 2008년 이라크에서 전사한 미 해군 특수부대원 Nate Hardy에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "randy.sminata",
       "name": "Randy",
-      "description": "가벼운 파워 스내치 75회를 최대한 빨리 마친다. 2008년 순직한 로스앤젤레스 경찰관 Randy Simmons에게 바치는 히어로 와드.",
+      "description": "가벼운 파워스내치 75회를 최대한 빨리 마친다. 2008년 순직한 로스앤젤레스 경찰관 Randy Simmons에게 바치는 히어로 와드.",
       "difficulty": "중급"
     },
     {
       "file": "roy.sminata",
       "name": "Roy",
-      "description": "데드리프트, 박스 점프, 풀업을 5라운드 한다. 2009년 아프가니스탄에서 전사한 미 해병대원 Michael Roy에게 바치는 히어로 와드.",
+      "description": "데드리프트, 박스점프, 풀업을 5라운드 한다. 2009년 아프가니스탄에서 전사한 미 해병대원 Michael Roy에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
@@ -393,43 +393,43 @@
     {
       "file": "the-seven.sminata",
       "name": "The Seven",
-      "description": "일곱 종목을 7회씩 7라운드 한다. 2009년 아프가니스탄에서 전사한 미 중앙정보국 소속 7명에게 바치는 히어로 와드.",
+      "description": "핸드스탠드푸시업, 스러스터, 니즈투엘보, 데드리프트, 버피, 케틀벨스윙, 풀업을 7회씩 7라운드 한다. 2009년 아프가니스탄에서 전사한 미 중앙정보국 소속 7명에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "tommy-v.sminata",
       "name": "Tommy V",
-      "description": "쓰러스터와 15피트 로프 클라임을 번갈아 줄여 간다. 2008년 훈련 중 순직한 미 해군 장병 Thomas Valentine에게 바치는 히어로 와드.",
+      "description": "스러스터와 15피트 로프클라임을 번갈아 줄여 간다. 2008년 훈련 중 순직한 미 해군 장병 Thomas Valentine에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "tyler.sminata",
       "name": "Tyler",
-      "description": "머슬업과 스모 데드리프트 하이풀을 5라운드 한다. 2009년 아프가니스탄에서 전사한 미 육군 장병 Tyler Parten에게 바치는 히어로 와드.",
+      "description": "머슬업과 스모데드리프트하이풀을 5라운드 한다. 2009년 아프가니스탄에서 전사한 미 육군 장병 Tyler Parten에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "war-frank.sminata",
       "name": "War Frank",
-      "description": "머슬업, 에어 스쿼트, GHD 싯업을 3라운드 한다. 2008년 이라크에서 전사한 미 해병대원 Warren Frank에게 바치는 히어로 와드.",
+      "description": "머슬업, 에어스쿼트, GHD싯업을 3라운드 한다. 2008년 이라크에서 전사한 미 해병대원 Warren Frank에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "whitten.sminata",
       "name": "Whitten",
-      "description": "케틀벨 스윙, 박스 점프, 400m 달리기, 버피, 월볼 샷을 5라운드 한다. 2010년 아프가니스탄에서 전사한 미 육군 장병 Dan Whitten에게 바치는 히어로 와드.",
+      "description": "케틀벨스윙, 박스점프, 400m 달리기, 버피, 월볼샷을 5라운드 한다. 2010년 아프가니스탄에서 전사한 미 육군 장병 Dan Whitten에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "wilmot.sminata",
       "name": "Wilmot",
-      "description": "에어 스쿼트와 링 딥을 6라운드 한다. 2008년 아프가니스탄에서 전사한 캐나다군 장병 Colin Wilmot에게 바치는 히어로 와드.",
+      "description": "에어스쿼트와 링딥을 6라운드 한다. 2008년 아프가니스탄에서 전사한 캐나다군 장병 Colin Wilmot에게 바치는 히어로 와드.",
       "difficulty": "고급"
     },
     {
       "file": "wood.sminata",
       "name": "Wood",
-      "description": "400m 달리기, 버피 박스 점프, 스모 데드리프트 하이풀, 쓰러스터를 5라운드 하고, 라운드마다 1분 쉰다. 2011년 아프가니스탄에서 전사한 호주 육군 장병 Brett Wood에게 바치는 히어로 와드.",
+      "description": "400m 달리기, 버피박스점프, 스모데드리프트하이풀, 스러스터를 5라운드 하고, 라운드마다 1분 쉰다. 2011년 아프가니스탄에서 전사한 호주 육군 장병 Brett Wood에게 바치는 히어로 와드.",
       "difficulty": "중급"
     }
   ]

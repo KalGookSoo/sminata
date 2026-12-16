@@ -2,19 +2,39 @@
   "version": 1,
   "program": {
     "name": "Jackie",
-    "description": "로잉 1,000m, 가벼운 쓰러스터 50회, 풀업 30회를 차례로 마친다. 보통 10분쯤 걸린다.",
+    "description": "로잉 1,000m, 가벼운 스러스터 50회, 풀업 30회를 차례로 마친다. 보통 10분쯤 걸린다.",
     "difficulty": "중급"
   },
   "plans": [
     {
-      "id": "737B65F6-B69A-5C50-95B4-6504C17C8710",
+      "id": "BEBFDD2D-3B37-56DD-A573-69388E9EAEEC",
       "date": "2026-01-05",
-      "exercise": "Jackie",
-      "load": "남 45lb, 여 35lb",
-      "reps": "",
-      "sets": "",
-      "method": "For Time",
-      "plan": "로잉 1,000m\n쓰러스터 50회\n풀업 30회"
+      "exercise": "로잉",
+      "load": "0lb",
+      "reps": "1,000m",
+      "sets": "1",
+      "method": "Jackie, For Time (묶음: 로잉, 스러스터, 풀업)",
+      "plan": ""
+    },
+    {
+      "id": "64FA8F91-F461-5550-A3A2-C6A5D9D6DE2D",
+      "date": "2026-01-05",
+      "exercise": "스러스터",
+      "load": "45lb",
+      "reps": "50",
+      "sets": "1",
+      "method": "Jackie, For Time (묶음: 로잉, 스러스터, 풀업), 여 35lb",
+      "plan": ""
+    },
+    {
+      "id": "CB0C53BD-21D0-516B-8912-AEE99E3C41E6",
+      "date": "2026-01-05",
+      "exercise": "풀업",
+      "load": "0lb",
+      "reps": "30",
+      "sets": "1",
+      "method": "Jackie, For Time (묶음: 로잉, 스러스터, 풀업)",
+      "plan": ""
     }
   ]
 }

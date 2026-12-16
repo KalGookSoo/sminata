@@ -7,14 +7,24 @@
   },
   "plans": [
     {
-      "id": "D810A58D-9C1E-5BD2-87F3-9232070DC66E",
+      "id": "FF7AF094-295B-5FB2-9461-7F81B1F0226C",
       "date": "2026-01-05",
-      "exercise": "Griff",
-      "load": "",
-      "reps": "",
-      "sets": "",
-      "method": "For Time",
-      "plan": "800m 달리기\n400m 뒤로 달리기\n800m 달리기\n400m 뒤로 달리기"
+      "exercise": "달리기",
+      "load": "0lb",
+      "reps": "800m",
+      "sets": "2",
+      "method": "Griff, 2라운드 For Time (묶음: 달리기, 뒤로달리기)",
+      "plan": ""
+    },
+    {
+      "id": "9D425906-3ACB-5CBF-BC11-B74CFF09BDAD",
+      "date": "2026-01-05",
+      "exercise": "뒤로달리기",
+      "load": "0lb",
+      "reps": "400m",
+      "sets": "2",
+      "method": "Griff, 2라운드 For Time (묶음: 달리기, 뒤로달리기)",
+      "plan": ""
     }
   ]
 }

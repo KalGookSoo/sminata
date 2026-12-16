@@ -7,14 +7,24 @@
   },
   "plans": [
     {
-      "id": "A2260438-6B5C-59C8-8A7D-9A1146A786D9",
+      "id": "E305EFE9-D3A7-5F15-8E31-206DD04D87C5",
       "date": "2026-01-05",
-      "exercise": "Ryan",
-      "load": "",
-      "reps": "",
+      "exercise": "머슬업",
+      "load": "0lb",
+      "reps": "7",
       "sets": "5",
-      "method": "For Time",
-      "plan": "5라운드:\n머슬업 7회\n버피 21회"
+      "method": "Ryan, 5라운드 For Time (묶음: 머슬업, 버피)",
+      "plan": ""
+    },
+    {
+      "id": "55488AA9-AA2B-5730-95B9-CD7B28CA36D6",
+      "date": "2026-01-05",
+      "exercise": "버피",
+      "load": "0lb",
+      "reps": "21",
+      "sets": "5",
+      "method": "Ryan, 5라운드 For Time (묶음: 머슬업, 버피)",
+      "plan": ""
     }
   ]
 }

@@ -2,19 +2,39 @@
   "version": 1,
   "program": {
     "name": "Helton",
-    "description": "800m 달리기, 덤벨 스쿼트 클린, 버피를 3라운드 한다. 2009년 이라크에서 전사한 미 공군 장병 Joseph Helton에게 바치는 히어로 와드.",
+    "description": "800m 달리기, 덤벨스쿼트클린, 버피를 3라운드 한다. 2009년 이라크에서 전사한 미 공군 장병 Joseph Helton에게 바치는 히어로 와드.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "5D948C46-5481-5CD3-A013-50A14ABE6645",
+      "id": "0BAE7D75-997B-59BD-B305-FB6739DE934B",
       "date": "2026-01-05",
-      "exercise": "Helton",
-      "load": "덤벨 남 50lb, 여 35lb",
-      "reps": "",
+      "exercise": "달리기",
+      "load": "0lb",
+      "reps": "800m",
       "sets": "3",
-      "method": "For Time",
-      "plan": "3라운드:\n800m 달리기\n덤벨 스쿼트 클린 30회\n버피 30회"
+      "method": "Helton, 3라운드 For Time (묶음: 달리기, 덤벨스쿼트클린, 버피)",
+      "plan": ""
+    },
+    {
+      "id": "4A735A2D-CF25-5CF0-B606-B4CD4084AB43",
+      "date": "2026-01-05",
+      "exercise": "덤벨스쿼트클린",
+      "load": "50lb",
+      "reps": "30",
+      "sets": "3",
+      "method": "Helton, 3라운드 For Time (묶음: 달리기, 덤벨스쿼트클린, 버피), 여 35lb",
+      "plan": ""
+    },
+    {
+      "id": "24874C27-1FB4-5D2E-8C83-8224B1AE28F1",
+      "date": "2026-01-05",
+      "exercise": "버피",
+      "load": "0lb",
+      "reps": "30",
+      "sets": "3",
+      "method": "Helton, 3라운드 For Time (묶음: 달리기, 덤벨스쿼트클린, 버피)",
+      "plan": ""
     }
   ]
 }

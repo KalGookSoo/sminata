@@ -2,19 +2,29 @@
   "version": 1,
   "program": {
     "name": "Grettel",
-    "description": "클린 앤드 저크와 바를 넘는 버피를 3회씩 10라운드 한다.",
+    "description": "클린앤저크와 바오버버피를 3회씩 10라운드 한다.",
     "difficulty": "중급"
   },
   "plans": [
     {
-      "id": "37565757-ACF5-5A51-B21F-0138EAE70DF6",
+      "id": "9E4EE1B6-8188-589B-AC7F-7918D2B93575",
       "date": "2026-01-05",
-      "exercise": "Grettel",
-      "load": "남 135lb, 여 95lb",
-      "reps": "",
+      "exercise": "클린앤저크",
+      "load": "135lb",
+      "reps": "3",
       "sets": "10",
-      "method": "For Time",
-      "plan": "10라운드:\n클린 앤드 저크 3회\n바를 넘는 버피 3회"
+      "method": "Grettel, 10라운드 For Time (묶음: 클린앤저크, 바오버버피), 여 95lb",
+      "plan": ""
+    },
+    {
+      "id": "4033FED0-2D3E-5941-9BF3-4D044BDEE64F",
+      "date": "2026-01-05",
+      "exercise": "바오버버피",
+      "load": "0lb",
+      "reps": "3",
+      "sets": "10",
+      "method": "Grettel, 10라운드 For Time (묶음: 클린앤저크, 바오버버피)",
+      "plan": ""
     }
   ]
 }

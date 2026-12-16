@@ -2,19 +2,29 @@
   "version": 1,
   "program": {
     "name": "Lyla",
-    "description": "머슬업과 체중 무게의 클린 앤드 저크를 10회부터 1회까지 줄여 간다.",
+    "description": "머슬업과 체중 무게의 클린앤저크를 10회부터 1회까지 줄여 간다.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "711DE6CD-4765-5DE1-853C-FED6BCBBB491",
+      "id": "EAD226C5-0224-515A-B8C4-3896D1FAD03D",
       "date": "2026-01-05",
-      "exercise": "Lyla",
+      "exercise": "머슬업",
+      "load": "0lb",
+      "reps": "10-9-8-7-6-5-4-3-2-1",
+      "sets": "10",
+      "method": "Lyla, For Time 10-9-8-7-6-5-4-3-2-1 (묶음: 머슬업, 클린앤저크)",
+      "plan": ""
+    },
+    {
+      "id": "130E633C-AC8B-5C21-97F1-042CB866A92E",
+      "date": "2026-01-05",
+      "exercise": "클린앤저크",
       "load": "체중",
       "reps": "10-9-8-7-6-5-4-3-2-1",
-      "sets": "",
-      "method": "For Time",
-      "plan": "머슬업과 클린 앤드 저크를 10회씩 하고, 1회씩 줄여 1회까지 한다.\n머슬업\n클린 앤드 저크(체중)"
+      "sets": "10",
+      "method": "Lyla, For Time 10-9-8-7-6-5-4-3-2-1 (묶음: 머슬업, 클린앤저크)",
+      "plan": ""
     }
   ]
 }

@@ -2,19 +2,39 @@
   "version": 1,
   "program": {
     "name": "DT",
-    "description": "같은 바벨로 데드리프트, 행 파워 클린, 푸시 저크를 5라운드 한다. 2009년 작전 중 전사한 미 공군 장병 Timothy Davis에게 바치는 히어로 와드.",
+    "description": "같은 바벨로 데드리프트, 행파워클린, 푸시저크를 5라운드 한다. 2009년 작전 중 전사한 미 공군 장병 Timothy Davis에게 바치는 히어로 와드.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "D71F52B8-AE89-57D4-8CC2-81C96157F396",
+      "id": "07619CFC-6D3A-5E94-ADA7-B1A6F35E85F7",
       "date": "2026-01-05",
-      "exercise": "DT",
-      "load": "남 155lb, 여 105lb",
-      "reps": "",
+      "exercise": "데드리프트",
+      "load": "155lb",
+      "reps": "12",
       "sets": "5",
-      "method": "For Time",
-      "plan": "5라운드:\n데드리프트 12회\n행 파워 클린 9회\n푸시 저크 6회"
+      "method": "DT, 5라운드 For Time (묶음: 데드리프트, 행파워클린, 푸시저크), 여 105lb",
+      "plan": ""
+    },
+    {
+      "id": "DB298B8F-6B3E-5317-9FAA-88936796DC6A",
+      "date": "2026-01-05",
+      "exercise": "행파워클린",
+      "load": "155lb",
+      "reps": "9",
+      "sets": "5",
+      "method": "DT, 5라운드 For Time (묶음: 데드리프트, 행파워클린, 푸시저크), 여 105lb",
+      "plan": ""
+    },
+    {
+      "id": "31E36C1F-B6EF-5B6A-ACA4-9BBDAD358945",
+      "date": "2026-01-05",
+      "exercise": "푸시저크",
+      "load": "155lb",
+      "reps": "6",
+      "sets": "5",
+      "method": "DT, 5라운드 For Time (묶음: 데드리프트, 행파워클린, 푸시저크), 여 105lb",
+      "plan": ""
     }
   ]
 }

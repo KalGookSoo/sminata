@@ -7,14 +7,24 @@
   },
   "plans": [
     {
-      "id": "CAA536A2-5D18-55AB-81FE-CE0E6B8D1FEB",
+      "id": "2AA2A6CB-B45F-5650-96A4-08885BB3DC34",
       "date": "2026-01-05",
-      "exercise": "Nicole",
-      "load": "",
-      "reps": "",
+      "exercise": "달리기",
+      "load": "0lb",
+      "reps": "400m",
       "sets": "",
-      "method": "AMRAP 20분",
-      "plan": "20분 동안 최대한 많은 라운드:\n400m 달리기\n풀업 최대 횟수\n라운드마다 풀업 횟수를 기록한다."
+      "method": "Nicole, AMRAP 타임캡 20분 (묶음: 달리기, 풀업)",
+      "plan": ""
+    },
+    {
+      "id": "1E1BA1B2-5E5E-5443-93A6-5B6B0130069B",
+      "date": "2026-01-05",
+      "exercise": "풀업",
+      "load": "0lb",
+      "reps": "최대",
+      "sets": "",
+      "method": "Nicole, AMRAP 타임캡 20분 (묶음: 달리기, 풀업)",
+      "plan": ""
     }
   ]
 }

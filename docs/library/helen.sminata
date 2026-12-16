@@ -2,19 +2,39 @@
   "version": 1,
   "program": {
     "name": "Helen",
-    "description": "400m 달리기, 케틀벨 스윙, 풀업을 3라운드 한다. 보통 10~12분 걸린다.",
+    "description": "400m 달리기, 케틀벨스윙, 풀업을 3라운드 한다. 보통 10~12분 걸린다.",
     "difficulty": "중급"
   },
   "plans": [
     {
-      "id": "9A244095-BEDC-5876-BEB9-8633E880B455",
+      "id": "255662CC-9C3A-5901-8F19-08C91DFBD6EB",
       "date": "2026-01-05",
-      "exercise": "Helen",
-      "load": "케틀벨 남 53lb, 여 35lb",
-      "reps": "",
+      "exercise": "달리기",
+      "load": "0lb",
+      "reps": "400m",
       "sets": "3",
-      "method": "For Time",
-      "plan": "3라운드:\n400m 달리기\n케틀벨 스윙 21회\n풀업 12회"
+      "method": "Helen, 3라운드 For Time (묶음: 달리기, 케틀벨스윙, 풀업)",
+      "plan": ""
+    },
+    {
+      "id": "8097F44B-5967-5ACA-A83F-77CFAB46FDD3",
+      "date": "2026-01-05",
+      "exercise": "케틀벨스윙",
+      "load": "53lb",
+      "reps": "21",
+      "sets": "3",
+      "method": "Helen, 3라운드 For Time (묶음: 달리기, 케틀벨스윙, 풀업), 여 35lb",
+      "plan": ""
+    },
+    {
+      "id": "C4DF4C84-AE7E-587D-857E-BB95E18AF8F7",
+      "date": "2026-01-05",
+      "exercise": "풀업",
+      "load": "0lb",
+      "reps": "12",
+      "sets": "3",
+      "method": "Helen, 3라운드 For Time (묶음: 달리기, 케틀벨스윙, 풀업)",
+      "plan": ""
     }
   ]
 }

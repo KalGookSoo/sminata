@@ -2,19 +2,29 @@
   "version": 1,
   "program": {
     "name": "Jason",
-    "description": "에어 스쿼트는 줄이고 머슬업은 늘려 간다. 2007년 이라크에서 전사한 미 해군 특수부대원 Jason Lewis에게 바치는 히어로 와드.",
+    "description": "에어스쿼트는 줄이고 머슬업은 늘려 간다. 2007년 이라크에서 전사한 미 해군 특수부대원 Jason Lewis에게 바치는 히어로 와드.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "D4A0CFD7-0B61-5923-B654-C57665F7239E",
+      "id": "A997A65A-B46A-5201-A5D4-B6027F870B53",
       "date": "2026-01-05",
-      "exercise": "Jason",
-      "load": "",
-      "reps": "",
-      "sets": "",
-      "method": "For Time",
-      "plan": "에어 스쿼트 100회\n머슬업 5회\n에어 스쿼트 75회\n머슬업 10회\n에어 스쿼트 50회\n머슬업 15회\n에어 스쿼트 25회\n머슬업 20회"
+      "exercise": "에어스쿼트",
+      "load": "0lb",
+      "reps": "100-75-50-25",
+      "sets": "4",
+      "method": "Jason, For Time (묶음: 에어스쿼트, 머슬업)",
+      "plan": ""
+    },
+    {
+      "id": "F4AB0BF1-EEDE-5039-95B4-CB44F9C8574C",
+      "date": "2026-01-05",
+      "exercise": "머슬업",
+      "load": "0lb",
+      "reps": "5-10-15-20",
+      "sets": "4",
+      "method": "Jason, For Time (묶음: 에어스쿼트, 머슬업)",
+      "plan": ""
     }
   ]
 }

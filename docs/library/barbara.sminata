@@ -2,19 +2,49 @@
   "version": 1,
   "program": {
     "name": "Barbara",
-    "description": "맨몸 네 종목을 5라운드 하고, 라운드마다 3분 쉰다.",
+    "description": "풀업, 푸시업, 싯업, 에어스쿼트를 5라운드 하고, 라운드마다 3분 쉰다.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "1E366F7B-05ED-57E7-9B1D-D3F56741A81E",
+      "id": "89FE09F4-582B-5397-A55C-2DC8F3A4C139",
       "date": "2026-01-05",
-      "exercise": "Barbara",
-      "load": "",
-      "reps": "",
+      "exercise": "풀업",
+      "load": "0lb",
+      "reps": "20",
       "sets": "5",
-      "method": "For Time",
-      "plan": "5라운드:\n풀업 20회\n푸시업 30회\n싯업 40회\n에어 스쿼트 50회\n라운드 사이에 3분 쉰다."
+      "method": "Barbara, 5라운드 For Time (묶음: 풀업, 푸시업, 싯업, 에어스쿼트), 라운드 사이 3분 휴식",
+      "plan": ""
+    },
+    {
+      "id": "60269E99-A300-5F4B-994B-DA361A320EAA",
+      "date": "2026-01-05",
+      "exercise": "푸시업",
+      "load": "0lb",
+      "reps": "30",
+      "sets": "5",
+      "method": "Barbara, 5라운드 For Time (묶음: 풀업, 푸시업, 싯업, 에어스쿼트), 라운드 사이 3분 휴식",
+      "plan": ""
+    },
+    {
+      "id": "256EAAA5-B311-5001-B8C2-226078A4C910",
+      "date": "2026-01-05",
+      "exercise": "싯업",
+      "load": "0lb",
+      "reps": "40",
+      "sets": "5",
+      "method": "Barbara, 5라운드 For Time (묶음: 풀업, 푸시업, 싯업, 에어스쿼트), 라운드 사이 3분 휴식",
+      "plan": ""
+    },
+    {
+      "id": "CDE81005-D4C8-5A49-BE06-92D2AC8007D4",
+      "date": "2026-01-05",
+      "exercise": "에어스쿼트",
+      "load": "0lb",
+      "reps": "50",
+      "sets": "5",
+      "method": "Barbara, 5라운드 For Time (묶음: 풀업, 푸시업, 싯업, 에어스쿼트), 라운드 사이 3분 휴식",
+      "plan": ""
     }
   ]
 }

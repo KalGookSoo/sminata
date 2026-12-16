@@ -2,19 +2,29 @@
   "version": 1,
   "program": {
     "name": "Elizabeth",
-    "description": "클린과 링 딥을 21-15-9회 반복한다.",
+    "description": "클린과 링딥을 21-15-9회 반복한다.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "D906387B-B4BA-5ECD-820A-AF7D11F6EBF9",
+      "id": "6F7C2F8D-E48A-56D8-9D81-10BB81F91E2C",
       "date": "2026-01-05",
-      "exercise": "Elizabeth",
-      "load": "남 135lb, 여 95lb",
+      "exercise": "클린",
+      "load": "135lb",
       "reps": "21-15-9",
-      "sets": "",
-      "method": "For Time",
-      "plan": "클린과 링 딥을 21회씩, 15회씩, 9회씩 한다.\n클린\n링 딥"
+      "sets": "3",
+      "method": "Elizabeth, For Time 21-15-9 (묶음: 클린, 링딥), 여 95lb",
+      "plan": ""
+    },
+    {
+      "id": "F12DFBA1-32F0-5F29-A378-2D7791ABD098",
+      "date": "2026-01-05",
+      "exercise": "링딥",
+      "load": "0lb",
+      "reps": "21-15-9",
+      "sets": "3",
+      "method": "Elizabeth, For Time 21-15-9 (묶음: 클린, 링딥)",
+      "plan": ""
     }
   ]
 }

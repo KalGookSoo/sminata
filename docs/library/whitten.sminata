@@ -2,19 +2,59 @@
   "version": 1,
   "program": {
     "name": "Whitten",
-    "description": "케틀벨 스윙, 박스 점프, 400m 달리기, 버피, 월볼 샷을 5라운드 한다. 2010년 아프가니스탄에서 전사한 미 육군 장병 Dan Whitten에게 바치는 히어로 와드.",
+    "description": "케틀벨스윙, 박스점프, 400m 달리기, 버피, 월볼샷을 5라운드 한다. 2010년 아프가니스탄에서 전사한 미 육군 장병 Dan Whitten에게 바치는 히어로 와드.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "6B64AC5F-CD73-58CA-B806-643902DB7CC1",
+      "id": "5422D5C2-A945-53AD-8475-91472EF2A685",
       "date": "2026-01-05",
-      "exercise": "Whitten",
-      "load": "",
-      "reps": "",
+      "exercise": "케틀벨스윙",
+      "load": "72lb",
+      "reps": "22",
       "sets": "5",
-      "method": "For Time",
-      "plan": "5라운드:\n케틀벨 스윙 22회(남 72lb, 여 53lb)\n박스 점프 22회(남 24인치, 여 20인치)\n400m 달리기\n버피 22회\n월볼 샷 22회\n월볼 샷은 남 20lb 공을 10피트 높이로, 여 14lb 공을 9피트 높이로 던진다."
+      "method": "Whitten, 5라운드 For Time (묶음: 케틀벨스윙, 박스점프, 달리기, 버피, 월볼샷), 여 53lb",
+      "plan": ""
+    },
+    {
+      "id": "F42D697D-BD50-5AC9-9602-B318314F8A10",
+      "date": "2026-01-05",
+      "exercise": "박스점프",
+      "load": "0lb",
+      "reps": "22",
+      "sets": "5",
+      "method": "Whitten, 5라운드 For Time (묶음: 케틀벨스윙, 박스점프, 달리기, 버피, 월볼샷), 24인치, 여 20인치",
+      "plan": ""
+    },
+    {
+      "id": "7B860C00-306C-5D32-8B07-C2DE64BA5239",
+      "date": "2026-01-05",
+      "exercise": "달리기",
+      "load": "0lb",
+      "reps": "400m",
+      "sets": "5",
+      "method": "Whitten, 5라운드 For Time (묶음: 케틀벨스윙, 박스점프, 달리기, 버피, 월볼샷)",
+      "plan": ""
+    },
+    {
+      "id": "739C3BBA-E29F-5D5D-A08D-BC6F2740A9D4",
+      "date": "2026-01-05",
+      "exercise": "버피",
+      "load": "0lb",
+      "reps": "22",
+      "sets": "5",
+      "method": "Whitten, 5라운드 For Time (묶음: 케틀벨스윙, 박스점프, 달리기, 버피, 월볼샷)",
+      "plan": ""
+    },
+    {
+      "id": "36D63A9F-2513-5F19-A24E-27311E55208A",
+      "date": "2026-01-05",
+      "exercise": "월볼샷",
+      "load": "20lb",
+      "reps": "22",
+      "sets": "5",
+      "method": "Whitten, 5라운드 For Time (묶음: 케틀벨스윙, 박스점프, 달리기, 버피, 월볼샷), 10피트, 여 14lb 9피트",
+      "plan": ""
     }
   ]
 }

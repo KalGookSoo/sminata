@@ -2,19 +2,39 @@
   "version": 1,
   "program": {
     "name": "Kelly",
-    "description": "400m 달리기, 박스 점프, 월볼 샷을 5라운드 한다.",
+    "description": "400m 달리기, 박스점프, 월볼샷을 5라운드 한다.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "AA001765-469A-5866-B71F-FAFA18333B27",
+      "id": "6C2808EC-B206-57E0-ABF4-6891D91BB796",
       "date": "2026-01-05",
-      "exercise": "Kelly",
-      "load": "메디신볼 남 20lb, 여 14lb",
-      "reps": "",
+      "exercise": "달리기",
+      "load": "0lb",
+      "reps": "400m",
       "sets": "5",
-      "method": "For Time",
-      "plan": "5라운드:\n400m 달리기\n박스 점프 30회(남 24인치, 여 20인치)\n월볼 샷 30회(남 20lb, 여 14lb)"
+      "method": "Kelly, 5라운드 For Time (묶음: 달리기, 박스점프, 월볼샷)",
+      "plan": ""
+    },
+    {
+      "id": "8A40DE6C-558E-57BA-8517-946E96953AD8",
+      "date": "2026-01-05",
+      "exercise": "박스점프",
+      "load": "0lb",
+      "reps": "30",
+      "sets": "5",
+      "method": "Kelly, 5라운드 For Time (묶음: 달리기, 박스점프, 월볼샷), 24인치, 여 20인치",
+      "plan": ""
+    },
+    {
+      "id": "8F494584-19DC-5547-AB60-C6A9DC1D3941",
+      "date": "2026-01-05",
+      "exercise": "월볼샷",
+      "load": "20lb",
+      "reps": "30",
+      "sets": "5",
+      "method": "Kelly, 5라운드 For Time (묶음: 달리기, 박스점프, 월볼샷), 10피트, 여 14lb 9피트",
+      "plan": ""
     }
   ]
 }

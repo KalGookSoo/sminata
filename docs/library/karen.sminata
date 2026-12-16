@@ -2,19 +2,19 @@
   "version": 1,
   "program": {
     "name": "Karen",
-    "description": "월볼 샷 150회를 최대한 빨리 마친다. 보통 10~12분 걸린다.",
+    "description": "월볼샷 150회를 최대한 빨리 마친다. 보통 10~12분 걸린다.",
     "difficulty": "초급"
   },
   "plans": [
     {
-      "id": "73188F9D-35FC-513C-90BE-99733268289C",
+      "id": "3C15FE27-14CE-59B2-8703-54E1E20D18AD",
       "date": "2026-01-05",
-      "exercise": "Karen",
-      "load": "메디신볼 남 20lb, 여 14lb",
+      "exercise": "월볼샷",
+      "load": "20lb",
       "reps": "150",
-      "sets": "",
-      "method": "For Time",
-      "plan": "월볼 샷 150회\n남 20lb 공을 10피트 높이로, 여 14lb 공을 9피트 높이로 던진다."
+      "sets": "1",
+      "method": "Karen, For Time, 10피트, 여 14lb 9피트",
+      "plan": ""
     }
   ]
 }

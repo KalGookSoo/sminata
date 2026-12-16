@@ -7,14 +7,34 @@
   },
   "plans": [
     {
-      "id": "AAB5989F-476B-5669-8A18-7F0BB0CC8B2E",
+      "id": "D4AD4360-8142-5984-B49D-B9C76B33E9B7",
       "date": "2026-01-05",
-      "exercise": "Jerry",
-      "load": "",
-      "reps": "",
-      "sets": "",
-      "method": "For Time",
-      "plan": "1마일 달리기\n로잉 2,000m\n1마일 달리기"
+      "exercise": "달리기",
+      "load": "0lb",
+      "reps": "1마일",
+      "sets": "1",
+      "method": "Jerry, For Time (묶음: 달리기, 로잉)",
+      "plan": ""
+    },
+    {
+      "id": "3CC6ACD8-ED03-5E4B-9179-BAFB73173A2E",
+      "date": "2026-01-05",
+      "exercise": "로잉",
+      "load": "0lb",
+      "reps": "2,000m",
+      "sets": "1",
+      "method": "Jerry, For Time (묶음: 달리기, 로잉)",
+      "plan": ""
+    },
+    {
+      "id": "A076868F-93BC-5D5B-942C-B7E5771CE971",
+      "date": "2026-01-05",
+      "exercise": "달리기",
+      "load": "0lb",
+      "reps": "1마일",
+      "sets": "1",
+      "method": "Jerry, For Time (묶음: 달리기, 로잉)",
+      "plan": ""
     }
   ]
 }

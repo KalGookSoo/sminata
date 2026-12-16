@@ -2,19 +2,29 @@
   "version": 1,
   "program": {
     "name": "Tommy V",
-    "description": "쓰러스터와 15피트 로프 클라임을 번갈아 줄여 간다. 2008년 훈련 중 순직한 미 해군 장병 Thomas Valentine에게 바치는 히어로 와드.",
+    "description": "스러스터와 15피트 로프클라임을 번갈아 줄여 간다. 2008년 훈련 중 순직한 미 해군 장병 Thomas Valentine에게 바치는 히어로 와드.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "8A51F144-021D-529B-87B0-FB07E2AC2210",
+      "id": "6E89ED57-8E73-57AD-AF93-68A52BA1A9A1",
       "date": "2026-01-05",
-      "exercise": "Tommy V",
-      "load": "남 115lb, 여 75lb",
-      "reps": "",
-      "sets": "",
-      "method": "For Time",
-      "plan": "쓰러스터 21회\n로프 클라임 12회\n쓰러스터 15회\n로프 클라임 9회\n쓰러스터 9회\n로프 클라임 6회\n로프 높이는 남녀 모두 15피트다."
+      "exercise": "스러스터",
+      "load": "115lb",
+      "reps": "21-15-9",
+      "sets": "3",
+      "method": "Tommy V, For Time (묶음: 스러스터, 로프클라임), 여 75lb",
+      "plan": ""
+    },
+    {
+      "id": "5115EC43-CEB4-5E10-A7D7-5183A89E00DB",
+      "date": "2026-01-05",
+      "exercise": "로프클라임",
+      "load": "0lb",
+      "reps": "12-9-6",
+      "sets": "3",
+      "method": "Tommy V, For Time (묶음: 스러스터, 로프클라임), 15피트",
+      "plan": ""
     }
   ]
 }

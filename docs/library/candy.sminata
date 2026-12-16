@@ -2,19 +2,39 @@
   "version": 1,
   "program": {
     "name": "Candy",
-    "description": "풀업, 푸시업, 에어 스쿼트를 5라운드 한다.",
+    "description": "풀업, 푸시업, 에어스쿼트를 5라운드 한다.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "7D7978E0-862A-52C0-83D8-B4D2ACE696CE",
+      "id": "4C466F88-AB94-5F80-8A55-52FF725BD8FF",
       "date": "2026-01-05",
-      "exercise": "Candy",
-      "load": "",
-      "reps": "",
+      "exercise": "풀업",
+      "load": "0lb",
+      "reps": "20",
       "sets": "5",
-      "method": "For Time",
-      "plan": "5라운드:\n풀업 20회\n푸시업 40회\n에어 스쿼트 60회"
+      "method": "Candy, 5라운드 For Time (묶음: 풀업, 푸시업, 에어스쿼트)",
+      "plan": ""
+    },
+    {
+      "id": "6309050E-8F2E-51FA-8700-6BF5F9AE7E31",
+      "date": "2026-01-05",
+      "exercise": "푸시업",
+      "load": "0lb",
+      "reps": "40",
+      "sets": "5",
+      "method": "Candy, 5라운드 For Time (묶음: 풀업, 푸시업, 에어스쿼트)",
+      "plan": ""
+    },
+    {
+      "id": "98DAA039-A9B4-5560-B606-88E3D176AC36",
+      "date": "2026-01-05",
+      "exercise": "에어스쿼트",
+      "load": "0lb",
+      "reps": "60",
+      "sets": "5",
+      "method": "Candy, 5라운드 For Time (묶음: 풀업, 푸시업, 에어스쿼트)",
+      "plan": ""
     }
   ]
 }

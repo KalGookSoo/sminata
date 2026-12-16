@@ -2,19 +2,59 @@
   "version": 1,
   "program": {
     "name": "Abbate",
-    "description": "달리기 사이에 무거운 클린 앤드 저크를 21회씩 두 번 한다. 2010년 아프가니스탄에서 전사한 미 해병대원 Matthew Abbate에게 바치는 히어로 와드.",
+    "description": "달리기 사이에 무거운 클린앤저크를 21회씩 두 번 한다. 2010년 아프가니스탄에서 전사한 미 해병대원 Matthew Abbate에게 바치는 히어로 와드.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "5577DBE5-BA46-5CD6-BA94-D5EF502FE3D4",
+      "id": "AEFA72CB-E2B1-501E-8B71-676415CD4838",
       "date": "2026-01-05",
-      "exercise": "Abbate",
-      "load": "남 155lb, 여 105lb",
-      "reps": "",
-      "sets": "",
-      "method": "For Time",
-      "plan": "1마일 달리기\n클린 앤드 저크 21회\n800m 달리기\n클린 앤드 저크 21회\n1마일 달리기"
+      "exercise": "달리기",
+      "load": "0lb",
+      "reps": "1마일",
+      "sets": "1",
+      "method": "Abbate, For Time (묶음: 달리기, 클린앤저크)",
+      "plan": ""
+    },
+    {
+      "id": "CAC05C5C-9838-5AFE-BDF4-830E2C656EC2",
+      "date": "2026-01-05",
+      "exercise": "클린앤저크",
+      "load": "155lb",
+      "reps": "21",
+      "sets": "1",
+      "method": "Abbate, For Time (묶음: 달리기, 클린앤저크), 여 105lb",
+      "plan": ""
+    },
+    {
+      "id": "2B43BE18-7DFF-59C2-A386-495B9400F5BC",
+      "date": "2026-01-05",
+      "exercise": "달리기",
+      "load": "0lb",
+      "reps": "800m",
+      "sets": "1",
+      "method": "Abbate, For Time (묶음: 달리기, 클린앤저크)",
+      "plan": ""
+    },
+    {
+      "id": "238D8262-75FD-5580-A69E-9C09CDFA569E",
+      "date": "2026-01-05",
+      "exercise": "클린앤저크",
+      "load": "155lb",
+      "reps": "21",
+      "sets": "1",
+      "method": "Abbate, For Time (묶음: 달리기, 클린앤저크), 여 105lb",
+      "plan": ""
+    },
+    {
+      "id": "A713F490-4506-5193-899C-92A3300AC535",
+      "date": "2026-01-05",
+      "exercise": "달리기",
+      "load": "0lb",
+      "reps": "1마일",
+      "sets": "1",
+      "method": "Abbate, For Time (묶음: 달리기, 클린앤저크)",
+      "plan": ""
     }
   ]
 }

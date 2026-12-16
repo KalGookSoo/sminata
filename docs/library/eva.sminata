@@ -2,19 +2,39 @@
   "version": 1,
   "program": {
     "name": "Eva",
-    "description": "800m 달리기, 무거운 케틀벨 스윙, 풀업을 5라운드 한다.",
+    "description": "800m 달리기, 무거운 케틀벨스윙, 풀업을 5라운드 한다.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "1CBBB690-4A12-5D68-87DB-2DA3C299E011",
+      "id": "4FC93C8F-541E-58E1-8509-E72533CBB9ED",
       "date": "2026-01-05",
-      "exercise": "Eva",
-      "load": "케틀벨 남 72lb(33kg), 여 54lb(25kg)",
-      "reps": "",
+      "exercise": "달리기",
+      "load": "0lb",
+      "reps": "800m",
       "sets": "5",
-      "method": "For Time",
-      "plan": "5라운드:\n800m 달리기\n케틀벨 스윙 30회\n풀업 30회"
+      "method": "Eva, 5라운드 For Time (묶음: 달리기, 케틀벨스윙, 풀업)",
+      "plan": ""
+    },
+    {
+      "id": "5CC13125-FF22-5A42-8826-DBFF5ADDCB60",
+      "date": "2026-01-05",
+      "exercise": "케틀벨스윙",
+      "load": "72lb",
+      "reps": "30",
+      "sets": "5",
+      "method": "Eva, 5라운드 For Time (묶음: 달리기, 케틀벨스윙, 풀업), 여 54lb",
+      "plan": ""
+    },
+    {
+      "id": "FE65DC6F-6036-5FD8-9B8F-B358DED033BB",
+      "date": "2026-01-05",
+      "exercise": "풀업",
+      "load": "0lb",
+      "reps": "30",
+      "sets": "5",
+      "method": "Eva, 5라운드 For Time (묶음: 달리기, 케틀벨스윙, 풀업)",
+      "plan": ""
     }
   ]
 }

@@ -2,19 +2,39 @@
   "version": 1,
   "program": {
     "name": "Holleyman",
-    "description": "월볼 샷, 핸드스탠드 푸시업, 무거운 파워 클린을 짧게 30라운드 한다. 2004년 이라크에서 전사한 미 육군 장병 Aaron Holleyman에게 바치는 히어로 와드.",
+    "description": "월볼샷, 핸드스탠드푸시업, 무거운 파워클린을 짧게 30라운드 한다. 2004년 이라크에서 전사한 미 육군 장병 Aaron Holleyman에게 바치는 히어로 와드.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "07BF97F3-E650-51B7-B8F9-ECCEC8BCF3C5",
+      "id": "AA7E8EA7-6933-5C64-9FF0-5192009F58B6",
       "date": "2026-01-05",
-      "exercise": "Holleyman",
-      "load": "",
-      "reps": "",
+      "exercise": "월볼샷",
+      "load": "20lb",
+      "reps": "5",
       "sets": "30",
-      "method": "For Time",
-      "plan": "30라운드:\n월볼 샷 5회\n핸드스탠드 푸시업 3회\n파워 클린 1회(남 225lb, 여 155lb)\n월볼 샷은 남 20lb 공을 10피트 높이로, 여 14lb 공을 9피트 높이로 던진다."
+      "method": "Holleyman, 30라운드 For Time (묶음: 월볼샷, 핸드스탠드푸시업, 파워클린), 10피트, 여 14lb 9피트",
+      "plan": ""
+    },
+    {
+      "id": "EBB65D0C-BA44-5374-A93C-2657BD73E456",
+      "date": "2026-01-05",
+      "exercise": "핸드스탠드푸시업",
+      "load": "0lb",
+      "reps": "3",
+      "sets": "30",
+      "method": "Holleyman, 30라운드 For Time (묶음: 월볼샷, 핸드스탠드푸시업, 파워클린)",
+      "plan": ""
+    },
+    {
+      "id": "9E546505-3935-5E12-AADA-1B7A8ABC4DE8",
+      "date": "2026-01-05",
+      "exercise": "파워클린",
+      "load": "225lb",
+      "reps": "1",
+      "sets": "30",
+      "method": "Holleyman, 30라운드 For Time (묶음: 월볼샷, 핸드스탠드푸시업, 파워클린), 여 155lb",
+      "plan": ""
     }
   ]
 }

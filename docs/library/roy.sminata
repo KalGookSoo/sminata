@@ -2,19 +2,39 @@
   "version": 1,
   "program": {
     "name": "Roy",
-    "description": "데드리프트, 박스 점프, 풀업을 5라운드 한다. 2009년 아프가니스탄에서 전사한 미 해병대원 Michael Roy에게 바치는 히어로 와드.",
+    "description": "데드리프트, 박스점프, 풀업을 5라운드 한다. 2009년 아프가니스탄에서 전사한 미 해병대원 Michael Roy에게 바치는 히어로 와드.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "01FF496E-4226-57DD-8365-3A90BF438914",
+      "id": "8F6DB394-8AD8-5918-BF36-C0F393BEA2A1",
       "date": "2026-01-05",
-      "exercise": "Roy",
-      "load": "남 225lb, 여 155lb",
-      "reps": "",
+      "exercise": "데드리프트",
+      "load": "225lb",
+      "reps": "15",
       "sets": "5",
-      "method": "For Time",
-      "plan": "5라운드:\n데드리프트 15회\n박스 점프 20회(남 24인치, 여 20인치)\n풀업 25회"
+      "method": "Roy, 5라운드 For Time (묶음: 데드리프트, 박스점프, 풀업), 여 155lb",
+      "plan": ""
+    },
+    {
+      "id": "ACD19E55-1C48-58B3-8B34-C2E66602B333",
+      "date": "2026-01-05",
+      "exercise": "박스점프",
+      "load": "0lb",
+      "reps": "20",
+      "sets": "5",
+      "method": "Roy, 5라운드 For Time (묶음: 데드리프트, 박스점프, 풀업), 24인치, 여 20인치",
+      "plan": ""
+    },
+    {
+      "id": "48FCBC2B-A0F7-51C6-963E-92D1422289DF",
+      "date": "2026-01-05",
+      "exercise": "풀업",
+      "load": "0lb",
+      "reps": "25",
+      "sets": "5",
+      "method": "Roy, 5라운드 For Time (묶음: 데드리프트, 박스점프, 풀업)",
+      "plan": ""
     }
   ]
 }

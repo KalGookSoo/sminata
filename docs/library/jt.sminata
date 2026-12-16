@@ -2,19 +2,39 @@
   "version": 1,
   "program": {
     "name": "JT",
-    "description": "핸드스탠드 푸시업, 링 딥, 푸시업을 21-15-9회 반복한다. 2005년 아프가니스탄에서 전사한 미 해군 장병 Jeff Taylor에게 바치는 히어로 와드.",
+    "description": "핸드스탠드푸시업, 링딥, 푸시업을 21-15-9회 반복한다. 2005년 아프가니스탄에서 전사한 미 해군 장병 Jeff Taylor에게 바치는 히어로 와드.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "71320606-E57D-579E-8B31-E7B4B4344B70",
+      "id": "96AD5F48-CDF6-519B-B941-86B81C16611E",
       "date": "2026-01-05",
-      "exercise": "JT",
-      "load": "",
+      "exercise": "핸드스탠드푸시업",
+      "load": "0lb",
       "reps": "21-15-9",
-      "sets": "",
-      "method": "For Time",
-      "plan": "세 종목을 21회씩, 15회씩, 9회씩 한다.\n핸드스탠드 푸시업\n링 딥\n푸시업"
+      "sets": "3",
+      "method": "JT, For Time 21-15-9 (묶음: 핸드스탠드푸시업, 링딥, 푸시업)",
+      "plan": ""
+    },
+    {
+      "id": "C0DDCD91-78C3-57CE-8F33-BE0E953470EC",
+      "date": "2026-01-05",
+      "exercise": "링딥",
+      "load": "0lb",
+      "reps": "21-15-9",
+      "sets": "3",
+      "method": "JT, For Time 21-15-9 (묶음: 핸드스탠드푸시업, 링딥, 푸시업)",
+      "plan": ""
+    },
+    {
+      "id": "58DFC09E-F69A-50C0-AD82-C1311B4B7F51",
+      "date": "2026-01-05",
+      "exercise": "푸시업",
+      "load": "0lb",
+      "reps": "21-15-9",
+      "sets": "3",
+      "method": "JT, For Time 21-15-9 (묶음: 핸드스탠드푸시업, 링딥, 푸시업)",
+      "plan": ""
     }
   ]
 }

@@ -7,14 +7,24 @@
   },
   "plans": [
     {
-      "id": "691AFD14-63F7-5327-B88C-3853AEDABD89",
+      "id": "9C099971-0044-5DC0-9DAA-ED6ED1179915",
       "date": "2026-01-05",
-      "exercise": "Amanda",
-      "load": "남 135lb, 여 95lb",
+      "exercise": "머슬업",
+      "load": "0lb",
       "reps": "9-7-5",
-      "sets": "",
-      "method": "For Time",
-      "plan": "머슬업과 스내치를 9회씩, 7회씩, 5회씩 한다.\n머슬업\n스내치"
+      "sets": "3",
+      "method": "Amanda, For Time 9-7-5 (묶음: 머슬업, 스내치)",
+      "plan": ""
+    },
+    {
+      "id": "C63C5BD4-3B7E-5E80-9BF3-978FB93FE7AA",
+      "date": "2026-01-05",
+      "exercise": "스내치",
+      "load": "135lb",
+      "reps": "9-7-5",
+      "sets": "3",
+      "method": "Amanda, For Time 9-7-5 (묶음: 머슬업, 스내치), 여 95lb",
+      "plan": ""
     }
   ]
 }

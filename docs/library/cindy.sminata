@@ -2,19 +2,39 @@
   "version": 1,
   "program": {
     "name": "Cindy",
-    "description": "풀업, 푸시업, 에어 스쿼트를 20분 동안 최대한 많이 반복한다.",
+    "description": "풀업, 푸시업, 에어스쿼트를 20분 동안 최대한 많이 반복한다.",
     "difficulty": "중급"
   },
   "plans": [
     {
-      "id": "59630941-8085-5058-891E-6BD5154DE2A8",
+      "id": "AAEF1575-0DB8-528C-8043-75CFF6595BDE",
       "date": "2026-01-05",
-      "exercise": "Cindy",
-      "load": "",
-      "reps": "",
+      "exercise": "풀업",
+      "load": "0lb",
+      "reps": "5",
       "sets": "",
-      "method": "AMRAP 20분",
-      "plan": "20분 동안 최대한 많은 라운드:\n풀업 5회\n푸시업 10회\n에어 스쿼트 15회"
+      "method": "Cindy, AMRAP 타임캡 20분 (묶음: 풀업, 푸시업, 에어스쿼트)",
+      "plan": ""
+    },
+    {
+      "id": "9C1227EA-75B0-52E8-91AC-226688C207A7",
+      "date": "2026-01-05",
+      "exercise": "푸시업",
+      "load": "0lb",
+      "reps": "10",
+      "sets": "",
+      "method": "Cindy, AMRAP 타임캡 20분 (묶음: 풀업, 푸시업, 에어스쿼트)",
+      "plan": ""
+    },
+    {
+      "id": "655D954B-D7B7-5A54-A996-3D7664403125",
+      "date": "2026-01-05",
+      "exercise": "에어스쿼트",
+      "load": "0lb",
+      "reps": "15",
+      "sets": "",
+      "method": "Cindy, AMRAP 타임캡 20분 (묶음: 풀업, 푸시업, 에어스쿼트)",
+      "plan": ""
     }
   ]
 }

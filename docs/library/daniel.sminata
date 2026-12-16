@@ -2,19 +2,79 @@
   "version": 1,
   "program": {
     "name": "Daniel",
-    "description": "풀업, 달리기, 쓰러스터를 갔다가 거꾸로 되돌아온다. 2006년 이라크에서 전사한 미 육군 장병 Daniel Crabtree에게 바치는 히어로 와드.",
+    "description": "풀업, 달리기, 스러스터를 갔다가 거꾸로 되돌아온다. 2006년 이라크에서 전사한 미 육군 장병 Daniel Crabtree에게 바치는 히어로 와드.",
     "difficulty": "고급"
   },
   "plans": [
     {
-      "id": "F1F7AEF8-B61A-50E0-9EC4-993D5A3A6FE1",
+      "id": "CDD447FB-9788-5329-9268-657A5F9C3E4D",
       "date": "2026-01-05",
-      "exercise": "Daniel",
-      "load": "남 95lb, 여 65lb",
-      "reps": "",
-      "sets": "",
-      "method": "For Time",
-      "plan": "풀업 50회\n400m 달리기\n쓰러스터 21회\n800m 달리기\n쓰러스터 21회\n400m 달리기\n풀업 50회"
+      "exercise": "풀업",
+      "load": "0lb",
+      "reps": "50",
+      "sets": "1",
+      "method": "Daniel, For Time (묶음: 풀업, 달리기, 스러스터)",
+      "plan": ""
+    },
+    {
+      "id": "92DE4220-09A0-56BC-9EB4-E6127782FA9C",
+      "date": "2026-01-05",
+      "exercise": "달리기",
+      "load": "0lb",
+      "reps": "400m",
+      "sets": "1",
+      "method": "Daniel, For Time (묶음: 풀업, 달리기, 스러스터)",
+      "plan": ""
+    },
+    {
+      "id": "63A8A596-ACB6-5193-B9FD-3EEE958D5095",
+      "date": "2026-01-05",
+      "exercise": "스러스터",
+      "load": "95lb",
+      "reps": "21",
+      "sets": "1",
+      "method": "Daniel, For Time (묶음: 풀업, 달리기, 스러스터), 여 65lb",
+      "plan": ""
+    },
+    {
+      "id": "C9BA3F60-2891-5E07-9F66-6C628EAC8BD2",
+      "date": "2026-01-05",
+      "exercise": "달리기",
+      "load": "0lb",
+      "reps": "800m",
+      "sets": "1",
+      "method": "Daniel, For Time (묶음: 풀업, 달리기, 스러스터)",
+      "plan": ""
+    },
+    {
+      "id": "44D2B3D7-9455-59D8-960C-3C7217D80582",
+      "date": "2026-01-05",
+      "exercise": "스러스터",
+      "load": "95lb",
+      "reps": "21",
+      "sets": "1",
+      "method": "Daniel, For Time (묶음: 풀업, 달리기, 스러스터), 여 65lb",
+      "plan": ""
+    },
+    {
+      "id": "10A81942-D2C3-50D2-B182-30DFFF0CB8BC",
+      "date": "2026-01-05",
+      "exercise": "달리기",
+      "load": "0lb",
+      "reps": "400m",
+      "sets": "1",
+      "method": "Daniel, For Time (묶음: 풀업, 달리기, 스러스터)",
+      "plan": ""
+    },
+    {
+      "id": "F8F5EA13-23E6-51A7-867A-5601795FA2F8",
+      "date": "2026-01-05",
+      "exercise": "풀업",
+      "load": "0lb",
+      "reps": "50",
+      "sets": "1",
+      "method": "Daniel, For Time (묶음: 풀업, 달리기, 스러스터)",
+      "plan": ""
     }
   ]
 }

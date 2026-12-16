@@ -7,14 +7,14 @@
   },
   "plans": [
     {
-      "id": "0C37F19A-BB03-51A1-AED6-1CCEE86CE4A8",
+      "id": "59A5F5EF-AE22-5494-89EC-AF87E1CED039",
       "date": "2026-01-05",
-      "exercise": "Isabel",
-      "load": "남 135lb, 여 95lb",
+      "exercise": "스내치",
+      "load": "135lb",
       "reps": "30",
-      "sets": "",
-      "method": "For Time",
-      "plan": "스내치 30회"
+      "sets": "1",
+      "method": "Isabel, For Time, 여 95lb",
+      "plan": ""
     }
   ]
 }
