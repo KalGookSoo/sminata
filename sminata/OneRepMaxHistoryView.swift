@@ -17,6 +17,9 @@ struct OneRepMaxHistoryView: View {
 
     var body: some View {
         List {
+            Section {
+                GrowthChart(growth: Growth(records: records))
+            }
             Section("최신 기록") {
                 row(records[0])
             }
