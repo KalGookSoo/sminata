@@ -14,6 +14,7 @@ struct OneRepMaxEditorView: View {
     private let onAdd: (OneRepMax) -> Void
     @State private var draft: OneRepMaxDraft
     @State private var isSaveFailed = false
+    @FocusState private var isLoadFocused: Bool
 
     init(record: OneRepMax? = nil, onAdd: @escaping (OneRepMax) -> Void = { _ in }) {
         let draft = record.map { OneRepMaxDraft($0) } ?? OneRepMaxDraft()
@@ -27,10 +28,22 @@ struct OneRepMaxEditorView: View {
         NavigationStack {
             Form {
                 field("종목", text: $draft.exercise, prompt: "백스쿼트")
-                field("부하", text: $draft.load, prompt: "100kg")
+                LabeledContent {
+                    textField("부하", text: $draft.load, prompt: "100kg")
+                        .focused($isLoadFocused)
+                        .suggestsInput(Weight.suggestions(for: draft.load), isFocused: isLoadFocused)
+                } label: {
+                    LoadFieldLabel(load: draft.load)
+                }
                 DatePicker("달성일", selection: $draft.date, displayedComponents: .date)
             }
             .formStyle(.grouped)
+            .inputSuggestionPanel(
+                isLoadFocused ? Weight.suggestions(for: draft.load) : [], systemImage: "scalemass"
+            ) { suggestion in
+                draft.load = suggestion
+                isLoadFocused = false
+            }
             .navigationTitle(record == nil ? "새 1RM" : "1RM 수정")
 #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -54,11 +67,15 @@ struct OneRepMaxEditorView: View {
 
     private func field(_ title: String, text: Binding<String>, prompt: String) -> some View {
         LabeledContent(title) {
-            TextField(title, text: text, prompt: Text(prompt), axis: .vertical)
-                .labelsHidden()
-                .multilineTextAlignment(.trailing)
-                .monospacedDigit()
+            textField(title, text: text, prompt: prompt)
         }
+    }
+
+    private func textField(_ title: String, text: Binding<String>, prompt: String) -> some View {
+        TextField(title, text: text, prompt: Text(prompt), axis: .vertical)
+            .labelsHidden()
+            .multilineTextAlignment(.trailing)
+            .monospacedDigit()
     }
 
     private func save() {
