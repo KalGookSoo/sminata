@@ -31,7 +31,7 @@ struct OneRepMaxEditorView: View {
                 LabeledContent {
                     textField("부하", text: $draft.load, prompt: "100kg")
                         .focused($isLoadFocused)
-                        .suggestsInput(Weight.suggestions(for: draft.load), isFocused: isLoadFocused)
+                        .suggestsInput(Weight.suggestions(for: draft.load))
                 } label: {
                     LoadFieldLabel(load: draft.load)
                 }
@@ -39,7 +39,7 @@ struct OneRepMaxEditorView: View {
             }
             .formStyle(.grouped)
             .inputSuggestionPanel(
-                isLoadFocused ? Weight.suggestions(for: draft.load) : [], systemImage: "scalemass"
+                isLoadFocused ? Weight.suggestions(for: draft.load) : nil, systemImage: "scalemass"
             ) { suggestion in
                 draft.load = suggestion
                 isLoadFocused = false

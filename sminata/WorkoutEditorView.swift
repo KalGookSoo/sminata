@@ -57,7 +57,7 @@ struct WorkoutEditorView: View {
                     LabeledContent {
                         textField("부하", text: $draft.load, prompt: "60kg")
                             .focused($focusedField, equals: .load)
-                            .suggestsInput(matches(for: .load), isFocused: focusedField == .load)
+                            .suggestsInput(matches(for: .load))
                     } label: {
                         LoadFieldLabel(load: draft.load)
                     }
@@ -79,7 +79,7 @@ struct WorkoutEditorView: View {
             }
             .formStyle(.grouped)
             .inputSuggestionPanel(
-                focusedField.map(matches) ?? [],
+                focusedField.map(matches),
                 systemImage: focusedField == .load ? "scalemass" : "clock.arrow.circlepath"
             ) { match in
                 if let focusedField { text(for: focusedField).wrappedValue = match }
@@ -123,7 +123,7 @@ struct WorkoutEditorView: View {
     private func suggestedField(_ title: String, _ suggested: SuggestedField, prompt: String) -> some View {
         field(title, text: text(for: suggested), prompt: prompt)
             .focused($focusedField, equals: suggested)
-            .suggestsInput(matches(for: suggested), isFocused: focusedField == suggested)
+            .suggestsInput(matches(for: suggested))
     }
 
     private func text(for field: SuggestedField) -> Binding<String> {
