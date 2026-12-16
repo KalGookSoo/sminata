@@ -67,7 +67,7 @@ flowchart LR
 
 ## v1.2 개편안
 
-아직 구현하지 않은 제안이다. [#32](https://github.com/KalGookSoo/sminata/issues/32)를 구현할 때 유즈케이스와 위 내용에 합치고 이 절을 지운다.
+구조는 확정했고 아직 구현하지 않았다. [#32](https://github.com/KalGookSoo/sminata/issues/32)를 구현할 때 유즈케이스와 위 내용에 합치고 이 절을 지운다.
 
 1RM 탭을 성장으로 넓히고 도구 탭을 추가한다. 내 기록을 보는 화면은 성장에, 기록 없이도 쓰는 계산은 도구에 둔다.
 
