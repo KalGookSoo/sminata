@@ -10,6 +10,7 @@
 | 간격 | [Spacing.swift](../sminata/DesignSystem/Spacing.swift) |
 | 카드 | [CardStyle.swift](../sminata/DesignSystem/CardStyle.swift) |
 | 상태 배지 | [StatusBadge.swift](../sminata/DesignSystem/StatusBadge.swift) |
+| PR 카드 이미지 | [PRCardStyle.swift](../sminata/DesignSystem/PRCardStyle.swift) |
 
 ## 원칙
 
@@ -28,7 +29,7 @@
 
 ## 글자
 
-- `.headline`, `.body`, `.caption` 같은 시스템 텍스트 스타일만 쓴다. 글자 크기를 숫자로 고정하지 않는다.
+- `.headline`, `.body`, `.caption` 같은 시스템 텍스트 스타일만 쓴다. 글자 크기를 숫자로 고정하지 않는다. 기기 설정과 관계없이 같아야 하는 PR 카드 이미지만 예외다.
 - 날짜, 부하, 횟수, 세트 수에는 `.monospacedDigit()`을 쓴다.
 - 부하, 횟수, 세트 수는 길이가 정해지지 않은 텍스트다. 잘라내지 말고 줄을 바꿔 보여 준다. 높이가 정해진 Mac 캘린더의 날짜 칸만 한 줄로 줄이고, 전체 내용은 고른 날의 목록에서 보여 준다.
 
