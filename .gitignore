@@ -48,6 +48,7 @@ fastlane/test_output
 *.p8
 *.p12
 *.mobileprovision
+*.provisionprofile
 *.cer
 *.key
 
@@ -56,6 +57,8 @@ fastlane/test_output
 .vscode/
 
 # local env files
+.env
+.env.*
 .env*.local
 
 /.claude/
