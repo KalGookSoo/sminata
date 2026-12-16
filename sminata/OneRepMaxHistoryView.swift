@@ -18,6 +18,10 @@ struct OneRepMaxHistoryView: View {
     var body: some View {
         List {
             Section {
+#if os(macOS)
+                // Mac은 도구 막대 가운데에 탭이 있어 화면 제목이 보이지 않는다.
+                Text(exercise).font(.headline)
+#endif
                 GrowthChart(growth: Growth(records: records))
             }
             Section {
@@ -34,6 +38,7 @@ struct OneRepMaxHistoryView: View {
                 }
             }
         }
+        .readableWidth()
         .navigationTitle(exercise)
 #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)

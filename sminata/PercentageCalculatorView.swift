@@ -72,6 +72,7 @@ struct PercentageCalculatorView: View {
                 }
             }
         }
+        .readableWidth()
     }
 
     private var oneRepMax: Weight? {

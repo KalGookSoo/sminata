@@ -8,6 +8,7 @@
 | --- | --- |
 | 강조색, 상태색 | [Assets.xcassets](../sminata/Assets.xcassets) |
 | 간격 | [Spacing.swift](../sminata/DesignSystem/Spacing.swift) |
+| 위쪽 탭, 화면 너비 | [ScreenLayout.swift](../sminata/DesignSystem/ScreenLayout.swift) |
 | 카드 | [CardStyle.swift](../sminata/DesignSystem/CardStyle.swift) |
 | 상태 배지 | [StatusBadge.swift](../sminata/DesignSystem/StatusBadge.swift) |
 | PR 카드 이미지 | [PRCardStyle.swift](../sminata/DesignSystem/PRCardStyle.swift) |
@@ -36,7 +37,8 @@
 ## 레이아웃
 
 - 간격은 `Spacing`의 값만 쓴다.
-- iPhone은 `NavigationStack`, iPad와 Mac은 `NavigationSplitView`를 기본으로 한다.
+- 모든 기기에서 `TabView` 안에 `NavigationStack`을 쓴다. 사이드바나 `NavigationSplitView`는 쓰지 않는다.
+- 화면 안에서 보기를 바꾸는 탭은 `topTabs`로, 넓은 화면에서 목록과 폼의 너비는 `readableWidth`로 맞춘다.
 - 목록은 `List`, 입력 화면은 `Form`을 쓴다. 카드는 목록이 아닌 화면에서 내용을 묶을 때만 쓴다.
 
 ## 확인

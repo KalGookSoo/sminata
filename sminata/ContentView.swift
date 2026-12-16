@@ -9,18 +9,14 @@ struct ContentView: View {
         case workouts
         case growth
         case tools
-#if !os(macOS)
-        case settings // Mac에서는 앱 메뉴의 설정 창으로 연다.
-#endif
+        case settings
 
         var title: String {
             switch self {
             case .workouts: "일정"
             case .growth: "성장"
             case .tools: "도구"
-#if !os(macOS)
             case .settings: "설정"
-#endif
             }
         }
 
@@ -29,20 +25,15 @@ struct ContentView: View {
             case .workouts: "list.bullet"
             case .growth: "chart.line.uptrend.xyaxis"
             case .tools: "function"
-#if !os(macOS)
             case .settings: "gearshape"
-#endif
             }
         }
     }
 
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-
-    // 화면 폭이 바뀌어 탭과 사이드바가 서로 바뀌어도 선택을 유지하도록 여기에 둔다.
-    @State private var screen: Screen? = .workouts
+    @State private var screen = Screen.workouts
     @State private var selectedLog: WorkoutLog.ID?
     @State private var selectedExercise: String?
-    @State private var selectedTool: Tool?
+    @State private var selectedTool = Tool.percentage
     @AppStorage("showsWorkoutCalendar") private var showsCalendar = false
     @State private var selectedDay = Calendar.current.startOfDay(for: .now)
     /// 위젯에서 열어 목록을 오늘 일정으로 옮겨야 하는지.
@@ -54,7 +45,7 @@ struct ContentView: View {
     @State private var today = Calendar.current.startOfDay(for: .now)
 
     var body: some View {
-        navigation
+        tabs
             .onOpenURL(perform: open)
 #if os(macOS)
             // 파일을 열 때마다 새 창이 생기지 않게 한다.
@@ -107,90 +98,34 @@ struct ContentView: View {
         }
     }
 
-    @ViewBuilder
-    private var navigation: some View {
-        if horizontalSizeClass == .compact {
-            TabView(selection: $screen) {
-                ForEach(Screen.allCases, id: \.self) { screen in
-                    Tab(screen.title, systemImage: screen.systemImage, value: Screen?.some(screen)) {
-                        NavigationSplitView {
-                            list(for: screen)
-                        } detail: {
-                            detail(for: screen)
-                        }
-                    }
-                }
-            }
-        } else {
-#if os(macOS)
-            if showsCalendar && (screen ?? .workouts) == .workouts {
-                // Mac의 캘린더는 목록 칸에 넣지 않고 사이드바를 뺀 너비를 모두 쓴다.
-                NavigationSplitView {
-                    sidebar
-                } detail: {
+    private var tabs: some View {
+        TabView(selection: $screen) {
+            ForEach(Screen.allCases, id: \.self) { screen in
+                Tab(screen.title, systemImage: screen.systemImage, value: screen) {
                     NavigationStack {
-                        list(for: .workouts)
+                        content(of: screen)
                     }
                 }
-            } else {
-                columns
             }
-#else
-            columns
-#endif
-        }
-    }
-
-    private var sidebar: some View {
-        List(Screen.allCases, id: \.self, selection: $screen) { screen in
-            Label(screen.title, systemImage: screen.systemImage)
-        }
-        .navigationSplitViewColumnWidth(min: 140, ideal: 180)
-    }
-
-    private var columns: some View {
-        NavigationSplitView {
-            sidebar
-        } content: {
-            list(for: screen ?? .workouts)
-                .navigationSplitViewColumnWidth(min: showsCalendar ? 320 : 240, ideal: 320)
-        } detail: {
-            detail(for: screen ?? .workouts)
         }
     }
 
     @ViewBuilder
-    private func list(for screen: Screen) -> some View {
+    private func content(of screen: Screen) -> some View {
         switch screen {
         case .workouts:
             WorkoutListView(
                 selection: $selectedLog,
                 showsCalendar: $showsCalendar,
                 day: $selectedDay,
-                scrollsToToday: $scrollsToToday,
-                showsDayList: horizontalSizeClass == .compact
+                scrollsToToday: $scrollsToToday
             )
         case .growth: OneRepMaxListView(selection: $selectedExercise)
-        case .tools: ToolListView(selection: $selectedTool)
-#if !os(macOS)
-        case .settings: SettingsView().navigationTitle("설정")
-#endif
-        }
-    }
-
-    @ViewBuilder
-    private func detail(for screen: Screen) -> some View {
-        switch screen {
-        case .workouts:
-            WorkoutSelectionView(
-                selection: $selectedLog,
-                day: showsCalendar && horizontalSizeClass != .compact ? selectedDay : nil
-            )
-        case .growth: OneRepMaxSelectionView(selection: selectedExercise)
-        case .tools: ToolSelectionView(selection: selectedTool)
-#if !os(macOS)
-        case .settings: ContentUnavailableView("설정", systemImage: "gearshape")
-#endif
+        case .tools: ToolView(tool: $selectedTool)
+        case .settings:
+            SettingsView()
+                .readableWidth()
+                .screenTitle(screen.title)
         }
     }
 }

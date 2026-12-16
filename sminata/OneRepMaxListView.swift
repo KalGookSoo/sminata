@@ -23,7 +23,14 @@ struct OneRepMaxListView: View {
                 OneRepMaxRow(exercise: group.exercise, latest: group.records[0])
             }
         }
-        .navigationTitle("성장")
+        .readableWidth()
+        .screenTitle("성장")
+        .navigationDestination(item: $selection) { exercise in
+            if let group = groups.first(where: { $0.exercise == exercise }) {
+                OneRepMaxHistoryView(exercise: group.exercise, records: group.records)
+                    .id(group.exercise)
+            }
+        }
         .overlay {
             if groups.isEmpty {
                 ContentUnavailableView("1RM 기록이 없습니다", systemImage: "trophy")
@@ -70,25 +77,6 @@ struct OneRepMaxListView: View {
         }
         .sheet(isPresented: $isSharing) {
             OneRepMaxShareView()
-        }
-    }
-}
-
-/// 목록에서 선택한 종목의 이력. 선택한 종목이 없으면 안내를 보여 준다.
-struct OneRepMaxSelectionView: View {
-    @Query(sort: OneRepMax.listOrder)
-    private var records: [OneRepMax]
-
-    let selection: String?
-
-    var body: some View {
-        if let group = OneRepMax.groupedByExercise(records).first(where: { $0.exercise == selection }) {
-            NavigationStack {
-                OneRepMaxHistoryView(exercise: group.exercise, records: group.records)
-            }
-            .id(group.exercise)
-        } else {
-            ContentUnavailableView("종목을 선택하세요", systemImage: "chart.line.uptrend.xyaxis")
         }
     }
 }

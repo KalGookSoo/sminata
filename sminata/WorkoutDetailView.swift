@@ -66,6 +66,7 @@ struct WorkoutDetailView: View {
             }
         }
         .formStyle(.grouped)
+        .readableWidth()
         .navigationTitle(log.exercise)
 #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
