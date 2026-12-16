@@ -4,7 +4,9 @@
 
 ## 문의
 
-오류 신고와 기능 제안은 [GitHub 이슈](https://github.com/KalGookSoo/sminata/issues)에 남겨 주세요. 이슈는 누구나 볼 수 있으니 개인정보는 적지 마세요.
+이메일: [miro3721@gmail.com](mailto:miro3721@gmail.com)
+
+오류 신고와 기능 제안은 [GitHub 이슈](https://github.com/KalGookSoo/sminata/issues)에도 남길 수 있습니다. 이슈는 누구나 볼 수 있으니 개인정보는 적지 마세요.
 
 ## 자주 묻는 질문
 
