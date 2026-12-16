@@ -41,4 +41,18 @@ struct WeightTests {
         #expect(Weight(value: 100, unit: .kg).converted(to: .lb).text == "220.5lb")
         #expect(Weight(value: 1000, unit: .kg).text == "1000kg")
     }
+
+    @Test func 무게와_횟수로_1RM을_추정한다() {
+        let weight = Weight(value: 100, unit: .kg)
+        #expect(weight.estimatedOneRepMax(reps: 1) == weight)
+        #expect(weight.estimatedOneRepMax(reps: 5).text == "116.7kg")
+        #expect(weight.estimatedOneRepMax(reps: 30).text == "200kg")
+    }
+
+    @Test func 숫자_칸에는_0_이상의_숫자만_받는다() {
+        #expect(Weight.value(from: "102.5") == 102.5)
+        #expect(Weight.value(from: "102,5") == 102.5)
+        #expect(Weight.value(from: "102.") == 102)
+        for input in ["", "-1", "1e3", "abc", "1.2.3", "inf"] { #expect(Weight.value(from: input) == nil) }
+    }
 }

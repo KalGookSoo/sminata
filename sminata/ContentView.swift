@@ -7,7 +7,8 @@ import SwiftData
 struct ContentView: View {
     private enum Screen: CaseIterable {
         case workouts
-        case oneRepMax
+        case growth
+        case tools
 #if !os(macOS)
         case settings // Mac에서는 앱 메뉴의 설정 창으로 연다.
 #endif
@@ -15,7 +16,8 @@ struct ContentView: View {
         var title: String {
             switch self {
             case .workouts: "일정"
-            case .oneRepMax: "1RM"
+            case .growth: "성장"
+            case .tools: "도구"
 #if !os(macOS)
             case .settings: "설정"
 #endif
@@ -25,7 +27,8 @@ struct ContentView: View {
         var systemImage: String {
             switch self {
             case .workouts: "list.bullet"
-            case .oneRepMax: "trophy"
+            case .growth: "chart.line.uptrend.xyaxis"
+            case .tools: "function"
 #if !os(macOS)
             case .settings: "gearshape"
 #endif
@@ -39,6 +42,7 @@ struct ContentView: View {
     @State private var screen: Screen? = .workouts
     @State private var selectedLog: WorkoutLog.ID?
     @State private var selectedExercise: String?
+    @State private var selectedTool: Tool?
     @AppStorage("showsWorkoutCalendar") private var showsCalendar = false
     @State private var selectedDay = Calendar.current.startOfDay(for: .now)
     /// 위젯에서 열어 목록을 오늘 일정으로 옮겨야 하는지.
@@ -89,7 +93,7 @@ struct ContentView: View {
             selectedDay = today
             scrollsToToday = true
         case .exercise(let exercise):
-            screen = .oneRepMax
+            screen = .growth
             selectedExercise = exercise
         }
     }
@@ -166,7 +170,8 @@ struct ContentView: View {
                 scrollsToToday: $scrollsToToday,
                 showsDayList: horizontalSizeClass == .compact
             )
-        case .oneRepMax: OneRepMaxListView(selection: $selectedExercise)
+        case .growth: OneRepMaxListView(selection: $selectedExercise)
+        case .tools: ToolListView(selection: $selectedTool)
 #if !os(macOS)
         case .settings: SettingsView().navigationTitle("설정")
 #endif
@@ -181,7 +186,8 @@ struct ContentView: View {
                 selection: $selectedLog,
                 day: showsCalendar && horizontalSizeClass != .compact ? selectedDay : nil
             )
-        case .oneRepMax: OneRepMaxSelectionView(selection: selectedExercise)
+        case .growth: OneRepMaxSelectionView(selection: selectedExercise)
+        case .tools: ToolSelectionView(selection: selectedTool)
 #if !os(macOS)
         case .settings: ContentUnavailableView("설정", systemImage: "gearshape")
 #endif

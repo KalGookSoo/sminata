@@ -22,6 +22,7 @@
 | UC-16 | 캘린더로 일정 보기 | [#14](https://github.com/KalGookSoo/sminata/issues/14) |
 | UC-17 | 위젯으로 일정과 1RM 보기 | [#17](https://github.com/KalGookSoo/sminata/issues/17), [#18](https://github.com/KalGookSoo/sminata/issues/18), [#19](https://github.com/KalGookSoo/sminata/issues/19) |
 | UC-18 | PR 카드 공유 | [#21](https://github.com/KalGookSoo/sminata/issues/21), [#22](https://github.com/KalGookSoo/sminata/issues/22), [#24](https://github.com/KalGookSoo/sminata/issues/24) |
+| UC-19 | 무게 계산 | [#36](https://github.com/KalGookSoo/sminata/issues/36) |
 
 기기 간 동기화([#1](https://github.com/KalGookSoo/sminata/issues/1))는 사용자가 따로 조작하지 않으며, 모든 유즈케이스에 적용된다.
 
@@ -74,7 +75,7 @@
 
 - **사전 조건:** 없음
 - **기본 흐름**
-  1. 사용자가 1RM 화면을 연다.
+  1. 사용자가 성장 화면을 연다.
   2. 앱이 종목별로 달성일이 가장 최근인 기록을 보여 준다.
   3. 사용자가 종목, 부하, 달성일을 입력해 새 기록을 추가한다.
   4. 앱이 이전 기록을 남겨 둔 채 새 기록을 저장한다.
@@ -222,8 +223,16 @@
 
 - **사전 조건:** 저장된 1RM 기록이 있다.
 - **기본 흐름**
-  1. 사용자가 종목별 1RM 이력에서 기록을 골라 PR 카드를 연다.
+  1. 사용자가 종목별 성장에서 기록을 골라 PR 카드를 연다.
   2. 앱이 종목, 부하, 달성일과 직전 부하를 넣은 이미지를 보여 준다.
   3. 사용자가 공유를 누르고 사진에 저장하거나 보낼 앱을 고른다.
 - **대안 흐름**
   - 1a. 새 1RM이 그 종목의 최신 기록이면 저장한 직후에 앱이 카드를 만들지 묻는다. 닫으면 다시 묻지 않는다.
+
+## UC-19 무게 계산
+
+- **사전 조건:** 없음
+- **기본 흐름**
+  1. 사용자가 도구에서 계산기를 고른다.
+  2. 사용자가 단위를 고르고 값을 입력한다.
+  3. 입력하는 동안 앱이 결과를 바로 보여 준다. 결과는 기록에 저장하지 않는다.

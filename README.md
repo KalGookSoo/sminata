@@ -70,6 +70,7 @@
 | 캘린더 보기 | 월간과 주간 캘린더에서 상태와 1RM 달성일 확인, 날짜별 목록과 추가 | [#14](https://github.com/KalGookSoo/sminata/issues/14) |
 | 위젯 | 홈 화면의 오늘 일정과 종목별 최신 1RM, 잠금 화면의 다음 일정 | [#15](https://github.com/KalGookSoo/sminata/issues/15) |
 | PR 카드 | 1RM 기록을 이미지로 만들어 공유 | [#20](https://github.com/KalGookSoo/sminata/issues/20) |
+| 1RM 계산기 | 무게와 횟수로 1RM 추정 | [#36](https://github.com/KalGookSoo/sminata/issues/36) |
 
 ### 내보내기의 제약
 

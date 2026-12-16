@@ -23,7 +23,7 @@ struct OneRepMaxListView: View {
                 OneRepMaxRow(exercise: group.exercise, latest: group.records[0])
             }
         }
-        .navigationTitle("1RM")
+        .navigationTitle("성장")
         .overlay {
             if groups.isEmpty {
                 ContentUnavailableView("1RM 기록이 없습니다", systemImage: "trophy")
@@ -88,7 +88,7 @@ struct OneRepMaxSelectionView: View {
             }
             .id(group.exercise)
         } else {
-            ContentUnavailableView("종목을 선택하세요", systemImage: "trophy")
+            ContentUnavailableView("종목을 선택하세요", systemImage: "chart.line.uptrend.xyaxis")
         }
     }
 }

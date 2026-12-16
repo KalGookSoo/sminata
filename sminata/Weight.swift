@@ -46,6 +46,18 @@ struct Weight: Equatable {
         }
     }
 
+    /// Epley 공식으로 추정한 1RM. 1회이면 무게 그대로다.
+    func estimatedOneRepMax(reps: Int) -> Weight {
+        reps == 1 ? self : Weight(value: value * (1 + Double(reps) / 30), unit: unit)
+    }
+
+    /// 도구의 숫자 칸에 입력한 값. 소수점 자리에 쉼표를 쓰는 키보드도 받는다.
+    static func value(from input: String) -> Double? {
+        let input = input.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: ",", with: ".")
+        guard input.wholeMatch(of: /\d+(?:\.\d*)?|\.\d+/) != nil else { return nil }
+        return Double(input)
+    }
+
     /// 소수 첫째 자리까지 나타낸 텍스트.
     var text: String { Self.number(value) + unit.rawValue }
 
