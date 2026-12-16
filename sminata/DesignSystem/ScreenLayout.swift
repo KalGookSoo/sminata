@@ -52,7 +52,7 @@ private struct ReadableWidth: ViewModifier {
     }
 }
 
-/// 탭의 첫 화면 제목. 넓은 화면에서는 위쪽 탭이 화면 이름을 알려 주므로 크게 적지 않는다.
+/// 탭의 첫 화면 제목. 넓은 화면에서는 가운데에 모은 내용과 어긋나므로 크게 적지 않는다.
 private struct ScreenTitle: ViewModifier {
     let title: String
     let isCompact: Bool

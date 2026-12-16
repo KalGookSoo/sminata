@@ -30,6 +30,9 @@ struct ContentView: View {
         }
     }
 
+#if !os(macOS)
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+#endif
     @State private var screen = Screen.workouts
     @State private var selectedLog: WorkoutLog.ID?
     @State private var selectedExercise: String?
@@ -98,15 +101,55 @@ struct ContentView: View {
         }
     }
 
+#if os(macOS)
+    /// Mac의 기본 탭은 아이콘을 보여 주지 않으므로 도구 막대에 아이콘과 이름을 함께 둔다.
+    private var tabs: some View {
+        stack(of: screen)
+            .id(screen)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    HStack(spacing: Spacing.small) {
+                        ForEach(Screen.allCases, id: \.self, content: tabButton)
+                    }
+                }
+            }
+    }
+
+    private func tabButton(_ screen: Screen) -> some View {
+        let isSelected = screen == self.screen
+        return Button {
+            self.screen = screen
+        } label: {
+            Label(screen.title, systemImage: screen.systemImage)
+                .labelStyle(.titleAndIcon)
+                .fixedSize()
+                .foregroundStyle(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
+                .padding(.horizontal, Spacing.large)
+                .padding(.vertical, Spacing.small)
+                .background(.fill.secondary.opacity(isSelected ? 1 : 0), in: Capsule())
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+#else
     private var tabs: some View {
         TabView(selection: $screen) {
             ForEach(Screen.allCases, id: \.self) { screen in
                 Tab(screen.title, systemImage: screen.systemImage, value: screen) {
-                    NavigationStack {
-                        content(of: screen)
-                    }
+                    stack(of: screen)
+                        .environment(\.horizontalSizeClass, horizontalSizeClass)
                 }
             }
+        }
+        // iPad의 위쪽 탭은 아이콘을 보여 주지 않으므로 iPhone과 같은 아래쪽 탭을 쓴다.
+        .environment(\.horizontalSizeClass, .compact)
+    }
+#endif
+
+    private func stack(of screen: Screen) -> some View {
+        NavigationStack {
+            content(of: screen)
         }
     }
 

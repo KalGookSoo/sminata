@@ -37,7 +37,7 @@
 ## 레이아웃
 
 - 간격은 `Spacing`의 값만 쓴다.
-- 모든 기기에서 `TabView` 안에 `NavigationStack`을 쓴다. 사이드바나 `NavigationSplitView`는 쓰지 않는다.
+- iPhone과 iPad는 `TabView` 안에, Mac은 도구 막대의 탭 아래에 `NavigationStack`을 쓴다. 사이드바나 `NavigationSplitView`는 쓰지 않는다.
 - 화면 안에서 보기를 바꾸는 탭은 `topTabs`로, 넓은 화면에서 목록과 폼의 너비는 `readableWidth`로 맞춘다.
 - 목록은 `List`, 입력 화면은 `Form`을 쓴다. 카드는 목록이 아닌 화면에서 내용을 묶을 때만 쓴다.
 
