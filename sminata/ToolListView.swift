@@ -5,16 +5,19 @@ import SwiftUI
 /// 내 기록 없이도 쓰는 계산.
 enum Tool: CaseIterable {
     case oneRepMax
+    case plates
 
     var title: String {
         switch self {
         case .oneRepMax: "1RM 계산기"
+        case .plates: "원판 계산기"
         }
     }
 
     var systemImage: String {
         switch self {
         case .oneRepMax: "trophy"
+        case .plates: "circle.circle"
         }
     }
 }
@@ -40,6 +43,7 @@ struct ToolSelectionView: View {
                 Group {
                     switch selection {
                     case .oneRepMax: OneRepMaxCalculatorView()
+                    case .plates: PlateCalculatorView()
                     }
                 }
                 .formStyle(.grouped)

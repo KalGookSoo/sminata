@@ -22,7 +22,7 @@
 | UC-16 | 캘린더로 일정 보기 | [#14](https://github.com/KalGookSoo/sminata/issues/14) |
 | UC-17 | 위젯으로 일정과 1RM 보기 | [#17](https://github.com/KalGookSoo/sminata/issues/17), [#18](https://github.com/KalGookSoo/sminata/issues/18), [#19](https://github.com/KalGookSoo/sminata/issues/19) |
 | UC-18 | PR 카드 공유 | [#21](https://github.com/KalGookSoo/sminata/issues/21), [#22](https://github.com/KalGookSoo/sminata/issues/22), [#24](https://github.com/KalGookSoo/sminata/issues/24) |
-| UC-19 | 무게 계산 | [#36](https://github.com/KalGookSoo/sminata/issues/36) |
+| UC-19 | 무게 계산 | [#36](https://github.com/KalGookSoo/sminata/issues/36), [#37](https://github.com/KalGookSoo/sminata/issues/37) |
 
 기기 간 동기화([#1](https://github.com/KalGookSoo/sminata/issues/1))는 사용자가 따로 조작하지 않으며, 모든 유즈케이스에 적용된다.
 

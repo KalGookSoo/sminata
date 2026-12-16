@@ -53,6 +53,6 @@ struct WeightTests {
         #expect(Weight.value(from: "102.5") == 102.5)
         #expect(Weight.value(from: "102,5") == 102.5)
         #expect(Weight.value(from: "102.") == 102)
-        for input in ["", "-1", "1e3", "abc", "1.2.3", "inf"] { #expect(Weight.value(from: input) == nil) }
+        for input in ["", "-1", "1e3", "abc", "1.2.3", "inf", String(repeating: "9", count: 400)] { #expect(Weight.value(from: input) == nil) }
     }
 }
