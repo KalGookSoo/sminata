@@ -27,12 +27,12 @@ struct SettingsView: View {
                     isChoosingFile = true
                 }
             } footer: {
-                Text("구글 시트에서 일지나 1RM 시트를 CSV로 내려받아 고르세요. 저장하기 전에 내용을 확인할 수 있습니다.")
+                Text("일정이나 성장 기록을 적은 구글 시트를 CSV로 내려받아 고르세요. 저장하기 전에 내용을 확인할 수 있습니다.")
             }
             Section {
-                CSVExportButton(title: "운동일지 CSV 내보내기", file: CSVFile(logs: logs))
+                CSVExportButton(title: "일정 CSV 내보내기", file: CSVFile(logs: logs))
                     .disabled(logs.isEmpty)
-                CSVExportButton(title: "1RM CSV 내보내기", file: CSVFile(records: records))
+                CSVExportButton(title: "성장 기록 CSV 내보내기", file: CSVFile(records: records))
                     .disabled(records.isEmpty)
             } footer: {
                 Text("저장된 내용 전체를 가져오기와 같은 형식의 파일로 만듭니다.")

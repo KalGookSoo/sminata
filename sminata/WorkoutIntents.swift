@@ -13,7 +13,7 @@ enum WorkoutIntentError: Error, CustomLocalizedStringResourceConvertible {
         case .emptyExercise:
             "종목이 비어 있어 일정을 추가하지 못했습니다."
         case .noWorkouts(let date):
-            "\(date.formatted(.dateTime.year().month().day()))에 작성한 운동일지가 없습니다."
+            "\(date.formatted(.dateTime.year().month().day()))에 작성한 일정이 없습니다."
         case .noOneRepMax(let exercise):
             "‘\(exercise)’ 종목의 1RM 기록이 없습니다."
         }
@@ -21,8 +21,8 @@ enum WorkoutIntentError: Error, CustomLocalizedStringResourceConvertible {
 }
 
 struct AddWorkoutIntent: AppIntent {
-    static let title: LocalizedStringResource = "운동일지 추가"
-    static let description = IntentDescription("예정 상태의 운동일지를 추가합니다.")
+    static let title: LocalizedStringResource = "일정 추가"
+    static let description = IntentDescription("예정 상태의 일정을 추가합니다.")
 
     @Parameter(title: "종목", requestValueDialog: "어떤 종목인가요?")
     var exercise: String
@@ -46,7 +46,7 @@ struct AddWorkoutIntent: AppIntent {
     var plan: String
 
     static var parameterSummary: some ParameterSummary {
-        Summary("\(\.$exercise) 운동일지 추가") {
+        Summary("\(\.$exercise) 일정 추가") {
             \.$date
             \.$load
             \.$reps
@@ -74,19 +74,19 @@ struct AddWorkoutIntent: AppIntent {
         }
         try await WorkoutReminder.refresh(in: context)
         try WidgetSnapshot.refresh(in: context)
-        return .result(dialog: "\(log.date.formatted(.dateTime.month().day())) 운동일지에 \(exercise)을(를) 추가했습니다.")
+        return .result(dialog: "\(log.date.formatted(.dateTime.month().day())) 일정에 \(exercise)을(를) 추가했습니다.")
     }
 }
 
 struct GetWorkoutsIntent: AppIntent {
-    static let title: LocalizedStringResource = "특정 날짜의 일지 가져오기"
+    static let title: LocalizedStringResource = "특정 날짜의 일정 가져오기"
     static let description = IntentDescription("한 운동일의 일정을 모두 텍스트로 가져옵니다.")
 
-    @Parameter(title: "운동일", kind: .date, requestValueDialog: "며칠의 일지를 가져올까요?")
+    @Parameter(title: "운동일", kind: .date, requestValueDialog: "며칠의 일정을 가져올까요?")
     var date: Date
 
     static var parameterSummary: some ParameterSummary {
-        Summary("\(\.$date)의 운동일지 가져오기")
+        Summary("\(\.$date)의 일정 가져오기")
     }
 
     @MainActor
@@ -123,14 +123,14 @@ struct SminataShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: AddWorkoutIntent(),
-            phrases: ["\(.applicationName)에 운동 추가", "\(.applicationName) 운동일지 추가"],
-            shortTitle: "운동일지 추가",
+            phrases: ["\(.applicationName)에 운동 추가", "\(.applicationName) 일정 추가"],
+            shortTitle: "일정 추가",
             systemImageName: "square.and.pencil"
         )
         AppShortcut(
             intent: GetWorkoutsIntent(),
-            phrases: ["\(.applicationName) 운동일지 가져오기", "\(.applicationName) 일지 보여 줘"],
-            shortTitle: "일지 가져오기",
+            phrases: ["\(.applicationName) 일정 가져오기", "\(.applicationName) 일정 보여 줘"],
+            shortTitle: "일정 가져오기",
             systemImageName: "list.bullet"
         )
         AppShortcut(

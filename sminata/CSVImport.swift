@@ -11,8 +11,8 @@ struct CSVImport: Identifiable {
 
         var title: String {
             switch self {
-            case .workouts: "운동일지"
-            case .oneRepMax: "1RM 기록"
+            case .workouts: "일정"
+            case .oneRepMax: "성장 기록"
             }
         }
 

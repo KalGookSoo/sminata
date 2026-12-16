@@ -30,14 +30,14 @@ nonisolated struct CSVFile: Transferable {
                     status, log.method, log.result, log.plan,
                 ]
             }
-        self.init(name: "운동일지.csv", text: CSV.text(from: [CSVImport.Kind.workouts.header] + rows))
+        self.init(name: "일정.csv", text: CSV.text(from: [CSVImport.Kind.workouts.header] + rows))
     }
 
     init(records: [OneRepMax]) {
         let rows = records
             .sorted { ($0.storedDay, $0.createdAt) < ($1.storedDay, $1.createdAt) }
             .map { [$0.csvID, $0.exercise, $0.load, Self.day($0.date)] }
-        self.init(name: "1RM.csv", text: CSV.text(from: [CSVImport.Kind.oneRepMax.header] + rows))
+        self.init(name: "성장 기록.csv", text: CSV.text(from: [CSVImport.Kind.oneRepMax.header] + rows))
     }
 
     /// `2026. 1. 5` 형식의 날짜.
