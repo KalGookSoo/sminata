@@ -87,11 +87,12 @@ struct sminataTests {
 
     @Test func 이전에_쓴_값을_최근_순서로_겹치지_않게_제안한다() {
         let history = ["백스쿼트", "", "프론트스쿼트", "백스쿼트 ", "Bench Press", "데드리프트"]
-        #expect(InputSuggestions.matching("", in: history) == ["백스쿼트", "프론트스쿼트", "Bench Press", "데드리프트"])
+        #expect(InputSuggestions.matching("", in: history).isEmpty)
         #expect(InputSuggestions.matching("스쿼트", in: history) == ["백스쿼트", "프론트스쿼트"])
         #expect(InputSuggestions.matching("bench", in: history) == ["Bench Press"])
         #expect(InputSuggestions.matching("백스쿼트", in: history).isEmpty)
-        #expect(InputSuggestions.matching("", in: (1...9).map(String.init)).count == 5)
+        #expect(InputSuggestions.matching("데드리프트", in: ["클린데드리프트", "데드리프트"]).isEmpty)
+        #expect(InputSuggestions.matching("1", in: (11...19).map(String.init)) == ["11", "12", "13"])
     }
 
     @Test func 최신_운동일부터_같은_날은_작성한_순서로_정렬한다() throws {
