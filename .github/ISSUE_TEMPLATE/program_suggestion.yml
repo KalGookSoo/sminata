@@ -1,0 +1,54 @@
+name: 프로그램 제안
+description: 직접 만든 운동 프로그램을 공식 라이브러리에 제안해 주세요.
+title: "프로그램 제안: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        이슈는 누구나 볼 수 있습니다. 이름, 연락처, 건강 상태 같은 개인정보는 적지 마세요.
+        개발자가 검토한 프로그램만 앱의 라이브러리에 실립니다.
+  - type: input
+    id: name
+    attributes:
+      label: 이름
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 설명
+      description: 누구에게 맞는지, 일주일에 며칠씩 몇 주 동안 하는지 알려주세요.
+    validations:
+      required: true
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: 난이도
+      options:
+        - 초급
+        - 중급
+        - 고급
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: 운동계획 파일
+      description: 앱의 운동계획 보내기로 만든 `.sminata` 파일을 ZIP으로 압축해 끌어다 놓으세요. GitHub에는 `.sminata` 파일을 바로 첨부할 수 없습니다.
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: 만든 사람
+      description: 앱에 이름을 싣고 싶을 때만 적으세요. 비워 두면 이름 없이 싣습니다.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 확인
+      options:
+        - label: 직접 만든 프로그램입니다.
+          required: true
+        - label: 이 프로그램을 Sminata 앱과 공개 저장소에 싣는 데 동의합니다.
+          required: true

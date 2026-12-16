@@ -18,14 +18,23 @@ struct ProgramLibraryView: View {
 
     var body: some View {
         NavigationStack {
-            List(programs ?? []) { program in
-                Button {
-                    opening = program
-                } label: {
-                    row(program)
+            List {
+                if let programs {
+                    ForEach(programs) { program in
+                        Button {
+                            opening = program
+                        } label: {
+                            row(program)
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(opening != nil)
+                    }
+                    Section {
+                        Link("프로그램 제안하기", destination: .website.appending(path: "support"))
+                    } footer: {
+                        Text("직접 만든 프로그램을 보내는 방법을 웹 페이지에서 안내합니다.")
+                    }
                 }
-                .buttonStyle(.plain)
-                .disabled(opening != nil)
             }
             .overlay {
                 if let loadError {

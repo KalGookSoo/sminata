@@ -2,6 +2,11 @@
 
 import Foundation
 
+nonisolated extension URL {
+    /// 앱의 웹 페이지가 있는 주소. 도메인을 바꿀 때는 `sminata.entitlements`의 연결된 도메인도 함께 바꾼다.
+    static let website = URL(string: "https://kalgooksoo.github.io/sminata/")!
+}
+
 /// GitHub Pages에 올린 운동 프로그램 목록. 사용자의 기록이나 정보는 보내지 않는다.
 nonisolated struct ProgramLibrary: Decodable {
     struct Entry: Decodable, Identifiable {
@@ -26,7 +31,7 @@ nonisolated struct ProgramLibrary: Decodable {
         }
     }
 
-    private static let folder = URL(string: "https://kalgooksoo.github.io/sminata/library/")!
+    private static let folder = URL.website.appending(path: "library/")
 
     let programs: [Entry]
 

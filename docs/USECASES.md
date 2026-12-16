@@ -25,6 +25,7 @@
 | UC-19 | 무게 계산 | [#36](https://github.com/KalGookSoo/sminata/issues/36), [#38](https://github.com/KalGookSoo/sminata/issues/38) |
 | UC-20 | 종목별 성장 확인 | [#34](https://github.com/KalGookSoo/sminata/issues/34), [#35](https://github.com/KalGookSoo/sminata/issues/35) |
 | UC-21 | 라이브러리에서 프로그램 추가 | [#28](https://github.com/KalGookSoo/sminata/issues/28) |
+| UC-22 | 프로그램 제안 | [#41](https://github.com/KalGookSoo/sminata/issues/41) |
 
 기기 간 동기화([#1](https://github.com/KalGookSoo/sminata/issues/1))는 사용자가 따로 조작하지 않으며, 모든 유즈케이스에 적용된다.
 
@@ -266,3 +267,14 @@
 - **대안 흐름**
   - 2a. 오프라인이거나 목록을 읽지 못하면 앱이 이유를 알린다. 사용자가 다시 시도할 수 있다.
   - 3a. 파일을 읽지 못하면 앱이 이유를 알리고 목록으로 돌아간다.
+
+## UC-22 프로그램 제안
+
+- **사전 조건:** 직접 만든 프로그램이 일정으로 저장되어 있다.
+- **기본 흐름**
+  1. 사용자가 프로그램 화면에서 프로그램 제안하기를 누른다. 앱이 지원 페이지를 연다.
+  2. 사용자가 운동계획 파일을 만든다(UC-12).
+  3. 사용자가 GitHub의 프로그램 제안 양식이나 이메일로 파일을 보낸다.
+  4. 개발자가 검토해 라이브러리에 싣는다. 싣기 전에는 앱에 나타나지 않는다.
+- **대안 흐름**
+  - 3a. 만든 사람의 이름은 본인이 원할 때만 적는다.
