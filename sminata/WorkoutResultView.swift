@@ -30,6 +30,8 @@ struct WorkoutResultView: View {
                             Text(status.title).tag(status)
                         }
                     }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
                     NoteEditor(title: "결과", text: $result)
                 }
             }

@@ -74,6 +74,8 @@ struct WorkoutEditorView: View {
                             Text(status.title).tag(status)
                         }
                     }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
                     NoteEditor(title: "결과", text: $draft.result)
                 }
             }
