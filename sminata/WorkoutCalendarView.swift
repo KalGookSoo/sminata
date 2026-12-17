@@ -129,12 +129,16 @@ private struct CalendarDayButton: View {
                     .font(.callout)
                     .monospacedDigit()
                     .fontWeight(isSelected ? .semibold : .regular)
-                    .foregroundStyle(isDimmed ? .secondary : .primary)
+                    // 강조색은 다크 모드에서 밝아지므로 글자를 흰색으로 고정하지 않고 배경색을 쓴다.
+                    .foregroundStyle(isSelected ? AnyShapeStyle(.background) : AnyShapeStyle(isDimmed ? .secondary : .primary))
                     .padding(Spacing.medium)
-                    .background(.tint.opacity(isSelected ? 0.2 : 0), in: Circle())
+                    .background(.tint.opacity(isSelected ? 1 : 0), in: Circle())
                     .overlay {
                         if date == today {
-                            Circle().strokeBorder(.tint)
+                            // 고른 날이 오늘이면 채운 원 안쪽에 테두리를 그린다.
+                            Circle()
+                                .inset(by: isSelected ? Spacing.small / 2 : 0)
+                                .strokeBorder(isSelected ? AnyShapeStyle(.background) : AnyShapeStyle(.tint))
                         }
                     }
                 marks
