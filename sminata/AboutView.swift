@@ -34,6 +34,7 @@ struct AboutView: View {
         }
         .formStyle(.grouped)
         .readableWidth()
+        .swipesBack()
         .navigationTitle("앱 정보")
     }
 }

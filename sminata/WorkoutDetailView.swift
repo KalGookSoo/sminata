@@ -31,6 +31,7 @@ struct WorkoutDetailView: View {
             .padding(Spacing.large)
         }
         .readableWidth()
+        .swipesBack()
         .navigationTitle(log.exercise)
 #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)

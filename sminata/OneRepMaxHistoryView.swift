@@ -35,6 +35,7 @@ struct OneRepMaxHistoryView: View {
             }
         }
         .readableWidth()
+        .swipesBack()
         .navigationTitle(exercise)
 #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
