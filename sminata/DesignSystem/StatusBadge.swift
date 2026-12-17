@@ -46,7 +46,7 @@ extension WorkoutProgress {
         case .success: .statusSuccess
         case .failure: .statusFailure
         case .completed: .primary
-        case .missed, .skipped: .secondary
+        case .missed: .secondary
         }
     }
 
@@ -57,7 +57,6 @@ extension WorkoutProgress {
         case .completed: "flag"
         case .success: "checkmark"
         case .failure: "xmark"
-        case .skipped: "forward"
         }
     }
 }

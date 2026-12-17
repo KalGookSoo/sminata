@@ -29,7 +29,7 @@ struct CSVImportTests {
             workoutHeader,
             "1,2026. 1. 5,백스쿼트,60kg~,5,10분,성공,E2MOM,\"가볍다, 좋다\",\"첫 줄\n둘째 줄\"",
             "2,2026. 1. 5,데드리프트,,,,실패,,,",
-            "3,2026. 12. 31,벤치프레스,,,,,,,",
+            "3,2026. 12. 31,벤치프레스,,,,건너뜀,,,",
         ], context)
         #expect(csv.kind == .workouts)
         #expect(csv.addedCount == 3)

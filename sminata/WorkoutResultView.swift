@@ -26,7 +26,7 @@ struct WorkoutResultView: View {
                 }
                 Section("결과") {
                     Picker("성공 여부", selection: $status) {
-                        ForEach([WorkoutStatus.planned, .success, .failure], id: \.self) { status in
+                        ForEach(WorkoutStatus.allCases, id: \.self) { status in
                             Text(status.title).tag(status)
                         }
                     }

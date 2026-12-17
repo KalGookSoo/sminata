@@ -149,10 +149,10 @@ struct CSVImport: Identifiable {
         draft.plan = cells["계획"]!
         let status = cells["성공여부"]!.trimmed
         switch status {
-        case "": draft.status = .planned
+        // 건너뜀은 예전 버전에서 내보낸 파일에만 있다.
+        case "", "건너뜀": draft.status = .planned
         case "성공": draft.status = .success
         case "실패": draft.status = .failure
-        case "건너뜀": draft.status = .skipped
         default: throw RowError(reason: "성공여부 ‘\(status)’을(를) 읽을 수 없습니다.")
         }
         guard draft.canSave else { throw RowError(reason: "운동종목이 없습니다.") }

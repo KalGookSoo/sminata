@@ -183,7 +183,6 @@ extension WorkoutProgress {
         case .completed: "circle.fill"
         case .success: "checkmark.circle.fill"
         case .failure: "xmark.circle.fill"
-        case .skipped: "minus.circle"
         }
     }
 }

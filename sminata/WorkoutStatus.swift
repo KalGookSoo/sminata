@@ -7,14 +7,12 @@ enum WorkoutStatus: String, CaseIterable {
     case planned
     case success
     case failure
-    case skipped
 
     var title: String {
         switch self {
         case .planned: "선택 안 함"
         case .success: "성공"
         case .failure: "실패"
-        case .skipped: "건너뜀"
         }
     }
 }

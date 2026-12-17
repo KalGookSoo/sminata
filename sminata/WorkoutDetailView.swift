@@ -115,9 +115,6 @@ struct WorkoutDetailView: View {
                 Button("오늘로 옮기기", systemImage: "calendar") {
                     update { $0.date = today }
                 }
-                Button("건너뛰기", systemImage: "forward") {
-                    update { $0.status = .skipped }
-                }
                 Text("운동일이 지났지만 결과가 없습니다.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)

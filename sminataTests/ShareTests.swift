@@ -50,7 +50,7 @@ struct ShareTests {
         ))
         source.insert(WorkoutLog(date: day, exercise: "데드리프트", status: .failure, createdAt: day.addingTimeInterval(1)))
         source.insert(WorkoutLog(date: day.addingTimeInterval(86400), exercise: "벤치프레스"))
-        source.insert(WorkoutLog(date: day.addingTimeInterval(2 * 86400), exercise: "풀업", status: .skipped))
+        source.insert(WorkoutLog(date: day.addingTimeInterval(2 * 86400), exercise: "풀업", status: .success))
         try source.save()
         let logs = try source.fetch(FetchDescriptor<WorkoutLog>(sortBy: WorkoutLog.listOrder))
         let data = Data(CSVFile(logs: logs).text.utf8)

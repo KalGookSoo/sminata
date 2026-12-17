@@ -9,7 +9,6 @@ nonisolated enum WorkoutProgress: String, CaseIterable, Codable {
     case completed
     case success
     case failure
-    case skipped
 
     var title: String {
         switch self {
@@ -18,7 +17,6 @@ nonisolated enum WorkoutProgress: String, CaseIterable, Codable {
         case .completed: "완료"
         case .success: "성공"
         case .failure: "실패"
-        case .skipped: "건너뜀"
         }
     }
 
@@ -26,7 +24,7 @@ nonisolated enum WorkoutProgress: String, CaseIterable, Codable {
     var isDone: Bool {
         switch self {
         case .completed, .success, .failure: true
-        case .planned, .missed, .skipped: false
+        case .planned, .missed: false
         }
     }
 

@@ -25,7 +25,6 @@ struct WorkoutProgressTests {
         #expect(WorkoutLog(date: day(-1), exercise: "스쿼트", result: "5회").progress(on: today) == .completed)
         #expect(WorkoutLog(date: day(-1), exercise: "스쿼트", result: "5회", status: .failure).progress(on: today) == .failure)
         #expect(WorkoutLog(date: today, exercise: "스쿼트", status: .success).progress(on: today) == .success)
-        #expect(WorkoutLog(date: day(-1), exercise: "스쿼트", status: .skipped).progress(on: today) == .skipped)
     }
 
     @Test func 미수행_일정을_오늘로_옮기면_예정이_된다() {
@@ -38,7 +37,7 @@ struct WorkoutProgressTests {
         let logs = [
             WorkoutLog(date: day(1), exercise: "스쿼트"),
             WorkoutLog(date: day(1), exercise: "벤치프레스"),
-            WorkoutLog(date: day(1), exercise: "풀업", status: .skipped),
+            WorkoutLog(date: day(1), exercise: "풀업", status: .success),
             WorkoutLog(date: day(2), exercise: "데드리프트", result: "완료"),
         ]
         let reminders = WorkoutReminder.upcoming(for: logs, now: time(0, 12))

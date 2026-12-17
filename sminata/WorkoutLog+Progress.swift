@@ -7,7 +7,6 @@ extension WorkoutLog {
         switch status {
         case .success: .success
         case .failure: .failure
-        case .skipped: .skipped
         case .planned:
             if !result.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 .completed
