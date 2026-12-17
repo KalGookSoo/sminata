@@ -66,7 +66,7 @@ struct WorkoutEditorView: View {
                     suggestedField("운동 방식", .method, prompt: "E2MOM")
                 }
                 Section("계획") {
-                    longField("계획", text: $draft.plan)
+                    NoteEditor(title: "계획", text: $draft.plan)
                 }
                 Section("결과") {
                     Picker("성공 여부", selection: $draft.status) {
@@ -74,7 +74,7 @@ struct WorkoutEditorView: View {
                             Text(status.title).tag(status)
                         }
                     }
-                    longField("결과", text: $draft.result)
+                    NoteEditor(title: "결과", text: $draft.result)
                 }
             }
             .formStyle(.grouped)
@@ -140,13 +140,6 @@ struct WorkoutEditorView: View {
         case .load: Weight.suggestions(for: draft.load)
         case .method: InputSuggestions.matching(draft.method, in: history.map(\.method))
         }
-    }
-
-    private func longField(_ title: String, text: Binding<String>) -> some View {
-        TextField(title, text: text, axis: .vertical)
-            .labelsHidden()
-            .lineLimit(3...)
-            .accessibilityLabel(title)
     }
 
     private func save() {

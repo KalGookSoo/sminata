@@ -30,10 +30,7 @@ struct WorkoutResultView: View {
                             Text(status.title).tag(status)
                         }
                     }
-                    TextField("결과", text: $result, axis: .vertical)
-                        .labelsHidden()
-                        .lineLimit(3...)
-                        .accessibilityLabel("결과")
+                    NoteEditor(title: "결과", text: $result)
                 }
             }
             .formStyle(.grouped)
