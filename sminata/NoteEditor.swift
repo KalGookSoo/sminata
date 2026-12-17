@@ -6,11 +6,31 @@ import SwiftUI
 struct NoteEditor: View {
     let title: String
     @Binding var text: String
+    let prompt: String
 
     var body: some View {
         TextEditor(text: $text)
+            .font(.body)
             .frame(minHeight: 80)
             .scrollContentBackground(.hidden)
             .accessibilityLabel(title)
+            .overlay(alignment: .topLeading) {
+                if text.isEmpty {
+                    Text(prompt)
+                        .foregroundStyle(.tertiary)
+                        .padding(Self.textInset)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+            }
     }
+
+    /// `TextEditor`가 글 둘레에 두는 여백. 예시 글을 입력 위치에 맞춘다.
+    private static let textInset: EdgeInsets = {
+#if os(macOS)
+        EdgeInsets(top: 0, leading: 5, bottom: 0, trailing: 5)
+#else
+        EdgeInsets(top: 8, leading: 5, bottom: 8, trailing: 5)
+#endif
+    }()
 }

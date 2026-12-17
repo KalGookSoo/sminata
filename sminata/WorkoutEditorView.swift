@@ -66,7 +66,7 @@ struct WorkoutEditorView: View {
                     suggestedField("운동 방식", .method, prompt: "E2MOM")
                 }
                 Section("계획") {
-                    NoteEditor(title: "계획", text: $draft.plan)
+                    NoteEditor(title: "계획", text: $draft.plan, prompt: "예: 1분마다 1회씩 10분, 자세 유지에 집중")
                 }
                 Section("결과") {
                     Picker("성공 여부", selection: $draft.status) {
@@ -76,7 +76,7 @@ struct WorkoutEditorView: View {
                     }
                     .pickerStyle(.segmented)
                     .labelsHidden()
-                    NoteEditor(title: "결과", text: $draft.result)
+                    NoteEditor(title: "결과", text: $draft.result, prompt: "예: 6라운드부터 호흡이 무너져 실패")
                 }
             }
             .formStyle(.grouped)
@@ -116,6 +116,8 @@ struct WorkoutEditorView: View {
 
     private func textField(_ title: String, text: Binding<String>, prompt: String) -> some View {
         TextField(title, text: text, prompt: Text(prompt), axis: .vertical)
+            // `LabeledContent`가 값을 흐리게 만들어 예시 글과 구분되지 않으므로 되돌린다.
+            .foregroundStyle(Color.primary)
             .labelsHidden()
             .multilineTextAlignment(.trailing)
             .monospacedDigit()

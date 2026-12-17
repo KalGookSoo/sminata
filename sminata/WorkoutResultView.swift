@@ -32,7 +32,7 @@ struct WorkoutResultView: View {
                     }
                     .pickerStyle(.segmented)
                     .labelsHidden()
-                    NoteEditor(title: "결과", text: $result)
+                    NoteEditor(title: "결과", text: $result, prompt: "예: 6라운드부터 호흡이 무너져 실패")
                 }
             }
             .formStyle(.grouped)
