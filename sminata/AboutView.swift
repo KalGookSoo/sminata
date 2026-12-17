@@ -12,8 +12,6 @@ struct AboutView: View {
                         .accessibilityHidden(true)
                     Text("Sminata")
                         .font(.title2.bold())
-                    Text("쓰던 방식 그대로 적는 운동일지")
-                        .foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, Spacing.medium)
