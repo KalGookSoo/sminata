@@ -43,7 +43,15 @@ struct SettingsView: View {
                 Text("예정일 오전 8시에 알리고, 결과가 없으면 다음 날 오전 9시에 한 번 더 알립니다. 이 기기에만 적용됩니다.")
             }
             Section {
-                LabeledContent("버전", value: Bundle.main.versionText)
+                NavigationLink {
+                    AboutView()
+                } label: {
+                    LabeledContent {
+                        Text(Bundle.main.versionText)
+                    } label: {
+                        Label("앱 정보", systemImage: "info.circle")
+                    }
+                }
             }
         }
         .formStyle(.grouped)

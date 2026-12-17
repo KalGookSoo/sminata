@@ -15,8 +15,11 @@ struct sminataApp: App {
 #endif
 #if os(macOS)
         Settings {
-            SettingsView()
-                .frame(width: 420)
+            // 앱 정보로 들어가려면 이동 스택이 있어야 한다.
+            NavigationStack {
+                SettingsView()
+            }
+            .frame(width: 420)
         }
         .modelContainer(.shared)
 #endif
