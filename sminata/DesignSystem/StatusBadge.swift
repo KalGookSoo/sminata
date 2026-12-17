@@ -31,22 +31,11 @@ struct StatusBadge: View {
     var body: some View {
         // Label은 목록 안에서 아이콘 너비를 넓게 잡으므로 직접 배치한다.
         HStack(spacing: Spacing.small) {
-            Image(systemName: systemImage)
+            Image(systemName: progress.systemImage)
                 .accessibilityHidden(true)
             Text(progress.title)
         }
         .modifier(BadgeStyle(color: progress.color, isOutlined: progress.isPending))
-    }
-
-    private var systemImage: String {
-        switch progress {
-        case .planned: "calendar"
-        case .missed: "exclamationmark"
-        case .completed: "flag"
-        case .success: "checkmark"
-        case .failure: "xmark"
-        case .skipped: "forward"
-        }
     }
 }
 
@@ -58,6 +47,17 @@ extension WorkoutProgress {
         case .failure: .statusFailure
         case .completed: .primary
         case .missed, .skipped: .secondary
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .planned: "calendar"
+        case .missed: "exclamationmark"
+        case .completed: "flag"
+        case .success: "checkmark"
+        case .failure: "xmark"
+        case .skipped: "forward"
         }
     }
 }
