@@ -23,13 +23,16 @@ struct ProgramLibraryView: View {
             List {
                 if let matches {
                     ForEach(matches) { program in
-                        Button {
-                            opening = program
-                        } label: {
-                            row(program)
+                        // 프로그램마다 묶음을 나눠 카드처럼 보이게 한다.
+                        Section {
+                            Button {
+                                opening = program
+                            } label: {
+                                row(program)
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(opening != nil)
                         }
-                        .buttonStyle(.plain)
-                        .disabled(opening != nil)
                     }
                     if searchText.isEmpty {
                         Section {
@@ -40,6 +43,9 @@ struct ProgramLibraryView: View {
                     }
                 }
             }
+#if os(iOS)
+            .listSectionSpacing(Spacing.large)
+#endif
             .overlay {
                 if let loadError {
                     ContentUnavailableView {
@@ -93,17 +99,54 @@ struct ProgramLibraryView: View {
 
     private func row(_ program: ProgramLibrary.Entry) -> some View {
         HStack {
-            VStack(alignment: .leading, spacing: Spacing.small) {
-                Text(program.name).font(.headline)
+            VStack(alignment: .leading, spacing: Spacing.medium) {
+                ViewThatFits(in: .horizontal) {
+                    HStack {
+                        Text(program.name).font(.headline)
+                        Spacer()
+                        chip(program.difficulty)
+                    }
+                    VStack(alignment: .leading, spacing: Spacing.small) {
+                        Text(program.name).font(.headline)
+                        chip(program.difficulty)
+                    }
+                    // 긴 이름을 잘라내지 않고 줄을 바꾼다.
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+                // 전체 설명은 프로그램을 고르면 미리보기에서 보여 준다.
                 Text(program.description)
-                Text(program.difficulty).foregroundStyle(.secondary)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                if !program.summary.isEmpty {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: Spacing.small) {
+                            ForEach(program.summary, id: \.self, content: chip)
+                        }
+                        VStack(alignment: .leading, spacing: Spacing.small) {
+                            ForEach(program.summary, id: \.self, content: chip)
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
             }
-            Spacer()
+            .frame(maxWidth: .infinity, alignment: .leading)
             if opening?.id == program.id {
                 ProgressView()
             }
         }
+        .padding(.vertical, Spacing.small)
         .contentShape(.rect)
+    }
+
+    private func chip(_ text: String) -> some View {
+        Text(text)
+            .font(.caption.weight(.medium))
+            .monospacedDigit()
+            .foregroundStyle(.secondary)
+            .padding(.horizontal, Spacing.medium)
+            .padding(.vertical, Spacing.small)
+            .background(.fill.tertiary, in: Capsule())
     }
 
     private func load() async {
