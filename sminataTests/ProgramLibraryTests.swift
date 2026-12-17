@@ -19,6 +19,34 @@ struct ProgramLibraryTests {
         }
     }
 
+    @Test func 목록에_적은_기간과_운동일과_종목이_프로그램_파일과_같다() throws {
+        let library = try ProgramLibrary(data: Data(contentsOf: folder.appending(path: "index.json")))
+        for entry in library.programs {
+            let file = try PlanFile(data: Data(contentsOf: folder.appending(path: entry.file)))
+            let days = Set(file.plans.compactMap(\.storedDay)).sorted()
+            let weeks = Int(days.last!.timeIntervalSince(days[0]) / 86400) / 7 + 1
+            #expect(entry.weeks == weeks)
+            #expect(entry.daysPerWeek == (days.count.isMultiple(of: weeks) ? days.count / weeks : nil))
+            var exercises: [String] = []
+            for plan in file.plans {
+                let exercise = plan.exercise.trimmingCharacters(in: .whitespacesAndNewlines)
+                if !exercises.contains(exercise) { exercises.append(exercise) }
+            }
+            #expect(entry.exercises == exercises)
+        }
+    }
+
+    @Test func 목록에_적은_항목만_요약한다() throws {
+        let library = try ProgramLibrary(data: Data(#"""
+        {"programs":[
+            {"file":"a","name":"A","description":"","difficulty":"중급"},
+            {"file":"b","name":"B","description":"","difficulty":"중급","weeks":4,"daysPerWeek":3,"exercises":["데드리프트","풀업","로잉"]},
+            {"file":"c","name":"C","description":"","difficulty":"중급","weeks":1,"exercises":["백스쿼트"]}
+        ]}
+        """#.utf8))
+        #expect(library.programs.map(\.summary) == [[], ["4주", "주 3일", "데드리프트 외 2"], ["1주", "백스쿼트"]])
+    }
+
     @Test func 이름이나_설명으로_찾는다() throws {
         let library = try ProgramLibrary(data: Data(#"""
         {"programs":[

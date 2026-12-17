@@ -15,8 +15,24 @@ nonisolated struct ProgramLibrary: Decodable {
         let name: String
         let description: String
         let difficulty: String
+        /// 첫 운동일부터 마지막 운동일까지의 주 수.
+        let weeks: Int?
+        /// 주마다 운동하는 날 수. 전체 운동일이 주 수로 나누어떨어지지 않으면 적지 않는다.
+        let daysPerWeek: Int?
+        /// 프로그램에 처음 나온 순서대로 적은 종목.
+        let exercises: [String]?
 
         var id: String { file }
+
+        /// 파일을 받지 않고도 보여 줄 수 있는 요약. 목록 파일에 적지 않은 항목은 뺀다.
+        var summary: [String] {
+            let exercises = exercises ?? []
+            return [
+                weeks.map { "\($0)주" },
+                daysPerWeek.map { "주 \($0)일" },
+                exercises.first.map { exercises.count > 1 ? "\($0) 외 \(exercises.count - 1)" : $0 },
+            ].compactMap { $0 }
+        }
 
         /// 이름이나 설명에 검색어가 있는지. 검색어가 비어 있으면 모두 맞는다.
         func matches(_ query: String) -> Bool {
