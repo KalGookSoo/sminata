@@ -42,6 +42,9 @@ struct SettingsView: View {
             } footer: {
                 Text("예정일 오전 8시에 알리고, 결과가 없으면 다음 날 오전 9시에 한 번 더 알립니다. 이 기기에만 적용됩니다.")
             }
+            Section {
+                LabeledContent("버전", value: Bundle.main.versionText)
+            }
         }
         .formStyle(.grouped)
         .fileImporter(isPresented: $isChoosingFile, allowedContentTypes: [.commaSeparatedText]) { result in
@@ -111,6 +114,15 @@ private struct CSVExportButton: View {
             .foregroundStyle(isEnabled ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
     }
 #endif
+}
+
+extension Bundle {
+    /// "1.0 (7)"처럼 버전과 빌드 번호를 함께 보여 준다.
+    var versionText: String {
+        let version = infoDictionary?["CFBundleShortVersionString"] as? String ?? "-"
+        let build = infoDictionary?["CFBundleVersion"] as? String ?? "-"
+        return "\(version) (\(build))"
+    }
 }
 
 extension Data {

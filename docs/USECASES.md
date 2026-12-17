@@ -26,6 +26,7 @@
 | UC-20 | 종목별 성장 확인 | [#34](https://github.com/KalGookSoo/sminata/issues/34), [#35](https://github.com/KalGookSoo/sminata/issues/35) |
 | UC-21 | 라이브러리에서 프로그램 추가 | [#28](https://github.com/KalGookSoo/sminata/issues/28) |
 | UC-22 | 프로그램 제안 | [#41](https://github.com/KalGookSoo/sminata/issues/41) |
+| UC-23 | 앱 정보 확인 | - |
 
 기기 간 동기화([#1](https://github.com/KalGookSoo/sminata/issues/1))는 사용자가 따로 조작하지 않으며, 모든 유즈케이스에 적용된다.
 
@@ -281,3 +282,13 @@
   4. 개발자가 검토해 라이브러리에 싣는다. 싣기 전에는 앱에 나타나지 않는다.
 - **대안 흐름**
   - 3a. 만든 사람의 이름은 본인이 원할 때만 적는다.
+
+## UC-23 앱 정보 확인
+
+- **사전 조건:** 없다.
+- **기본 흐름**
+  1. 사용자가 설정에서 앱 정보를 연다. 설정 목록에서도 버전을 바로 볼 수 있다.
+  2. 앱이 아이콘, 이름, 소개 문구, 버전과 빌드 번호를 보여 준다.
+  3. 사용자가 문의와 도움말, 개인정보 처리방침, 소스 코드 중 하나를 누르면 앱이 해당 웹 페이지를 연다.
+- **대안 흐름**
+  - 1a. Mac에서는 앱 메뉴의 설정 창(`⌘,`)에서 연다.
