@@ -129,7 +129,7 @@ struct WorkoutDetailView: View {
 
     @ViewBuilder
     private var tiles: some View {
-        let values = [("부하", log.load), ("횟수", log.reps), ("세트 수", log.sets), ("운동 방식", log.method)]
+        let values = [("부하", Weight.displayed(log.load)), ("횟수", log.reps), ("세트 수", log.sets), ("운동 방식", log.method)]
             .filter { !$0.1.isEmpty }
         if !values.isEmpty {
             TileLayout(spacing: Spacing.medium) {

@@ -53,7 +53,7 @@ struct WorkoutSummary: View {
 
     private var text: String {
         [
-            load,
+            Weight.displayed(load),
             reps.isEmpty ? "" : "횟수 \(reps)",
             sets.isEmpty ? "" : "세트 \(sets)",
             method,

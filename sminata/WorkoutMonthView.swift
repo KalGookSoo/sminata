@@ -83,7 +83,7 @@ struct WorkoutMonthView: View {
         } + logs.map { log in
             let progress = log.progress(on: today)
             return MonthEntry(
-                id: log.id, exercise: log.exercise, load: log.load,
+                id: log.id, exercise: log.exercise, load: Weight.displayed(log.load),
                 state: progress.title, image: progress.markImage, color: progress.color
             )
         }

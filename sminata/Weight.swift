@@ -47,6 +47,12 @@ struct Weight: Equatable {
         load.wholeMatch(of: /\s*\d+(?:\.\d+)?\s*/) != nil
     }
 
+    /// 화면에 보여 줄 부하. `0lb`처럼 무게가 0이면 맨몸 운동이므로 빈 값으로 본다.
+    static func displayed(_ load: String) -> String {
+        let value = Weight(load: load)?.value ?? (isMissingUnit(load) ? value(from: load) : nil)
+        return value == 0 ? "" : load
+    }
+
     /// 단위 없이 숫자만 적은 부하에 단위를 붙인 값. 그 밖의 부하에는 제안하지 않는다.
     static func suggestions(for load: String) -> [String] {
         guard isMissingUnit(load) else { return [] }

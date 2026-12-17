@@ -36,6 +36,15 @@ struct WeightTests {
         }
     }
 
+    @Test func 무게가_0인_부하는_보여_주지_않는다() {
+        for load in ["", "0lb", "0kg", " 0.0 KG ", "0"] {
+            #expect(Weight.displayed(load).isEmpty)
+        }
+        for load in ["60kg", "0.5kg", "10", "맨몸", "0~20kg", "1RM의 80%"] {
+            #expect(Weight.displayed(load) == load)
+        }
+    }
+
     @Test func 단위를_바꾸고_소수_첫째_자리까지_보여_준다() {
         #expect(Weight(value: 225, unit: .lb).converted(to: .kg).text == "102.1kg")
         #expect(Weight(value: 100, unit: .kg).converted(to: .lb).text == "220.5lb")
