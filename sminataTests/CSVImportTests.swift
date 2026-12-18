@@ -77,8 +77,43 @@ struct CSVImportTests {
             "1,2026. 1. 6,백스쿼트,,,,,,,",
             "5,2026. 1. 5,백스쿼트",
         ], try makeContext())
-        #expect(csv.addedCount == 1)
-        #expect(csv.errors.map(\.row) == [3, 5, 6, 7, 8, 9])
+        #expect(csv.addedCount == 2)
+        #expect(csv.errors.map(\.row) == [3, 5, 6, 8, 9])
+    }
+
+    @Test func 식별자_칸이_없거나_비어_있으면_새_항목으로_가져온다() throws {
+        let context = try makeContext()
+        let template = [
+            CSVImport.Kind.workouts.templateHeader.joined(separator: ","),
+            "2026. 12. 21,스내치,95lb,2,2,,E2MOM,,\"[월요일: 고중량 & 풀 강화] 76%; 훅그립\"",
+            "2026. 12. 21,스내치,95lb,2,2,,E2MOM,,\"[월요일: 고중량 & 풀 강화] 76%; 훅그립\"",
+        ]
+        let csv = try read(template, context)
+        #expect(csv.kind == .workouts)
+        #expect(csv.addedCount == 2)
+        #expect(csv.errors.isEmpty)
+        try csv.save(in: context)
+
+        let blankIDs = try read([workoutHeader, ",2026. 12. 22,포즈행스내치,80lb,2,10,,EMOM,,"], context)
+        #expect(blankIDs.addedCount == 1)
+        try blankIDs.save(in: context)
+
+        let logs = try context.fetch(FetchDescriptor<WorkoutLog>())
+        #expect(logs.allSatisfy { $0.sheetID == nil })
+        #expect(Set(logs.map(\.csvID)).count == 3)
+        #expect(logs.first { $0.exercise == "스내치" }?.plan == "[월요일: 고중량 & 풀 강화] 76%; 훅그립")
+
+        let records = try read(["운동종목,부하,운동일시", "스내치,125lb,2026. 12. 25"], context)
+        #expect(records.kind == .oneRepMax)
+        #expect(records.addedCount == 1)
+    }
+
+    @Test func 템플릿은_머리글만_있고_다시_읽을_수_있다() throws {
+        for kind in CSVImport.Kind.allCases {
+            let file = CSVFile(template: kind)
+            #expect(try CSV.parse(file.text) == [kind.templateHeader])
+            #expect(!kind.templateHeader.contains("식별자"))
+        }
     }
 
     @Test func 머리글이_맞지_않으면_중단한다() throws {

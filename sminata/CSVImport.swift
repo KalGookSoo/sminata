@@ -22,6 +22,9 @@ struct CSVImport: Identifiable {
             case .oneRepMax: ["식별자", "운동종목", "부하", "운동일시"]
             }
         }
+
+        /// 직접 적는 파일의 머리글. 식별자는 앱이 만든다.
+        var templateHeader: [String] { header.filter { $0 != "식별자" } }
     }
 
     enum FileError: LocalizedError {
@@ -37,7 +40,7 @@ struct CSVImport: Identifiable {
                 "닫히지 않은 따옴표가 있습니다. 파일을 다시 내려받으세요."
             case .unknownHeader:
                 "첫 행의 머리글이 맞지 않습니다.\n\n" + Kind.allCases
-                    .map { "\($0.title): \($0.header.joined(separator: ", "))" }
+                    .map { "\($0.title): \($0.templateHeader.joined(separator: ", "))" }
                     .joined(separator: "\n\n")
             }
         }
@@ -51,8 +54,8 @@ struct CSVImport: Identifiable {
 
     let id = UUID()
     let kind: Kind
-    private(set) var workouts: [(sheetID: String, draft: WorkoutDraft)] = []
-    private(set) var oneRepMaxes: [(sheetID: String, draft: OneRepMaxDraft)] = []
+    private(set) var workouts: [(sheetID: String?, draft: WorkoutDraft)] = []
+    private(set) var oneRepMaxes: [(sheetID: String?, draft: OneRepMaxDraft)] = []
     private(set) var skippedCount = 0
     private(set) var errors: [RowError] = []
 
@@ -68,7 +71,10 @@ struct CSVImport: Identifiable {
         }
 
         let header = (rows.first ?? []).map(\.trimmed)
-        guard let kind = Kind.allCases.first(where: { $0.header.sorted() == header.sorted() }) else {
+        // 식별자 칸은 앱에서 내보낸 파일에만 있다.
+        guard let kind = Kind.allCases.first(where: {
+            [$0.header.sorted(), $0.templateHeader.sorted()].contains(header.sorted())
+        }) else {
             throw FileError.unknownHeader
         }
         self.kind = kind
@@ -87,20 +93,22 @@ struct CSVImport: Identifiable {
                     throw RowError(reason: "칸 수가 머리글과 다릅니다.")
                 }
                 let cells = Dictionary(uniqueKeysWithValues: zip(header, values))
-                let sheetID = cells["식별자"]!.trimmed
-                if sheetID.isEmpty { throw RowError(reason: "식별자가 없습니다.") }
-                if existingIDs.contains(sheetID) {
-                    skippedCount += 1
-                    continue
-                }
-                if fileIDs.contains(sheetID) {
-                    throw RowError(reason: "식별자 ‘\(sheetID)’이(가) 파일 안에서 겹칩니다.")
+                // 식별자가 없는 행은 새 항목으로 보고 앱이 식별자를 만든다.
+                let sheetID = cells["식별자"].map(\.trimmed).flatMap { $0.isEmpty ? nil : $0 }
+                if let sheetID {
+                    if existingIDs.contains(sheetID) {
+                        skippedCount += 1
+                        continue
+                    }
+                    if fileIDs.contains(sheetID) {
+                        throw RowError(reason: "식별자 ‘\(sheetID)’이(가) 파일 안에서 겹칩니다.")
+                    }
                 }
                 switch kind {
                 case .workouts: workouts.append((sheetID, try Self.workout(cells)))
                 case .oneRepMax: oneRepMaxes.append((sheetID, try Self.oneRepMax(cells)))
                 }
-                fileIDs.insert(sheetID)
+                if let sheetID { fileIDs.insert(sheetID) }
             } catch let error as RowError {
                 errors.append(RowError(row: index + 1, reason: error.reason))
             }

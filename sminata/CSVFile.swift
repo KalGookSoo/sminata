@@ -40,6 +40,11 @@ nonisolated struct CSVFile: Transferable {
         self.init(name: "성장 기록.csv", text: CSV.text(from: [CSVImport.Kind.oneRepMax.header] + rows))
     }
 
+    /// 머리글만 있는 가져오기용 빈 파일.
+    init(template kind: CSVImport.Kind) {
+        self.init(name: "\(kind.title) 템플릿.csv", text: CSV.text(from: [kind.templateHeader]))
+    }
+
     /// `2026. 1. 5` 형식의 날짜.
     private static func day(_ date: Date) -> String {
         let day = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: date)

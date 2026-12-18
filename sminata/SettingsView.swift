@@ -26,8 +26,13 @@ struct SettingsView: View {
                 Button("CSV 가져오기", systemImage: "square.and.arrow.down") {
                     isChoosingFile = true
                 }
+                CSVExportButton(title: "일정 템플릿 내려받기", systemImage: "doc", file: CSVFile(template: .workouts))
+                CSVExportButton(title: "성장 기록 템플릿 내려받기", systemImage: "doc", file: CSVFile(template: .oneRepMax))
             } footer: {
-                Text("일정이나 성장 기록을 적은 구글 시트를 CSV로 내려받아 고르세요. 저장하기 전에 내용을 확인할 수 있습니다.")
+                Text("""
+                템플릿에 일정이나 성장 기록을 적어 CSV로 저장한 뒤 고르세요. 저장하기 전에 내용을 확인할 수 있습니다.
+                운동일시는 2026. 1. 5 형식으로, 성공여부는 성공, 실패 또는 빈칸으로 적습니다.
+                """)
             }
             Section {
                 CSVExportButton(title: "일정 CSV 내보내기", file: CSVFile(logs: logs))
@@ -96,6 +101,7 @@ struct SettingsView: View {
 /// iPhone과 iPad에서는 공유 시트를, 공유 시트에 저장 메뉴가 없는 Mac에서는 저장 창을 연다.
 private struct CSVExportButton: View {
     let title: String
+    var systemImage = "square.and.arrow.up"
     let file: CSVFile
 
 #if os(macOS)
@@ -103,7 +109,7 @@ private struct CSVExportButton: View {
     @State private var isSaveFailed = false
 
     var body: some View {
-        Button(title, systemImage: "square.and.arrow.up") {
+        Button(title, systemImage: systemImage) {
             isSaving = true
         }
         .fileExporter(
@@ -117,7 +123,9 @@ private struct CSVExportButton: View {
     @Environment(\.isEnabled) private var isEnabled
 
     var body: some View {
-        ShareLink(title, item: file, preview: SharePreview(file.name))
+        ShareLink(item: file, preview: SharePreview(file.name)) {
+            Label(title, systemImage: systemImage)
+        }
             // 목록 안의 ShareLink는 쓸 수 없을 때도 흐려지지 않는다.
             .foregroundStyle(isEnabled ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
     }
