@@ -26,7 +26,9 @@ struct WorkoutRow: View {
             // 수행한 일정은 결과를, 아직 수행하지 않은 일정은 계획을 보여 준다.
             let note = progress.isDone ? log.result : log.plan
             if !note.isEmpty {
-                Text(note).lineLimit(2)
+                Text(note)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
             }
         }
     }
@@ -46,7 +48,6 @@ struct WorkoutSummary: View {
     var body: some View {
         if !text.isEmpty {
             Text(text)
-                .foregroundStyle(.secondary)
                 .monospacedDigit()
         }
     }

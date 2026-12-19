@@ -143,7 +143,6 @@ struct ProgramLibraryView: View {
         Text(text)
             .font(.caption.weight(.medium))
             .monospacedDigit()
-            .foregroundStyle(.secondary)
             .padding(.horizontal, Spacing.medium)
             .padding(.vertical, Spacing.small)
             .background(.fill.tertiary, in: Capsule())

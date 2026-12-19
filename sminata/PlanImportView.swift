@@ -123,7 +123,7 @@ struct PlanRow: View {
             Text(plan.exercise).font(.headline)
             WorkoutSummary(load: plan.load, reps: plan.reps, sets: plan.sets, method: plan.method)
             if !plan.plan.isEmpty {
-                Text(plan.plan)
+                Text(plan.plan).foregroundStyle(.secondary)
             }
             if isSkipped {
                 Text("이 날짜에 이미 추가한 계획이라 건너뜁니다")

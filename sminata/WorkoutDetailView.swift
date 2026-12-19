@@ -113,7 +113,6 @@ struct WorkoutDetailView: View {
         if !log.method.isEmpty {
             Text(log.method)
                 .font(.caption.weight(.medium))
-                .foregroundStyle(.secondary)
                 .padding(.horizontal, Spacing.medium)
                 .padding(.vertical, Spacing.small)
                 .background(.fill.secondary, in: RoundedRectangle(cornerRadius: Spacing.medium))
@@ -121,7 +120,6 @@ struct WorkoutDetailView: View {
         Text(log.date, format: .dateTime.year().month().day().weekday())
             .font(.subheadline)
             .monospacedDigit()
-            .foregroundStyle(.secondary)
     }
 
     /// 부하, 횟수, 세트 수를 곱셈식처럼 잇는다. 입력한 글을 그대로 보여 주고 계산하지 않는다.
@@ -133,7 +131,6 @@ struct WorkoutDetailView: View {
             VStack(alignment: .leading, spacing: Spacing.small) {
                 Text("볼륨")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
                 ViewThatFits(in: .horizontal) {
                     HStack(alignment: .firstTextBaseline, spacing: Spacing.large) { volumeFactors(factors) }
                     VStack(alignment: .leading, spacing: Spacing.medium) { volumeFactors(factors) }
@@ -161,7 +158,6 @@ struct WorkoutDetailView: View {
                         .monospacedDigit()
                     Text(title)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
                 }
             }
         }
@@ -293,6 +289,5 @@ private struct WorkoutTimeline: View {
     private func guide(_ text: String) -> some View {
         Text(text)
             .font(.caption)
-            .foregroundStyle(.secondary)
     }
 }
