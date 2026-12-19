@@ -81,6 +81,11 @@ extension View {
         modifier(TopTabs(title: title, selection: selection, tabs: tabs))
     }
 
+    /// 작은 아이콘도 쉽게 누르도록 버튼의 라벨에 붙여 누르는 영역을 44×44pt 이상으로 넓힌다.
+    func touchTarget() -> some View {
+        frame(minWidth: 44, minHeight: 44).contentShape(.rect)
+    }
+
     func readableWidth() -> some View {
         modifier(ReadableWidth())
     }

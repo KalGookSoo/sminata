@@ -33,6 +33,11 @@ struct WorkoutProgressTests {
         #expect(log.progress(on: today) == .planned)
     }
 
+    @Test func 캘린더에_실패와_미수행을_먼저_표시한다() {
+        #expect(WorkoutProgress.calendarStates(of: [.success, .completed, .missed, .failure, .success]) == [.failure, .missed, .completed, .success])
+        #expect(Set(WorkoutProgress.calendarStates(of: WorkoutProgress.allCases)) == Set(WorkoutProgress.allCases))
+    }
+
     @Test func 예정일_아침과_다음_날_아침에_알린다() {
         let logs = [
             WorkoutLog(date: day(1), exercise: "스쿼트"),

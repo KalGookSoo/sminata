@@ -51,8 +51,10 @@ struct WorkoutCalendarView: View {
             }
             if isCollapsible {
                 let title = isCollapsed ? "한 달 보기" : "한 주 보기"
-                Button(title, systemImage: isCollapsed ? "chevron.compact.down" : "chevron.compact.up") {
+                Button {
                     withAnimation { isCollapsed.toggle() }
+                } label: {
+                    Label(title, systemImage: isCollapsed ? "chevron.compact.down" : "chevron.compact.up").touchTarget()
                 }
                 .labelStyle(.iconOnly)
                 .help(title)
@@ -68,21 +70,31 @@ struct WorkoutCalendarView: View {
     }
 
     private var header: some View {
-        HStack(spacing: Spacing.large) {
+        HStack(spacing: Spacing.small) {
             Text(day, format: .dateTime.year().month(.wide))
                 .font(.headline)
                 .monospacedDigit()
                 .fixedSize()
             Spacer()
-            Button("오늘") { withAnimation { day = today } }
-                .disabled(day == today)
-            Button(isCollapsed ? "이전 주" : "이전 달", systemImage: "chevron.left") { move(by: -1) }
-                .labelStyle(.iconOnly)
-                .help(isCollapsed ? "이전 주" : "이전 달")
-            Button(isCollapsed ? "다음 주" : "다음 달", systemImage: "chevron.right") { move(by: 1) }
-                .labelStyle(.iconOnly)
-                .help(isCollapsed ? "다음 주" : "다음 달")
+            Button {
+                withAnimation { day = today }
+            } label: {
+                Text("오늘").touchTarget()
+            }
+            .disabled(day == today)
+            moveButton(isCollapsed ? "이전 주" : "이전 달", systemImage: "chevron.left", by: -1)
+            moveButton(isCollapsed ? "다음 주" : "다음 달", systemImage: "chevron.right", by: 1)
         }
+    }
+
+    private func moveButton(_ title: String, systemImage: String, by value: Int) -> some View {
+        Button {
+            move(by: value)
+        } label: {
+            Label(title, systemImage: systemImage).touchTarget()
+        }
+        .labelStyle(.iconOnly)
+        .help(title)
     }
 
     private var weeks: [[Date]] {
@@ -168,7 +180,7 @@ private struct CalendarDayButton: View {
     }
 
     private var states: [WorkoutProgress] {
-        WorkoutProgress.allCases.filter(progresses.contains)
+        WorkoutProgress.calendarStates(of: progresses)
     }
 
     private var accessibilityLabel: String {
@@ -179,6 +191,11 @@ private struct CalendarDayButton: View {
 }
 
 extension WorkoutProgress {
+    /// 하루의 상태를 하나씩만, 자리가 모자라도 실패와 미수행이 빠지지 않도록 먼저 적는다.
+    static func calendarStates(of progresses: [WorkoutProgress]) -> [WorkoutProgress] {
+        [.failure, .missed, .planned, .completed, .success].filter(progresses.contains)
+    }
+
     /// 수행한 일정은 채운 모양, 아직 수행하지 않은 일정은 빈 모양이다.
     var markImage: String {
         switch self {
