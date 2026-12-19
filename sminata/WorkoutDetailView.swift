@@ -190,7 +190,7 @@ private struct WorkoutTimeline: View {
                 }
                 if progress.isPending {
                     step("결과", isConnected: false) {
-                        node { Text(verbatim: "2") }
+                        node { Text(verbatim: plan.isEmpty ? "1" : "2") }
                             .foregroundStyle(.secondary)
                             .overlay { Circle().strokeBorder(.secondary, style: .pending) }
                     } content: {
