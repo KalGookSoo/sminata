@@ -19,10 +19,15 @@ private struct BadgeStyle: ViewModifier {
             .background(color.opacity(isOutlined ? 0 : 0.15), in: Capsule())
             .overlay {
                 if isOutlined {
-                    Capsule().strokeBorder(color, style: StrokeStyle(lineWidth: 1, dash: [3, 2]))
+                    Capsule().strokeBorder(color, style: .pending)
                 }
             }
     }
+}
+
+extension StrokeStyle {
+    /// 아직 수행하지 않아 비어 있는 것을 나타내는 점선.
+    static let pending = StrokeStyle(lineWidth: 1, dash: [3, 2])
 }
 
 struct StatusBadge: View {

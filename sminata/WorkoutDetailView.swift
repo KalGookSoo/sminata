@@ -22,11 +22,12 @@ struct WorkoutDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.large) {
                 header(progress)
-                if progress.isPending {
-                    actions(progress)
+                volume
+                WorkoutTimeline(plan: log.plan, result: log.result, progress: progress) {
+                    isEnteringResult = true
+                } moveToToday: {
+                    update { $0.date = today }
                 }
-                tiles
-                WorkoutTimeline(plan: log.plan, result: log.result, progress: progress)
             }
             .padding(Spacing.large)
         }
@@ -94,10 +95,11 @@ struct WorkoutDetailView: View {
                 Text(log.exercise)
                     .font(.title.bold())
                     .accessibilityAddTraits(.isHeader)
-                Text(log.date, format: .dateTime.year().month().day().weekday())
-                    .font(.subheadline)
-                    .monospacedDigit()
-                    .foregroundStyle(.secondary)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: Spacing.medium) { subtitle }
+                    VStack(alignment: .leading, spacing: Spacing.small) { subtitle }
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             StatusBadge(progress: progress)
@@ -106,140 +108,191 @@ struct WorkoutDetailView: View {
         .cardStyle()
     }
 
-    private func actions(_ progress: WorkoutProgress) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.medium) {
-            Button("결과 입력", systemImage: "square.and.pencil") {
-                isEnteringResult = true
-            }
-            if progress == .missed {
-                Button("오늘로 옮기기", systemImage: "calendar") {
-                    update { $0.date = today }
-                }
-                Text("운동일이 지났지만 결과가 없습니다.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .buttonStyle(.bordered)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .cardStyle()
-    }
-
     @ViewBuilder
-    private var tiles: some View {
-        let values = [("부하", Weight.displayed(log.load)), ("횟수", log.reps), ("세트 수", log.sets), ("운동 방식", log.method)]
+    private var subtitle: some View {
+        if !log.method.isEmpty {
+            Text(log.method)
+                .font(.caption.weight(.medium))
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, Spacing.medium)
+                .padding(.vertical, Spacing.small)
+                .background(.fill.secondary, in: RoundedRectangle(cornerRadius: Spacing.medium))
+        }
+        Text(log.date, format: .dateTime.year().month().day().weekday())
+            .font(.subheadline)
+            .monospacedDigit()
+            .foregroundStyle(.secondary)
+    }
+
+    /// 부하, 횟수, 세트 수를 곱셈식처럼 잇는다. 입력한 글을 그대로 보여 주고 계산하지 않는다.
+    @ViewBuilder
+    private var volume: some View {
+        let factors = [("부하", Weight.displayed(log.load)), ("회", log.reps), ("세트", log.sets)]
             .filter { !$0.1.isEmpty }
-        if !values.isEmpty {
-            TileLayout(spacing: Spacing.medium) {
-                ForEach(values, id: \.0) { title, value in
-                    VStack(alignment: .leading, spacing: Spacing.small) {
-                        Text(title)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                        Text(value)
-                            .font(.title2.bold())
-                            .monospacedDigit()
-                    }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                    .cardStyle()
-                    .accessibilityElement(children: .combine)
-                }
-            }
-        }
-    }
-}
-
-/// 같은 너비의 타일을 한 줄에 놓고, 내용이 들어가지 않으면 두 열이나 한 열로 바꾼다.
-private struct TileLayout: Layout {
-    let spacing: CGFloat
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let width = proposal.replacingUnspecifiedDimensions().width
-        let heights = rowHeights(width: width, subviews: subviews)
-        return CGSize(width: width, height: heights.reduce(0, +) + spacing * CGFloat(heights.count - 1))
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        let columns = columnCount(width: bounds.width, subviews: subviews)
-        let width = columnWidth(columns, in: bounds.width)
-        var y = bounds.minY
-        for (row, height) in rowHeights(width: bounds.width, subviews: subviews).enumerated() {
-            for (column, subview) in subviews.dropFirst(row * columns).prefix(columns).enumerated() {
-                subview.place(
-                    at: CGPoint(x: bounds.minX + CGFloat(column) * (width + spacing), y: y),
-                    proposal: ProposedViewSize(width: width, height: height)
-                )
-            }
-            y += height + spacing
-        }
-    }
-
-    private func columnCount(width: CGFloat, subviews: Subviews) -> Int {
-        let widest = subviews.map { $0.sizeThatFits(.unspecified).width }.max() ?? 0
-        return [subviews.count, 2].first { $0 <= subviews.count && widest <= columnWidth($0, in: width) } ?? 1
-    }
-
-    private func columnWidth(_ columns: Int, in width: CGFloat) -> CGFloat {
-        max(0, (width - spacing * CGFloat(columns - 1)) / CGFloat(columns))
-    }
-
-    private func rowHeights(width: CGFloat, subviews: Subviews) -> [CGFloat] {
-        let columns = columnCount(width: width, subviews: subviews)
-        let proposal = ProposedViewSize(width: columnWidth(columns, in: width), height: nil)
-        return stride(from: 0, to: subviews.count, by: columns).map { start in
-            subviews.dropFirst(start).prefix(columns).map { $0.sizeThatFits(proposal).height }.max() ?? 0
-        }
-    }
-}
-
-/// 계획에서 결과로 이어지는 흐름. 비어 있는 쪽은 보여 주지 않는다.
-private struct WorkoutTimeline: View {
-    let plan: String
-    let result: String
-    let progress: WorkoutProgress
-
-    var body: some View {
-        if !plan.isEmpty || !result.isEmpty {
+        if !factors.isEmpty {
             VStack(alignment: .leading, spacing: Spacing.small) {
-                if !plan.isEmpty {
-                    entry("계획", plan, systemImage: "circle", color: .secondary, isConnected: !result.isEmpty)
-                }
-                if !result.isEmpty {
-                    entry("결과 · \(progress.title)", result, systemImage: progress.systemImage, color: progress.color, isConnected: false)
+                Text("볼륨")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: Spacing.large) { volumeFactors(factors) }
+                    VStack(alignment: .leading, spacing: Spacing.medium) { volumeFactors(factors) }
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .cardStyle()
+            .accessibilityElement(children: .combine)
         }
     }
 
-    private func entry(_ title: String, _ text: String, systemImage: String, color: Color, isConnected: Bool) -> some View {
-        HStack(alignment: .top, spacing: Spacing.medium) {
-            VStack(spacing: Spacing.small) {
-                // 아이콘마다 너비가 달라도 세로선과 글이 어긋나지 않게 한다.
-                Image(systemName: "circle")
-                    .hidden()
-                    .overlay {
-                        Image(systemName: systemImage)
-                            .foregroundStyle(color)
+    private func volumeFactors(_ factors: [(title: String, value: String)]) -> some View {
+        ForEach(factors, id: \.title) { title, value in
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.large) {
+                if title != factors[0].title {
+                    Text(verbatim: "×")
+                        .font(.title)
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                }
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(value)
+                        .font(.title.bold())
+                        .monospacedDigit()
+                    Text(title)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+}
+
+/// 계획에서 결과로 이어지는 두 단계. 아직 결과가 없으면 결과 자리에서 바로 입력한다.
+private struct WorkoutTimeline: View {
+    let plan: String
+    let result: String
+    let progress: WorkoutProgress
+    let enterResult: () -> Void
+    let moveToToday: () -> Void
+
+    var body: some View {
+        if !plan.isEmpty || !result.isEmpty || progress.isPending {
+            VStack(alignment: .leading, spacing: 0) {
+                if !plan.isEmpty {
+                    step("계획", isConnected: true) {
+                        node { Text(verbatim: "1") }
+                            .foregroundStyle(.background)
+                            .background(.primary, in: Circle())
+                    } content: {
+                        bubble(plan, .fill.tertiary)
                     }
-                    .font(.subheadline.weight(.semibold))
+                }
+                if progress.isPending {
+                    step("결과", isConnected: false) {
+                        node { Text(verbatim: "2") }
+                            .foregroundStyle(.secondary)
+                            .overlay { Circle().strokeBorder(.secondary, style: .pending) }
+                    } content: {
+                        resultPlaceholder
+                    }
+                } else {
+                    step("결과 · \(progress.title)", isConnected: false) {
+                        node { Image(systemName: progress.systemImage) }
+                            .foregroundStyle(.background)
+                            .background(progress.color, in: Circle())
+                    } content: {
+                        if !result.isEmpty {
+                            bubble(result, progress.color.quinary)
+                        }
+                    }
+                }
+            }
+            .cardStyle()
+        }
+    }
+
+    private func step(
+        _ title: String, isConnected: Bool, @ViewBuilder node: () -> some View, @ViewBuilder content: () -> some View
+    ) -> some View {
+        HStack(alignment: .top, spacing: Spacing.medium) {
+            VStack(spacing: 0) {
+                node()
                 if isConnected {
-                    HStack { Divider() }
+                    Rectangle()
+                        .fill(connector)
+                        .frame(width: Spacing.small)
                 }
             }
             .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Spacing.small) {
+            VStack(alignment: .leading, spacing: 0) {
+                // 원과 같은 글자 크기와 여백을 써서 높이를 맞춘다.
                 Text(title)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                Text(text)
-                    .font(.body)
-                    .textSelection(.enabled)
+                    .font(.subheadline.bold())
+                    .padding(.vertical, Spacing.medium)
+                content()
             }
             .padding(.bottom, isConnected ? Spacing.large : 0)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        // 세로선이 글 높이만큼 늘어나게 한다.
+        // 연결선이 글 높이만큼 늘어나게 한다.
         .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var connector: AnyShapeStyle {
+        progress.isPending
+            ? AnyShapeStyle(.fill)
+            : AnyShapeStyle(LinearGradient(colors: [.primary, progress.color], startPoint: .top, endPoint: .bottom))
+    }
+
+    /// 숫자와 아이콘의 너비가 달라도 원의 크기가 같게 한다.
+    private func node(@ViewBuilder content: () -> some View) -> some View {
+        Text(verbatim: "00")
+            .hidden()
+            .overlay { content().fixedSize() }
+            .font(.subheadline.bold())
+            .monospacedDigit()
+            .fixedSize()
+            .padding(Spacing.medium)
+    }
+
+    private func bubble(_ text: String, _ background: some ShapeStyle) -> some View {
+        Text(text)
+            .font(.body)
+            .textSelection(.enabled)
+            .padding(.horizontal, Spacing.large)
+            .padding(.vertical, Spacing.medium)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(background, in: RoundedRectangle(cornerRadius: Spacing.medium))
+    }
+
+    private var resultPlaceholder: some View {
+        VStack(alignment: .leading, spacing: Spacing.medium) {
+            if progress == .missed {
+                guide("운동일이 지났지만 결과가 없습니다.")
+            }
+            Button("결과 입력", systemImage: "square.and.pencil", action: enterResult)
+                .buttonStyle(.borderedProminent)
+#if os(iOS)
+                // 강조색은 다크 모드에서 밝아지므로 흰 글자 대신 배경색을 쓴다.
+                .foregroundStyle(.background)
+#endif
+            if progress == .missed {
+                Button("오늘로 옮기기", systemImage: "calendar", action: moveToToday)
+                    .buttonStyle(.bordered)
+            }
+            guide("수행한 뒤 성공 여부와 결과를 적어 주세요")
+        }
+        .padding(Spacing.large)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .overlay {
+            RoundedRectangle(cornerRadius: Spacing.medium).strokeBorder(.secondary, style: .pending)
+        }
+    }
+
+    private func guide(_ text: String) -> some View {
+        Text(text)
+            .font(.caption)
+            .foregroundStyle(.secondary)
     }
 }
