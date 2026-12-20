@@ -39,6 +39,7 @@ struct ContentView: View {
     @State private var selectedLog: WorkoutLog.ID?
     @State private var selectedExercise: String?
     @State private var selectedTool = Tool.percentage
+    @State private var selectedGrowthTab = GrowthTab.consistency
     @AppStorage("showsWorkoutCalendar") private var showsCalendar = false
     @State private var selectedDay = Calendar.current.startOfDay(for: .now)
     /// 위젯에서 열어 목록을 오늘 일정으로 옮겨야 하는지.
@@ -116,6 +117,7 @@ struct ContentView: View {
             selectedLog = id
         case .exercise(let exercise):
             screen = .growth
+            selectedGrowthTab = .oneRepMax
             selectedExercise = exercise
         case .addWorkout:
             screen = .workouts
@@ -123,6 +125,7 @@ struct ContentView: View {
             isAddingWorkout = true
         case .addOneRepMax:
             screen = .growth
+            selectedGrowthTab = .oneRepMax
             selectedExercise = nil
             isAddingOneRepMax = true
         case .percentage:
@@ -213,7 +216,8 @@ struct ContentView: View {
                 scrollsToToday: $scrollsToToday,
                 isAdding: $isAddingWorkout
             )
-        case .growth: OneRepMaxListView(selection: $selectedExercise, isAdding: $isAddingOneRepMax)
+        case .growth:
+            GrowthView(tab: $selectedGrowthTab, selection: $selectedExercise, isAdding: $isAddingOneRepMax)
         case .tools: ToolView(tool: $selectedTool)
         case .settings:
             SettingsView()

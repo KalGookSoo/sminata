@@ -7,8 +7,6 @@ struct OneRepMaxListView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: OneRepMax.listOrder)
     private var records: [OneRepMax]
-    @Query(sort: WorkoutLog.listOrder)
-    private var logs: [WorkoutLog]
 
     @Binding var selection: String?
     @Binding var isAdding: Bool
@@ -24,38 +22,24 @@ struct OneRepMaxListView: View {
     var body: some View {
         let groups = OneRepMax.groupedByExercise(records)
         List(selection: $selection) {
-            if !logs.isEmpty {
-                Section("꾸준함") {
-                    ConsistencySummary(snapshot: WidgetSnapshot(logs: logs, records: []))
-                        .selectionDisabled()
-                }
-            }
-            Section {
-                if groups.isEmpty && !logs.isEmpty {
-                    Text("1RM 기록이 없습니다").foregroundStyle(.secondary)
-                }
-                ForEach(groups, id: \.exercise) { group in
-                    OneRepMaxRow(exercise: group.exercise, latest: group.records[0])
-                        .swipeActions {
-                            deleteButton(group.exercise, group.records)
-                        }
-                        .contextMenu {
-                            deleteButton(group.exercise, group.records)
-                        }
-                        .confirmationDialog(
-                            "\(group.exercise) 기록 \(group.records.count)개를 모두 삭제할까요?",
-                            isPresented: Binding { deleting == group.exercise } set: { if !$0 { deleting = nil } },
-                            titleVisibility: .visible
-                        ) {
-                            Button("모두 삭제", role: .destructive) { delete(group.records) }
-                        }
-                }
-            } header: {
-                if !logs.isEmpty { Text("1RM") }
+            ForEach(groups, id: \.exercise) { group in
+                OneRepMaxRow(exercise: group.exercise, latest: group.records[0])
+                    .swipeActions {
+                        deleteButton(group.exercise, group.records)
+                    }
+                    .contextMenu {
+                        deleteButton(group.exercise, group.records)
+                    }
+                    .confirmationDialog(
+                        "\(group.exercise) 기록 \(group.records.count)개를 모두 삭제할까요?",
+                        isPresented: Binding { deleting == group.exercise } set: { if !$0 { deleting = nil } },
+                        titleVisibility: .visible
+                    ) {
+                        Button("모두 삭제", role: .destructive) { delete(group.records) }
+                    }
             }
         }
         .readableWidth()
-        .screenTitle("성장")
         .navigationDestination(item: $selection) { exercise in
             if let group = groups.first(where: { $0.exercise == exercise }) {
                 OneRepMaxHistoryView(exercise: group.exercise, records: group.records)
@@ -63,7 +47,7 @@ struct OneRepMaxListView: View {
             }
         }
         .overlay {
-            if groups.isEmpty && logs.isEmpty {
+            if groups.isEmpty {
                 ContentUnavailableView("1RM 기록이 없습니다", systemImage: "trophy")
             }
         }
@@ -132,37 +116,6 @@ struct OneRepMaxListView: View {
                 isDeleteFailed = true
             }
         }
-    }
-}
-
-/// 몇 주째 이어서 운동했는지, 이번 주 일정을 얼마나 마쳤는지.
-private struct ConsistencySummary: View {
-    @Environment(\.calendar) private var calendar
-    @Environment(\.today) private var today
-    let snapshot: WidgetSnapshot
-
-    var body: some View {
-        let week = snapshot.weekProgress(on: today, calendar: calendar)
-        VStack(alignment: .leading, spacing: Spacing.medium) {
-            // Label은 목록 안에서 아이콘을 강조색으로 칠하므로 직접 배치한다.
-            HStack(spacing: Spacing.small) {
-                Image(systemName: "flame.fill")
-                    .accessibilityHidden(true)
-                Text("\(snapshot.weekStreak(on: today, calendar: calendar))주 연속 운동")
-            }
-            .font(.headline)
-            Text(snapshot.lastDoneText(on: today))
-                .foregroundStyle(.secondary)
-            ConsistencyHeatmap(snapshot: snapshot, date: today)
-                // 스무 주와 일주일의 비율에 맞춰 칸을 정사각형에 가깝게 한다.
-                .aspectRatio(20 / 7, contentMode: .fit)
-                .frame(maxWidth: 400)
-            LabeledContent("이번 주") {
-                Text(week.total == 0 ? "일정 없음" : "\(week.total)개 중 \(week.done)개 마침")
-            }
-        }
-        .monospacedDigit()
-        .padding(.vertical, Spacing.small)
     }
 }
 
