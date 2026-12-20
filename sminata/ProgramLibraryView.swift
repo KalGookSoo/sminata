@@ -11,6 +11,9 @@ struct ProgramLibraryView: View {
 
     @State private var programs: [ProgramLibrary.Entry]?
     @State private var searchText = ""
+#if os(macOS)
+    @FocusState private var isSearchFocused: Bool
+#endif
     @State private var loadError: String?
     /// 미리보기를 열려고 파일을 받고 있는 프로그램.
     @State private var opening: ProgramLibrary.Entry?
@@ -64,6 +67,10 @@ struct ProgramLibraryView: View {
                 }
             }
             .searchable(text: $searchText, prompt: "이름이나 종목 검색")
+#if os(macOS)
+            .searchFocused($isSearchFocused)
+            .focusedSceneValue(\.isSearchFocused, $isSearchFocused)
+#endif
             .navigationTitle("프로그램")
 #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)

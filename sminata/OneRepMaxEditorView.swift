@@ -54,6 +54,10 @@ struct OneRepMaxEditorView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("저장", action: save)
+#if os(macOS)
+                        // 여러 줄을 적는 칸에서는 Return이 줄을 바꾸므로 ⌘를 함께 누른다.
+                        .keyboardShortcut(.return, modifiers: .command)
+#endif
                         .disabled(!draft.canSave)
                 }
             }

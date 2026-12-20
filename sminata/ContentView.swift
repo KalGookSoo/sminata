@@ -5,7 +5,7 @@ import SwiftUI
 import SwiftData
 
 struct ContentView: View {
-    private enum Screen: CaseIterable {
+    enum Screen: CaseIterable {
         case workouts
         case growth
         case tools
@@ -32,6 +32,8 @@ struct ContentView: View {
 
 #if !os(macOS)
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+#else
+    @Environment(\.controlActiveState) private var controlActiveState
 #endif
     @State private var screen = Screen.workouts
     @State private var selectedLog: WorkoutLog.ID?
@@ -43,6 +45,10 @@ struct ContentView: View {
     @State private var scrollsToToday = false
     @State private var isAddingWorkout = false
     @State private var isAddingOneRepMax = false
+#if os(macOS)
+    /// 메뉴에서 고른, 아직 열지 않은 화면.
+    @State private var requestedLink: WidgetLink?
+#endif
 
     @Environment(\.modelContext) private var modelContext
     @State private var planImport: PlanImport?
@@ -55,6 +61,14 @@ struct ContentView: View {
 #if os(macOS)
             // 파일을 열 때마다 새 창이 생기지 않게 한다.
             .handlesExternalEvents(preferring: ["*"], allowing: ["*"])
+            .focusedSceneValue(\.isWindowKey, controlActiveState == .key)
+            .focusedSceneValue(\.screen, $screen)
+            .focusedSceneValue(\.requestedLink, $requestedLink)
+            .onChange(of: requestedLink) {
+                guard let link = requestedLink else { return }
+                requestedLink = nil
+                open(link)
+            }
 #endif
             .sheet(item: $planImport) { planImport in
                 PlanImportView(planImport: planImport)
@@ -78,10 +92,14 @@ struct ContentView: View {
     }
 
     private func open(_ url: URL) {
-        guard let link = WidgetLink(url: url) else {
+        if let link = WidgetLink(url: url) {
+            open(link)
+        } else {
             openPlan(url)
-            return
         }
+    }
+
+    private func open(_ link: WidgetLink) {
         switch link {
         case .today:
             screen = .workouts

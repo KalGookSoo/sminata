@@ -3,7 +3,7 @@
 import SwiftUI
 
 extension View {
-    /// 이동해서 들어온 화면에 붙여, Mac에서 두 손가락을 오른쪽으로 쓸거나 ⌘[를 누르면 이전 화면으로 돌아가게 한다.
+    /// 이동해서 들어온 화면에 붙여, Mac에서 두 손가락을 오른쪽으로 쓸거나 메뉴의 뒤로(⌘[)를 고르면 이전 화면으로 돌아가게 한다.
     /// iPhone과 iPad는 시스템의 뒤로 가기 제스처를 그대로 쓴다.
     func swipesBack() -> some View {
 #if os(macOS)
@@ -29,13 +29,10 @@ private struct SwipeBack: ViewModifier {
         content
             .offset(x: reduceMotion ? 0 : Self.contentOffset * progress)
             .background {
-                Button("뒤로") { dismiss() }
-                    .keyboardShortcut("[", modifiers: .command)
-                    .opacity(0)
-                    .accessibilityHidden(true)
                 SwipeBackMonitor(progress: $progress) { dismiss() }
             }
             .overlay(alignment: .leading) { indicator }
+            .focusedSceneValue(\.goBack, dismiss)
     }
 
     /// 왼쪽 가장자리에서 밀려 들어와, 손가락을 떼면 돌아가는 지점에서 색이 채워지는 표시.

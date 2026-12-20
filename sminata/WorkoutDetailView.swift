@@ -63,6 +63,10 @@ struct WorkoutDetailView: View {
                 .help("수정")
             }
         }
+#if os(macOS)
+        .focusedSceneValue(\.isEditingWorkout, $isEditing)
+        .focusedSceneValue(\.isConfirmingWorkoutDelete, $isConfirmingDelete)
+#endif
         .sheet(isPresented: $isEditing) {
             WorkoutEditorView(log: log)
         }
