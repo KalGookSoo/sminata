@@ -106,25 +106,6 @@ private struct OneRepMaxWidgetView: View {
     }
 }
 
-/// 직전 기록에서 바뀐 무게.
-private struct RecordChange: View {
-    let record: WidgetSnapshot.Record
-
-    var body: some View {
-        if let change = record.change {
-            if change == 0 {
-                Text("직전과 같음")
-            } else {
-                Label(
-                    "\(Weight.number(abs(change)))\(record.unit)",
-                    systemImage: change > 0 ? "arrow.up" : "arrow.down"
-                )
-                .accessibilityLabel("직전보다 \(Weight.number(abs(change)))\(record.unit) \(change > 0 ? "늘었습니다" : "줄었습니다")")
-            }
-        }
-    }
-}
-
 struct GrowthWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(

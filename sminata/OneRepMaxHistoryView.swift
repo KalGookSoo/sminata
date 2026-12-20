@@ -25,6 +25,12 @@ struct OneRepMaxHistoryView: View {
             }
             Section("최신 기록") {
                 row(records[0])
+                let record = WidgetSnapshot(logs: [], records: records).records[0]
+                if record.change != nil {
+                    LabeledContent("직전 기록과 비교") {
+                        RecordChange(record: record).monospacedDigit()
+                    }
+                }
             }
             if records.count > 1 {
                 Section("이전 기록") {

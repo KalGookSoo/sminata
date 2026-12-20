@@ -112,20 +112,6 @@ nonisolated extension WidgetSnapshot {
     }
 }
 
-nonisolated extension Date {
-    /// `storedDay`로 나타낸 날을 `date`에서 본 이름. 예: 오늘, 내일, 3일 전.
-    func relativeDay(to date: Date) -> String {
-        let days = Int((timeIntervalSince(date.storedDay()) / 86400).rounded())
-        return switch days {
-        case 0: "오늘"
-        case 1: "내일"
-        case -1: "어제"
-        case 2...: "\(days)일 뒤"
-        default: "\(-days)일 전"
-        }
-    }
-}
-
 extension WidgetFamily {
     /// 잠금 화면의 직사각형 위젯인지. Mac에는 없다.
     var isAccessoryRectangular: Bool {

@@ -103,6 +103,22 @@ nonisolated struct WidgetSnapshot: Codable, Equatable {
         return count
     }
 
+    /// 이번 주 일정 가운데 마친 수와 전체 수.
+    func weekProgress(on date: Date, calendar: Calendar = .current) -> (done: Int, total: Int) {
+        let week = Set(CalendarGrid.week(containing: date, calendar: calendar).map { $0.storedDay() })
+        let days = days.filter { week.contains($0.storedDay) }
+        return (days.reduce(0) { $0 + $1.doneCount }, days.reduce(0) { $0 + $1.progresses.count })
+    }
+
+    var daysByDate: [Date: Day] {
+        Dictionary(days.map { ($0.storedDay, $0) }) { first, _ in first }
+    }
+
+    func lastDoneText(on date: Date) -> String {
+        guard let day = lastDoneDay(on: date) else { return "아직 운동 기록이 없습니다" }
+        return "마지막 운동 \(day.relativeDay(to: date))"
+    }
+
     /// 마지막으로 운동한 날.
     func lastDoneDay(on date: Date) -> Date? {
         let today = date.storedDay()

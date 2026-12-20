@@ -24,6 +24,7 @@
             "Assets.xcassets",
             "CalendarGrid.swift",
             "DesignSystem/CardStyle.swift",
+            "DesignSystem/ProgressViews.swift",
             "DesignSystem/Spacing.swift",
             "DesignSystem/StatusBadge.swift",
             "RecordWorkoutIntent.swift",

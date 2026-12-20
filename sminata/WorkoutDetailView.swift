@@ -11,6 +11,8 @@ struct WorkoutDetailView: View {
     let log: WorkoutLog
     let onDelete: () -> Void
 
+    @Query(sort: WorkoutLog.listOrder)
+    private var logs: [WorkoutLog]
     @State private var isEnteringResult = false
     @State private var isSaveFailed = false
     @State private var isEditing = false
@@ -28,6 +30,7 @@ struct WorkoutDetailView: View {
                 } moveToToday: {
                     update { $0.date = today }
                 }
+                previousPerformances
             }
             .padding(Spacing.large)
         }
@@ -147,6 +150,25 @@ struct WorkoutDetailView: View {
         }
     }
 
+    /// 같은 종목을 지난번에 얼마나 했는지.
+    @ViewBuilder
+    private var previousPerformances: some View {
+        let previous = log.previousPerformances(in: logs)
+        if !previous.isEmpty {
+            VStack(alignment: .leading, spacing: Spacing.medium) {
+                Text("지난 기록")
+                    .font(.subheadline.bold())
+                    .accessibilityAddTraits(.isHeader)
+                ForEach(previous) { log in
+                    Divider()
+                    PreviousPerformanceRow(log: log)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .cardStyle()
+        }
+    }
+
     private func volumeFactors(_ factors: [(title: String, value: String)]) -> some View {
         ForEach(factors, id: \.title) { title, value in
             HStack(alignment: .firstTextBaseline, spacing: Spacing.large) {
@@ -165,6 +187,45 @@ struct WorkoutDetailView: View {
                 }
             }
         }
+    }
+}
+
+private struct PreviousPerformanceRow: View {
+    @Environment(\.today) private var today
+    let log: WorkoutLog
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.small) {
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    date
+                    Spacer()
+                    badge
+                }
+                VStack(alignment: .leading, spacing: Spacing.small) {
+                    date
+                    badge
+                }
+            }
+            WorkoutSummary(load: log.load, reps: log.reps, sets: log.sets, method: log.method)
+            if !log.result.isEmpty {
+                Text(log.result)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var date: some View {
+        Text("\(log.date.formatted(.dateTime.year().month().day())) · \(log.storedDay.relativeDay(to: today))")
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+            .monospacedDigit()
+    }
+
+    private var badge: some View {
+        StatusBadge(progress: log.progress(on: today)).fixedSize()
     }
 }
 

@@ -116,4 +116,33 @@ struct WidgetSnapshotTests {
         #expect(snapshot.lastDoneDay(on: day(after: 1)) == day.storedDay())
         #expect(snapshot.lastDoneDay(on: day(after: -1)) == nil)
     }
+
+    @Test func 이번_주의_마친_일정과_전체_일정을_센다() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.firstWeekday = 2
+        let snapshot = WidgetSnapshot(logs: [
+            WorkoutLog(date: day(after: -1), exercise: "백스쿼트", status: .success),
+            WorkoutLog(date: day, exercise: "백스쿼트", status: .failure),
+            WorkoutLog(date: day(after: 6), exercise: "풀업"),
+            WorkoutLog(date: day(after: 7), exercise: "풀업"),
+        ], records: [], today: day)
+        let progress = snapshot.weekProgress(on: day, calendar: calendar)
+        #expect(progress.done == 1)
+        #expect(progress.total == 2)
+    }
+
+    @Test func 일정보다_앞서_수행한_같은_종목의_기록을_최근_것부터_세_개_찾는다() {
+        let log = WorkoutLog(date: day, exercise: "백스쿼트")
+        // 받은 일정은 최신 운동일부터 정렬되어 있다.
+        let logs = [
+            WorkoutLog(date: day(after: 1), exercise: "백스쿼트", load: "미래", status: .success), log,
+            WorkoutLog(date: day(after: -1), exercise: "백스쿼트 ", load: "1", status: .failure),
+            WorkoutLog(date: day(after: -2), exercise: "백스쿼트", load: "미수행"),
+            WorkoutLog(date: day(after: -2), exercise: "풀업", load: "다른 종목", status: .success),
+            WorkoutLog(date: day(after: -3), exercise: "백스쿼트", load: "2", result: "가볍다"),
+            WorkoutLog(date: day(after: -4), exercise: "백스쿼트", load: "3", status: .success),
+            WorkoutLog(date: day(after: -5), exercise: "백스쿼트", load: "4", status: .success),
+        ]
+        #expect(log.previousPerformances(in: logs).map(\.load) == ["1", "2", "3"])
+    }
 }

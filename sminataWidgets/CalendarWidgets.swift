@@ -3,12 +3,6 @@
 import SwiftUI
 import WidgetKit
 
-private extension WidgetSnapshot {
-    var daysByDate: [Date: Day] {
-        Dictionary(days.map { ($0.storedDay, $0) }) { first, _ in first }
-    }
-}
-
 // MARK: - 이번 주
 
 struct WeekWidget: Widget {
@@ -39,25 +33,24 @@ private struct WeekWidgetView: View {
     var body: some View {
         let days = entry.snapshot.daysByDate
         let week = CalendarGrid.week(containing: entry.date, calendar: calendar)
-        let progresses = week.flatMap { days[$0.storedDay()]?.progresses(on: entry.date) ?? [] }
-        let done = progresses.count(where: \.isDone)
+        let (done, total) = entry.snapshot.weekProgress(on: entry.date, calendar: calendar)
         Group {
             switch family {
 #if os(iOS)
             case .accessoryCircular:
-                gauge(done, of: progresses.count)
+                gauge(done, of: total)
 #endif
             case .systemSmall:
                 VStack(spacing: Spacing.medium) {
                     Text("이번 주").font(.headline)
-                    ring(done, of: progresses.count)
+                    ring(done, of: total)
                 }
             default:
                 VStack(alignment: .leading, spacing: Spacing.medium) {
                     HStack {
                         Text("이번 주").font(.headline)
                         Spacer()
-                        Text(progresses.isEmpty ? "일정 없음" : "\(progresses.count)개 중 \(done)개 마침")
+                        Text(total == 0 ? "일정 없음" : "\(total)개 중 \(done)개 마침")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -309,7 +302,7 @@ private struct ConsistencyWidgetView: View {
                     Spacer(minLength: 0)
                     Text("\(streak)주").font(.largeTitle.bold())
                     Text("연속 운동").font(.headline)
-                    Text(lastDone)
+                    Text(entry.snapshot.lastDoneText(on: entry.date))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .padding(.top, Spacing.small)
@@ -320,42 +313,15 @@ private struct ConsistencyWidgetView: View {
                     HStack {
                         Label("\(streak)주 연속 운동", systemImage: "flame.fill").font(.headline)
                         Spacer()
-                        Text(lastDone)
+                        Text(entry.snapshot.lastDoneText(on: entry.date))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                     .lineLimit(1)
-                    heatmap
+                    ConsistencyHeatmap(snapshot: entry.snapshot, date: entry.date)
                 }
             }
         }
         .monospacedDigit()
-    }
-
-    private var lastDone: String {
-        guard let day = entry.snapshot.lastDoneDay(on: entry.date) else { return "아직 운동 기록이 없습니다" }
-        return "마지막 운동 \(day.relativeDay(to: entry.date))"
-    }
-
-    /// 한 열이 한 주다. 많이 한 날일수록 진하다.
-    private var heatmap: some View {
-        let days = entry.snapshot.daysByDate
-        let weeks = (0..<20).reversed().map { offset in
-            CalendarGrid.week(containing: calendar.date(byAdding: .day, value: -7 * offset, to: entry.date)!, calendar: calendar)
-        }
-        return HStack(spacing: Spacing.small / 2) {
-            ForEach(weeks, id: \.first) { week in
-                VStack(spacing: Spacing.small / 2) {
-                    ForEach(week, id: \.self) { date in
-                        let count = days[date.storedDay()]?.doneCount ?? 0
-                        RoundedRectangle(cornerRadius: Spacing.small / 2)
-                            .fill(.primary.opacity([0.1, 0.4, 0.7, 1][min(count, 3)]))
-                            .opacity(date > entry.date ? 0 : 1)
-                    }
-                }
-            }
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("최근 20주 동안 \(weeks.joined().count { $0 <= entry.date && (days[$0.storedDay()]?.doneCount ?? 0) > 0 })일 운동")
     }
 }

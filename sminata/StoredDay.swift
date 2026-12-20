@@ -12,6 +12,18 @@ nonisolated extension Date {
         movingDay(from: .gmt, to: timeZone)
     }
 
+    /// `storedDay`로 나타낸 날을 `date`에서 본 이름. 예: 오늘, 내일, 3일 전.
+    func relativeDay(to date: Date) -> String {
+        let days = Int((timeIntervalSince(date.storedDay()) / 86400).rounded())
+        return switch days {
+        case 0: "오늘"
+        case 1: "내일"
+        case -1: "어제"
+        case 2...: "\(days)일 뒤"
+        default: "\(-days)일 전"
+        }
+    }
+
     private func movingDay(from source: TimeZone, to target: TimeZone) -> Date {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = source
