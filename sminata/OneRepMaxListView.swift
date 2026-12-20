@@ -9,7 +9,7 @@ struct OneRepMaxListView: View {
     private var records: [OneRepMax]
 
     @Binding var selection: String?
-    @State private var isAdding = false
+    @Binding var isAdding: Bool
     @State private var isSharing = false
     /// 방금 추가해 PR 카드를 제안할 기록.
     @State private var proposed: OneRepMax?

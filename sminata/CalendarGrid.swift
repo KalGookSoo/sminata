@@ -3,7 +3,7 @@
 import Foundation
 
 /// 캘린더에 보여 줄 날짜. 한 주의 시작 요일은 받은 `calendar`를 따른다.
-enum CalendarGrid {
+nonisolated enum CalendarGrid {
     /// 한 주의 시작 요일부터 늘어놓은 요일 이름. 같은 글자가 있을 수 있어 순서로 구분한다.
     static func weekdaySymbols(calendar: Calendar = .current) -> [(offset: Int, element: String)] {
         let symbols = calendar.veryShortStandaloneWeekdaySymbols

@@ -20,6 +20,23 @@ enum WorkoutIntentError: Error, CustomLocalizedStringResourceConvertible {
     }
 }
 
+extension ModelContext {
+    /// 앱 화면 없이 일정의 성공 여부를 저장하고 알림과 위젯을 갱신한다. 이미 삭제된 일정이면 위젯만 갱신한다.
+    func record(_ id: UUID, isSuccess: Bool) async throws {
+        if let log = try fetch(FetchDescriptor<WorkoutLog>(predicate: #Predicate { $0.id == id })).first {
+            log.status = isSuccess ? .success : .failure
+            do {
+                try save()
+            } catch {
+                rollback()
+                throw error
+            }
+            try await WorkoutReminder.refresh(in: self)
+        }
+        try WidgetSnapshot.refresh(in: self)
+    }
+}
+
 struct AddWorkoutIntent: AppIntent {
     static let title: LocalizedStringResource = "일정 추가"
     static let description = IntentDescription("예정 상태의 일정을 추가합니다.")

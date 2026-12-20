@@ -22,10 +22,13 @@
           "target": "sminataWidgets",
           "inclusions": [
             "Assets.xcassets",
+            "CalendarGrid.swift",
             "DesignSystem/CardStyle.swift",
             "DesignSystem/Spacing.swift",
             "DesignSystem/StatusBadge.swift",
+            "RecordWorkoutIntent.swift",
             "StoredDay.swift",
+            "Weight.swift",
             "WidgetSnapshot.swift",
             "WorkoutProgress.swift",
           ],
@@ -191,6 +194,7 @@
         "resources",
       ],
       "build-settings": {
+        "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
         "CODE_SIGN_ENTITLEMENTS": "sminataWidgets/sminataWidgets.entitlements",
         "CODE_SIGN_STYLE": "Automatic",
         "CURRENT_PROJECT_VERSION": "6",

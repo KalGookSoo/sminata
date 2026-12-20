@@ -3,14 +3,14 @@
 import Foundation
 
 /// 부하 텍스트에서 읽은 무게. 저장하지 않고 계산할 때만 쓴다.
-struct Weight: Equatable {
+nonisolated struct Weight: Equatable {
     enum Unit: String, CaseIterable {
         case kg
         case lb
     }
 
     /// 소수 첫째 자리로 맞추는 방법.
-    enum Rounding: String, CaseIterable {
+    enum Rounding: String, CaseIterable, Sendable {
         case nearest
         case up
         case down

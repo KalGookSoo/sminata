@@ -1,6 +1,7 @@
 //
 
 import AppIntents
+import Charts
 import SwiftUI
 import WidgetKit
 
@@ -18,59 +19,71 @@ struct OneRepMaxWidgetIntent: WidgetConfigurationIntent {
     var exercise: String?
 }
 
-nonisolated struct OneRepMaxEntry: TimelineEntry {
-    let date: Date
-    /// 위젯 편집에서 고른 종목. 고르지 않았으면 `nil`이다.
-    let exercise: String?
-    let record: WidgetSnapshot.Record?
-}
-
-nonisolated struct OneRepMaxProvider: AppIntentTimelineProvider {
-    func placeholder(in context: Context) -> OneRepMaxEntry {
-        OneRepMaxEntry(
-            date: .now, exercise: nil, record: .init(exercise: "백스쿼트", load: "100kg", storedDay: Date.now.storedDay())
-        )
-    }
-
-    func snapshot(for configuration: OneRepMaxWidgetIntent, in context: Context) async -> OneRepMaxEntry {
-        context.isPreview ? placeholder(in: context) : await entry(for: configuration)
-    }
-
-    func timeline(for configuration: OneRepMaxWidgetIntent, in context: Context) async -> Timeline<OneRepMaxEntry> {
-        // 날짜가 지나도 내용이 바뀌지 않으므로, 앱이 갱신할 때까지 그대로 둔다.
-        Timeline(entries: [await entry(for: configuration)], policy: .never)
-    }
-
-    @MainActor private func entry(for configuration: OneRepMaxWidgetIntent) -> OneRepMaxEntry {
-        let records = WidgetSnapshot.load().records
-        let record = if let exercise = configuration.exercise {
-            records.first { $0.exercise == exercise }
-        } else {
-            records.first
-        }
-        return OneRepMaxEntry(date: .now, exercise: configuration.exercise, record: record)
+extension WidgetSnapshot {
+    /// 고른 종목의 최신 1RM. 고르지 않으면 가장 최근에 달성한 종목의 1RM이다.
+    func record(of exercise: String?) -> Record? {
+        guard let exercise else { return records.first }
+        return records.first { $0.exercise == exercise }
     }
 }
 
 struct OneRepMaxWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(
-            kind: "oneRepMax", intent: OneRepMaxWidgetIntent.self, provider: OneRepMaxProvider()
+            kind: "oneRepMax", intent: OneRepMaxWidgetIntent.self, provider: ConfiguredProvider()
         ) { entry in
-            OneRepMaxWidgetView(entry: entry)
+            OneRepMaxWidgetView(record: entry.snapshot.record(of: entry.configuration.exercise), exercise: entry.configuration.exercise)
                 .containerBackground(.background, for: .widget)
         }
         .configurationDisplayName("1RM")
-        .description("고른 종목의 최신 1RM을 보여 줍니다.")
-        .supportedFamilies([.systemSmall])
+        .description("고른 종목의 최신 1RM과 직전 기록에서 바뀐 무게를 보여 줍니다.")
+        .supportedFamilies(families)
+    }
+
+    private var families: [WidgetFamily] {
+#if os(iOS)
+        [.systemSmall, .accessoryRectangular, .accessoryInline]
+#else
+        [.systemSmall]
+#endif
     }
 }
 
 private struct OneRepMaxWidgetView: View {
-    let entry: OneRepMaxEntry
+    @Environment(\.widgetFamily) private var family
+    let record: WidgetSnapshot.Record?
+    let exercise: String?
 
     var body: some View {
-        if let record = entry.record {
+        if let record {
+            content(record)
+                .monospacedDigit()
+                .privacySensitive()
+                .widgetURL(WidgetLink.exercise(record.exercise).url)
+        } else if family == .systemSmall {
+            WidgetEmptyView(title: "1RM 기록이 없습니다", systemImage: "trophy", exercise: exercise)
+        } else {
+            Text("1RM 기록 없음")
+        }
+    }
+
+    @ViewBuilder
+    private func content(_ record: WidgetSnapshot.Record) -> some View {
+        switch family {
+#if os(iOS)
+        case .accessoryInline:
+            Text("\(record.exercise) \(record.load)")
+        case .accessoryRectangular:
+            VStack(alignment: .leading, spacing: 0) {
+                Text(record.exercise)
+                    .font(.headline)
+                    .lineLimit(1)
+                Text("1RM \(record.load)").lineLimit(1)
+                RecordChange(record: record).font(.caption)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+#endif
+        default:
             VStack(alignment: .leading, spacing: Spacing.small) {
                 Text(record.exercise)
                     .font(.headline)
@@ -83,29 +96,94 @@ private struct OneRepMaxWidgetView: View {
                     .font(.title.weight(.semibold))
                     .lineLimit(2)
                     .minimumScaleFactor(0.5)
+                RecordChange(record: record).font(.caption.weight(.semibold))
                 Text(record.storedDay.localDay(), format: .dateTime.year().month().day())
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        }
+    }
+}
+
+/// 직전 기록에서 바뀐 무게.
+private struct RecordChange: View {
+    let record: WidgetSnapshot.Record
+
+    var body: some View {
+        if let change = record.change {
+            if change == 0 {
+                Text("직전과 같음")
+            } else {
+                Label(
+                    "\(Weight.number(abs(change)))\(record.unit)",
+                    systemImage: change > 0 ? "arrow.up" : "arrow.down"
+                )
+                .accessibilityLabel("직전보다 \(Weight.number(abs(change)))\(record.unit) \(change > 0 ? "늘었습니다" : "줄었습니다")")
+            }
+        }
+    }
+}
+
+struct GrowthWidget: Widget {
+    var body: some WidgetConfiguration {
+        AppIntentConfiguration(
+            kind: "growth", intent: OneRepMaxWidgetIntent.self, provider: ConfiguredProvider()
+        ) { entry in
+            GrowthWidgetView(record: entry.snapshot.record(of: entry.configuration.exercise), exercise: entry.configuration.exercise)
+                .containerBackground(.background, for: .widget)
+        }
+        .configurationDisplayName("성장 그래프")
+        .description("고른 종목의 1RM이 어떻게 늘었는지 그래프로 보여 줍니다.")
+        .supportedFamilies([.systemMedium, .systemLarge])
+    }
+}
+
+private struct GrowthWidgetView: View {
+    let record: WidgetSnapshot.Record?
+    let exercise: String?
+
+    var body: some View {
+        if let record {
+            VStack(alignment: .leading, spacing: Spacing.medium) {
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.medium) {
+                    Text(record.exercise).font(.headline)
+                    Spacer()
+                    RecordChange(record: record).font(.caption.weight(.semibold))
+                    Text(record.load).font(.title3.weight(.semibold))
+                }
+                .lineLimit(1)
+                if record.points.count > 1 {
+                    chart(record)
+                } else {
+                    Text("무게를 읽을 수 있는 1RM이 두 개 이상 있으면 그래프를 보여 줍니다.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+            }
             .monospacedDigit()
             .privacySensitive()
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .widgetURL(WidgetLink.exercise(record.exercise).url)
         } else {
-            VStack(spacing: Spacing.medium) {
-                Image(systemName: "trophy")
-                    .font(.title)
-                    .accessibilityHidden(true)
-                if let exercise = entry.exercise {
-                    Text(exercise)
-                        .font(.headline)
-                        .lineLimit(2)
-                        .privacySensitive()
-                }
-                Text("1RM 기록이 없습니다").font(.caption)
-            }
-            .foregroundStyle(.secondary)
-            .multilineTextAlignment(.center)
+            WidgetEmptyView(title: "1RM 기록이 없습니다", systemImage: "trophy", exercise: exercise)
         }
+    }
+
+    private func chart(_ record: WidgetSnapshot.Record) -> some View {
+        Chart {
+            ForEach(record.points.indices, id: \.self) { index in
+                let point = record.points[index]
+                LineMark(x: .value("달성일", point.storedDay.localDay()), y: .value("1RM", point.value))
+                PointMark(x: .value("달성일", point.storedDay.localDay()), y: .value("1RM", point.value))
+            }
+        }
+        .foregroundStyle(.primary)
+        .chartXAxis {
+            AxisMarks(values: .automatic(desiredCount: 4))
+        }
+        .chartYScale(domain: .automatic(includesZero: false))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("1RM 기록 \(record.points.count)개의 그래프")
     }
 }

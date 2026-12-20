@@ -37,9 +37,83 @@ struct WidgetSnapshotTests {
     }
 
     @Test func 위젯_링크를_주소로_바꿨다가_그대로_읽는다() {
-        for link in [WidgetLink.today, .exercise("백스쿼트 & 정지 100%")] {
+        for link in [
+            WidgetLink.today, .day(day.storedDay()), .workout(UUID()), .exercise("백스쿼트 & 정지 100%"),
+            .addWorkout, .addOneRepMax, .percentage, .unit,
+        ] {
             #expect(WidgetLink(url: link.url) == link)
         }
         #expect(WidgetLink(url: URL(filePath: "/tmp/plan.sminata")) == nil)
+    }
+
+    @Test func 최신_1RM에_직전_기록에서_바뀐_무게를_담는다() {
+        let record = WidgetSnapshot(logs: [], records: [
+            OneRepMax(date: day(after: 2), exercise: "백스쿼트", load: "100kg"),
+            OneRepMax(date: day(after: 1), exercise: "백스쿼트", load: "무거움"),
+            OneRepMax(date: day, exercise: "백스쿼트", load: "92.5kg"),
+        ]).records[0]
+        #expect(record.points.map(\.value) == [92.5, 100])
+        #expect(record.change == 7.5)
+
+        let unreadable = WidgetSnapshot(logs: [], records: [
+            OneRepMax(date: day(after: 2), exercise: "백스쿼트", load: "무거움"),
+            OneRepMax(date: day(after: 1), exercise: "백스쿼트", load: "100kg"),
+            OneRepMax(date: day, exercise: "백스쿼트", load: "90kg"),
+        ]).records[0]
+        #expect(unreadable.change == nil)
+    }
+
+    @Test func 고르지_않으면_오늘_남은_종목의_지난_기록을_최근_것부터_찾는다() {
+        var logs = (1...5).map { WorkoutLog(date: day(after: -$0), exercise: "벤치프레스 ", load: "\($0)kg", status: .success) }
+        logs += [
+            WorkoutLog(date: day(after: -1), exercise: "풀업", load: "0lb", status: .failure),
+            WorkoutLog(date: day(after: -2), exercise: "풀업"),
+            WorkoutLog(date: day, exercise: "벤치프레스"),
+        ]
+        let snapshot = WidgetSnapshot(logs: logs, records: [], today: day)
+        #expect(snapshot.performances(of: nil, on: day).map(\.load) == ["1kg", "2kg", "3kg"])
+        #expect(snapshot.performances(of: "풀업", on: day).map(\.progress) == [.failure])
+        #expect(snapshot.performances(of: "풀업", on: day).map(\.load) == [""])
+        #expect(snapshot.performances(of: "데드리프트", on: day).isEmpty)
+    }
+
+    @Test func 다음_날부터의_일정을_날짜별로_묶는다() {
+        let snapshot = WidgetSnapshot(logs: [
+            WorkoutLog(date: day, exercise: "백스쿼트"),
+            WorkoutLog(date: day(after: 3), exercise: "풀업"),
+            WorkoutLog(date: day(after: 1), exercise: "데드리프트"),
+        ], records: [], today: day)
+        #expect(snapshot.upcoming(after: day).map { $0.workouts.map(\.exercise) } == [["데드리프트"], ["풀업"]])
+        #expect(snapshot.upcoming(after: day(after: 1)).map { $0.workouts.map(\.exercise) } == [["풀업"]])
+    }
+
+    @Test func 연속_주는_이번_주에_아직_운동하지_않아도_끊기지_않는다() {
+        // 2026년 1월 5일은 월요일이다.
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.firstWeekday = 2
+        func streak(_ offsets: [Int]) -> Int {
+            WidgetSnapshot(
+                logs: offsets.map { WorkoutLog(date: day(after: $0), exercise: "백스쿼트", status: .success) }, records: [], today: day
+            ).weekStreak(on: day, calendar: calendar)
+        }
+        #expect(streak([]) == 0)
+        #expect(streak([0]) == 1)
+        #expect(streak([-1, -8]) == 2)
+        #expect(streak([0, -1, -8, -22]) == 3)
+        #expect(streak([-8]) == 0)
+        // 앞으로의 날짜에 적은 결과는 세지 않는다.
+        #expect(streak([1]) == 0)
+    }
+
+    @Test func 날짜별_상태는_결과가_없으면_지난_뒤에_미수행이_된다() {
+        let snapshot = WidgetSnapshot(logs: [
+            WorkoutLog(date: day, exercise: "백스쿼트"),
+            WorkoutLog(date: day, exercise: "풀업", status: .success),
+        ], records: [OneRepMax(date: day(after: -1), exercise: "백스쿼트", load: "100kg")], today: day)
+        #expect(snapshot.days.map(\.hasRecord) == [true, false])
+        #expect(Set(snapshot.days[1].progresses(on: day)) == [.planned, .success])
+        #expect(Set(snapshot.days[1].progresses(on: day(after: 1))) == [.missed, .success])
+        #expect(snapshot.lastDoneDay(on: day(after: 1)) == day.storedDay())
+        #expect(snapshot.lastDoneDay(on: day(after: -1)) == nil)
     }
 }

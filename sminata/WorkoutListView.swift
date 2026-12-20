@@ -20,8 +20,8 @@ struct WorkoutListView: View {
     @Binding var day: Date
     /// 참이면 목록을 오늘 일정으로 옮긴 뒤 거짓으로 되돌린다.
     @Binding var scrollsToToday: Bool
+    @Binding var isAdding: Bool
 
-    @State private var isAdding = false
     @State private var isExporting = false
     @State private var isBrowsingPrograms = false
     @State private var isDeleteFailed = false

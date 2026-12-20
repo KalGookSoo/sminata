@@ -1,10 +1,18 @@
 //
 
+import AppIntents
 import SwiftUI
 import SwiftData
 
 @main
 struct sminataApp: App {
+    init() {
+        // 위젯의 버튼이 앱을 화면 없이 실행할 때도 쓸 수 있게 먼저 등록한다.
+        AppDependencyManager.shared.add(dependency: WorkoutRecorder { id, isSuccess in
+            try await ModelContainer.shared.mainContext.record(id, isSuccess: isSuccess)
+        })
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()

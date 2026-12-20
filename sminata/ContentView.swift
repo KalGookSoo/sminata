@@ -41,6 +41,8 @@ struct ContentView: View {
     @State private var selectedDay = Calendar.current.startOfDay(for: .now)
     /// 위젯에서 열어 목록을 오늘 일정으로 옮겨야 하는지.
     @State private var scrollsToToday = false
+    @State private var isAddingWorkout = false
+    @State private var isAddingOneRepMax = false
 
     @Environment(\.modelContext) private var modelContext
     @State private var planImport: PlanImport?
@@ -86,9 +88,31 @@ struct ContentView: View {
             selectedLog = nil
             selectedDay = today
             scrollsToToday = true
+        case .day(let day):
+            screen = .workouts
+            selectedLog = nil
+            showsCalendar = true
+            selectedDay = day.localDay()
+        case .workout(let id):
+            screen = .workouts
+            selectedLog = id
         case .exercise(let exercise):
             screen = .growth
             selectedExercise = exercise
+        case .addWorkout:
+            screen = .workouts
+            selectedLog = nil
+            isAddingWorkout = true
+        case .addOneRepMax:
+            screen = .growth
+            selectedExercise = nil
+            isAddingOneRepMax = true
+        case .percentage:
+            screen = .tools
+            selectedTool = .percentage
+        case .unit:
+            screen = .tools
+            selectedTool = .unit
         }
     }
 
@@ -168,9 +192,10 @@ struct ContentView: View {
                 selection: $selectedLog,
                 showsCalendar: $showsCalendar,
                 day: $selectedDay,
-                scrollsToToday: $scrollsToToday
+                scrollsToToday: $scrollsToToday,
+                isAdding: $isAddingWorkout
             )
-        case .growth: OneRepMaxListView(selection: $selectedExercise)
+        case .growth: OneRepMaxListView(selection: $selectedExercise, isAdding: $isAddingOneRepMax)
         case .tools: ToolView(tool: $selectedTool)
         case .settings:
             SettingsView()

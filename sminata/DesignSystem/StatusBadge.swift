@@ -66,6 +66,24 @@ extension WorkoutProgress {
     }
 }
 
+extension WorkoutProgress {
+    /// 하루의 상태를 하나씩만, 자리가 모자라도 실패와 미수행이 빠지지 않도록 먼저 적는다.
+    static func calendarStates(of progresses: [WorkoutProgress]) -> [WorkoutProgress] {
+        [.failure, .missed, .planned, .completed, .success].filter(progresses.contains)
+    }
+
+    /// 수행한 일정은 채운 모양, 아직 수행하지 않은 일정은 빈 모양이다.
+    var markImage: String {
+        switch self {
+        case .planned: "circle"
+        case .missed: "circle.dashed"
+        case .completed: "circle.fill"
+        case .success: "checkmark.circle.fill"
+        case .failure: "xmark.circle.fill"
+        }
+    }
+}
+
 #Preview {
     VStack(alignment: .leading, spacing: Spacing.large) {
         ForEach(WorkoutProgress.allCases, id: \.self) { progress in
