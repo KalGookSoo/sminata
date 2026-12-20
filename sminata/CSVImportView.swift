@@ -7,6 +7,7 @@ import SwiftData
 struct CSVImportView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.today) private var today
 
     let csvImport: CSVImport
 
@@ -37,6 +38,31 @@ struct CSVImportView: View {
                         }
                     }
                 }
+                switch csvImport.kind {
+                case .workouts:
+                    ForEach(days(csvImport.workouts.map(\.draft), date: \.date), id: \.date) { day in
+                        Section {
+                            ForEach(day.items.indices, id: \.self) { index in
+                                WorkoutDraftRow(draft: day.items[index], today: today)
+                            }
+                        } header: {
+                            dayHeader(day.date)
+                        }
+                    }
+                case .oneRepMax:
+                    ForEach(days(csvImport.oneRepMaxes.map(\.draft), date: \.date), id: \.date) { day in
+                        Section {
+                            ForEach(day.items.indices, id: \.self) { index in
+                                let draft = day.items[index]
+                                LabeledContent(draft.exercise) {
+                                    Text(Weight.displayed(draft.load)).monospacedDigit()
+                                }
+                            }
+                        } header: {
+                            dayHeader(day.date)
+                        }
+                    }
+                }
             }
             .formStyle(.grouped)
             .navigationTitle("CSV 가져오기")
@@ -55,7 +81,7 @@ struct CSVImportView: View {
             .alert("저장하지 못했습니다", isPresented: $isSaveFailed) {}
         }
 #if os(macOS)
-        .frame(minWidth: 420, minHeight: 360)
+        .frame(minWidth: 420, minHeight: 520)
 #endif
     }
 
@@ -65,12 +91,78 @@ struct CSVImportView: View {
         }
     }
 
+    /// 파일의 행 순서를 지킨 채 운동일시별로 묶는다.
+    private func days<Item>(_ items: [Item], date: (Item) -> Date) -> [(date: Date, items: [Item])] {
+        Dictionary(grouping: items, by: date)
+            .sorted { $0.key < $1.key }
+            .map { (date: $0.key, items: $0.value) }
+    }
+
+    private func dayHeader(_ date: Date) -> some View {
+        Text(date.formatted(.dateTime.year().month().day().weekday()))
+            .monospacedDigit()
+    }
+
     private func save() {
         do {
             try csvImport.save(in: modelContext)
             dismiss()
         } catch {
             isSaveFailed = true
+        }
+    }
+}
+
+/// 가져올 일정 하나. 목록과 달리 계획과 결과를 줄이지 않고 모두 보여 준다.
+private struct WorkoutDraftRow: View {
+    let draft: WorkoutDraft
+    let today: Date
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.small) {
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    exercise
+                    Spacer()
+                    StatusBadge(progress: progress)
+                }
+                VStack(alignment: .leading, spacing: Spacing.small) {
+                    exercise
+                    StatusBadge(progress: progress)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            WorkoutSummary(load: draft.load, reps: draft.reps, sets: draft.sets, method: draft.method)
+            note("계획", draft.plan)
+            note("결과", draft.result)
+        }
+    }
+
+    private var exercise: some View {
+        Text(draft.exercise).font(.headline)
+    }
+
+    @ViewBuilder
+    private func note(_ title: String, _ text: String) -> some View {
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !text.isEmpty {
+            Text("\(title) \(text)").foregroundStyle(.secondary)
+        }
+    }
+
+    /// 저장한 일정의 `progress(on:)`과 같은 기준으로 판단한다.
+    private var progress: WorkoutProgress {
+        switch draft.status {
+        case .success: .success
+        case .failure: .failure
+        case .planned:
+            if !draft.result.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                .completed
+            } else if draft.date < today {
+                .missed
+            } else {
+                .planned
+            }
         }
     }
 }
