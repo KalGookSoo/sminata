@@ -56,7 +56,7 @@ struct WorkoutExportMenu: View {
     @State private var eventKitTarget: EventKitTarget?
     @State private var isExportingToHealth = false
 #if os(macOS)
-    @State private var isSharingText = false
+    @State private var sharingItems: [Any]?
 #endif
 
     var body: some View {
@@ -73,7 +73,7 @@ struct WorkoutExportMenu: View {
             }
 #if os(macOS)
             Button("텍스트 공유", systemImage: "square.and.arrow.up") {
-                isSharingText = true
+                sharingItems = [WorkoutLog.shareText(of: logs)]
             }
 #else
             ShareLink("텍스트 공유", item: WorkoutLog.shareText(of: logs))
@@ -87,7 +87,7 @@ struct WorkoutExportMenu: View {
         }
         .help("내보내기")
 #if os(macOS)
-        .background(SharingPicker(isPresented: $isSharingText, text: WorkoutLog.shareText(of: logs)))
+        .background(SharingPicker(items: $sharingItems))
 #endif
         .sheet(isPresented: $isSharingPlan) {
             PlanShareView(file: PlanFile(logs: logs))
@@ -100,22 +100,3 @@ struct WorkoutExportMenu: View {
         }
     }
 }
-
-#if os(macOS)
-/// Mac에서 시트 안의 메뉴에 둔 ShareLink는 공유 창을 시트 뒤의 창에 띄워 모든 항목이 눌리지 않는다.
-/// 공유 창을 이 뷰에 붙여 시트 위에 띄운다.
-private struct SharingPicker: NSViewRepresentable {
-    @Binding var isPresented: Bool
-    let text: String
-
-    func makeNSView(context: Context) -> NSView { NSView() }
-
-    func updateNSView(_ view: NSView, context: Context) {
-        guard isPresented else { return }
-        DispatchQueue.main.async {
-            isPresented = false
-            NSSharingServicePicker(items: [text]).show(relativeTo: view.bounds, of: view, preferredEdge: .minY)
-        }
-    }
-}
-#endif

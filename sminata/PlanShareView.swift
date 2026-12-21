@@ -11,6 +11,9 @@ struct PlanShareView: View {
     @State private var description = ""
     @State private var difficulty = ""
     @State private var author = ""
+#if os(macOS)
+    @State private var sharingItems: [Any]?
+#endif
 
     var body: some View {
         NavigationStack {
@@ -55,6 +58,19 @@ struct PlanShareView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Menu("보내기", systemImage: "square.and.arrow.up") {
+#if os(macOS)
+                        Button("파일로 보내기", systemImage: "doc") {
+                            let url = FileManager.default.temporaryDirectory.appending(path: "운동계획.sminata")
+                            if (try? file.encoded().write(to: url)) != nil {
+                                sharingItems = [url]
+                            }
+                        }
+                        if let link {
+                            Button("링크로 보내기", systemImage: "link") {
+                                sharingItems = [link]
+                            }
+                        }
+#else
                         ShareLink(item: file, preview: SharePreview("운동계획 \(file.plans.count)개")) {
                             Label("파일로 보내기", systemImage: "doc")
                         }
@@ -63,8 +79,12 @@ struct PlanShareView: View {
                                 Label("링크로 보내기", systemImage: "link")
                             }
                         }
+#endif
                     }
                     .help("보내기")
+#if os(macOS)
+                    .background(SharingPicker(items: $sharingItems))
+#endif
                 }
             }
         }
