@@ -63,9 +63,16 @@ struct CSVImport: Identifiable {
 
     init(data: Data, context: ModelContext) throws {
         guard let text = String(data: data, encoding: .utf8) else { throw FileError.notUTF8 }
+        try self.init(text: text, context: context)
+    }
+
+    /// 파일이나 클립보드의 텍스트를 읽는다. 스프레드시트에서 복사한 셀처럼 머리글이 탭으로 나뉘어 있으면 탭으로 나눈다.
+    init(text: String, context: ModelContext) throws {
+        let text = text.hasPrefix("\u{FEFF}") ? String(text.dropFirst()) : text
+        let separator: Unicode.Scalar = text.prefix(while: { !$0.isNewline }).contains("\t") ? "\t" : ","
         let rows: [[String]]
         do {
-            rows = try CSV.parse(text.hasPrefix("\u{FEFF}") ? String(text.dropFirst()) : text)
+            rows = try CSV.parse(text, separator: separator)
         } catch {
             throw FileError.unclosedQuote
         }

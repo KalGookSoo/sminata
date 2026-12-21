@@ -3,6 +3,11 @@
 import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
+#if os(macOS)
+import AppKit
+#else
+import UIKit
+#endif
 import UserNotifications
 
 struct SettingsView: View {
@@ -26,11 +31,12 @@ struct SettingsView: View {
                 Button("CSV 가져오기", systemImage: "square.and.arrow.down") {
                     isChoosingFile = true
                 }
+                Button("클립보드에서 가져오기", systemImage: "doc.on.clipboard", action: importClipboard)
                 CSVExportButton(title: "일정 템플릿 내려받기", systemImage: "doc", file: CSVFile(template: .workouts))
                 CSVExportButton(title: "성장 기록 템플릿 내려받기", systemImage: "doc", file: CSVFile(template: .oneRepMax))
             } footer: {
                 Text("""
-                템플릿에 일정이나 성장 기록을 적어 CSV로 저장한 뒤 고르세요. 저장하기 전에 내용을 확인할 수 있습니다.
+                템플릿에 일정이나 성장 기록을 적어 CSV로 저장한 뒤 고르세요. 머리글을 포함해 CSV 텍스트나 스프레드시트의 셀을 복사했다면 클립보드에서 가져올 수 있습니다. 저장하기 전에 내용을 확인할 수 있습니다.
                 운동일시는 2026. 1. 5 형식으로, 성공여부는 성공, 실패 또는 빈칸으로 적습니다.
                 """)
             }
@@ -39,8 +45,12 @@ struct SettingsView: View {
                     .disabled(logs.isEmpty)
                 CSVExportButton(title: "성장 기록 CSV 내보내기", file: CSVFile(records: records))
                     .disabled(records.isEmpty)
+                CSVCopyButton(title: "일정 CSV 복사", file: CSVFile(logs: logs))
+                    .disabled(logs.isEmpty)
+                CSVCopyButton(title: "성장 기록 CSV 복사", file: CSVFile(records: records))
+                    .disabled(records.isEmpty)
             } footer: {
-                Text("저장된 내용 전체를 가져오기와 같은 형식의 파일로 만듭니다.")
+                Text("저장된 내용 전체를 가져오기와 같은 형식의 파일로 만들거나 클립보드에 복사합니다.")
             }
             Section {
                 Toggle("일정 알림", isOn: Binding { isReminderEnabled } set: { setReminder($0) })
@@ -71,7 +81,7 @@ struct SettingsView: View {
             CSVImportView(csvImport: csvImport)
         }
         .alert(
-            "파일을 가져오지 못했습니다",
+            "가져오지 못했습니다",
             isPresented: Binding { importError != nil } set: { if !$0 { importError = nil } },
             presenting: importError
         ) { _ in
@@ -81,6 +91,18 @@ struct SettingsView: View {
         .alert("알림 권한이 없습니다", isPresented: $isReminderDenied) {
         } message: {
             Text("시스템 설정의 알림에서 Sminata를 허용하세요.")
+        }
+    }
+
+    private func importClipboard() {
+        guard let text = Clipboard.text, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            importError = "클립보드에 텍스트가 없습니다. 머리글을 포함해 CSV 텍스트나 스프레드시트의 셀을 복사한 뒤 다시 시도하세요."
+            return
+        }
+        do {
+            csvImport = try CSVImport(text: text, context: modelContext)
+        } catch {
+            importError = error.localizedDescription
         }
     }
 
@@ -130,6 +152,47 @@ private struct CSVExportButton: View {
             .foregroundStyle(isEnabled ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
     }
 #endif
+}
+
+/// 클립보드에 복사하고 잠시 복사했다고 알린다.
+private struct CSVCopyButton: View {
+    let title: String
+    let file: CSVFile
+
+    @State private var isCopied = false
+
+    var body: some View {
+        Button(isCopied ? "복사했습니다" : title, systemImage: isCopied ? "checkmark" : "doc.on.doc") {
+            Clipboard.text = file.text
+            isCopied = true
+        }
+        .task(id: isCopied) {
+            guard isCopied else { return }
+            try? await Task.sleep(for: .seconds(2))
+            isCopied = false
+        }
+    }
+}
+
+/// iPhone, iPad와 Mac의 시스템 클립보드.
+private enum Clipboard {
+    @MainActor static var text: String? {
+        get {
+#if os(macOS)
+            NSPasteboard.general.string(forType: .string)
+#else
+            UIPasteboard.general.string
+#endif
+        }
+        set {
+#if os(macOS)
+            NSPasteboard.general.clearContents()
+            NSPasteboard.general.setString(newValue ?? "", forType: .string)
+#else
+            UIPasteboard.general.string = newValue
+#endif
+        }
+    }
 }
 
 extension Bundle {

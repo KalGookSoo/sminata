@@ -6,7 +6,8 @@ enum CSV {
     struct UnclosedQuoteError: Error {}
 
     /// 쉼표로 나눈 텍스트를 행과 칸으로 나눈다. 따옴표로 감싼 칸의 쉼표, 따옴표, 줄바꿈은 그대로 둔다.
-    static func parse(_ text: String) throws -> [[String]] {
+    /// 스프레드시트에서 셀을 복사한 텍스트처럼 탭으로 나눈 텍스트는 `separator`에 탭을 넘긴다.
+    static func parse(_ text: String, separator: Unicode.Scalar = ",") throws -> [[String]] {
         var rows: [[String]] = []
         var row: [String] = []
         var field = String.UnicodeScalarView()
@@ -43,7 +44,7 @@ enum CSV {
             switch scalar {
             case "\"" where field.isEmpty:
                 isQuoted = true
-            case ",":
+            case separator:
                 endField()
             case "\r", "\n":
                 if scalar == "\r", next == "\n" { index += 1 }

@@ -23,6 +23,12 @@ struct CSVImportTests {
         #expect(rows == [["a", "1,2", "그는 \"끝\""], ["첫 줄\n둘째 줄\r\n셋째 줄", "", ""]])
     }
 
+    @Test func 스프레드시트에서_복사한_탭_구분_텍스트를_가져온다() throws {
+        let csv = try CSVImport(text: "운동종목\t부하\t운동일시\n백스쿼트\t100kg\t2026. 1. 5\n", context: try makeContext())
+        #expect(csv.kind == .oneRepMax)
+        #expect(csv.oneRepMaxes.map(\.draft.load) == ["100kg"])
+    }
+
     @Test func 일지를_시트_순서대로_가져온다() throws {
         let context = try makeContext()
         let csv = try read([
