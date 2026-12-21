@@ -2,6 +2,12 @@
 
 import SwiftUI
 
+/// Mac에서 시트와 설정 창의 기본 크기.
+enum SheetSize {
+    static let width: CGFloat = 420
+    static let height: CGFloat = 520
+}
+
 /// 화면 위쪽에 붙여 같은 화면 안에서 보기를 바꾸는 탭.
 private struct TopTabs<Selection: Hashable, Tabs: View>: ViewModifier {
     let title: String

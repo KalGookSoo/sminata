@@ -69,7 +69,7 @@ struct PlanShareView: View {
             }
         }
 #if os(macOS)
-        .frame(minWidth: 420, minHeight: 520)
+        .frame(minWidth: SheetSize.width, minHeight: SheetSize.height)
 #endif
     }
 

@@ -81,7 +81,7 @@ struct CSVImportView: View {
             .alert("저장하지 못했습니다", isPresented: $isSaveFailed) {}
         }
 #if os(macOS)
-        .frame(minWidth: 420, minHeight: 520)
+        .frame(minWidth: SheetSize.width, minHeight: SheetSize.height)
 #endif
     }
 

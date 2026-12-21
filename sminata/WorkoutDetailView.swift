@@ -119,10 +119,7 @@ struct WorkoutDetailView: View {
     private var subtitle: some View {
         if !log.method.isEmpty {
             Text(log.method)
-                .font(.caption.weight(.medium))
-                .padding(.horizontal, Spacing.medium)
-                .padding(.vertical, Spacing.small)
-                .background(.fill.secondary, in: RoundedRectangle(cornerRadius: Spacing.medium))
+                .chipStyle()
         }
         Text(log.date, format: .dateTime.year().month().day().weekday())
             .font(.subheadline)
@@ -324,7 +321,7 @@ private struct WorkoutTimeline: View {
             .padding(.horizontal, Spacing.large)
             .padding(.vertical, Spacing.medium)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(background, in: RoundedRectangle(cornerRadius: Spacing.medium))
+            .background(background, in: RoundedRectangle(cornerRadius: Radius.medium))
     }
 
     private var resultPlaceholder: some View {
@@ -335,8 +332,7 @@ private struct WorkoutTimeline: View {
             Button("결과 입력", systemImage: "square.and.pencil", action: enterResult)
                 .buttonStyle(.borderedProminent)
 #if os(iOS)
-                // 강조색은 다크 모드에서 밝아지므로 흰 글자 대신 배경색을 쓴다.
-                .foregroundStyle(.background)
+                .foregroundStyle(.onAccent)
 #endif
             if progress == .missed {
                 Button("오늘로 옮기기", systemImage: "calendar", action: moveToToday)
@@ -347,7 +343,7 @@ private struct WorkoutTimeline: View {
         .padding(Spacing.large)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay {
-            RoundedRectangle(cornerRadius: Spacing.medium).strokeBorder(.secondary, style: .pending)
+            RoundedRectangle(cornerRadius: Radius.medium).strokeBorder(.secondary, style: .pending)
         }
     }
 

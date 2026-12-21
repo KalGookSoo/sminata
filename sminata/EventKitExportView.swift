@@ -76,7 +76,7 @@ struct EventKitExportView: View {
         }
         .task { await requestAccess() }
 #if os(macOS)
-        .frame(minWidth: 420, minHeight: 300)
+        .frame(minWidth: SheetSize.width, minHeight: 300)
 #endif
     }
 

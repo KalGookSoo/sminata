@@ -57,7 +57,7 @@ struct WorkoutResultView: View {
         }
         .interactiveDismissDisabled(hasInput)
 #if os(macOS)
-        .frame(minWidth: 420, minHeight: 360)
+        .frame(minWidth: SheetSize.width, minHeight: 360)
 #endif
     }
 

@@ -65,7 +65,7 @@ struct OneRepMaxEditorView: View {
         }
         .interactiveDismissDisabled(draft != original)
 #if os(macOS)
-        .frame(minWidth: 420, minHeight: 240)
+        .frame(minWidth: SheetSize.width, minHeight: 240)
 #endif
     }
 

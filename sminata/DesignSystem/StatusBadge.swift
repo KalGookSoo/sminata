@@ -72,15 +72,9 @@ extension WorkoutProgress {
         [.failure, .missed, .planned, .completed, .success].filter(progresses.contains)
     }
 
-    /// 수행한 일정은 채운 모양, 아직 수행하지 않은 일정은 빈 모양이다.
+    /// 배지와 같은 기호를 원 안에 넣는다. 수행한 일정은 채운 원, 아직 수행하지 않은 일정은 빈 원이다.
     var markImage: String {
-        switch self {
-        case .planned: "circle"
-        case .missed: "circle.dashed"
-        case .completed: "circle.fill"
-        case .success: "checkmark.circle.fill"
-        case .failure: "xmark.circle.fill"
-        }
+        "\(systemImage).circle\(isPending ? "" : ".fill")"
     }
 }
 

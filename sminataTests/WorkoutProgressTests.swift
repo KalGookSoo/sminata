@@ -2,6 +2,9 @@
 
 import Foundation
 import Testing
+#if canImport(UIKit)
+import UIKit
+#endif
 @testable import sminata
 
 @MainActor
@@ -37,6 +40,17 @@ struct WorkoutProgressTests {
         #expect(WorkoutProgress.calendarStates(of: [.success, .completed, .missed, .failure, .success]) == [.failure, .missed, .completed, .success])
         #expect(Set(WorkoutProgress.calendarStates(of: WorkoutProgress.allCases)) == Set(WorkoutProgress.allCases))
     }
+
+#if canImport(UIKit)
+    @Test func 캘린더_표시는_배지와_같은_기호의_원이다() {
+        for progress in WorkoutProgress.allCases {
+            #expect(UIImage(systemName: progress.systemImage) != nil)
+            #expect(UIImage(systemName: progress.markImage) != nil, "\(progress.markImage)")
+        }
+        #expect(WorkoutProgress.planned.markImage == "calendar.circle")
+        #expect(WorkoutProgress.success.markImage == "checkmark.circle.fill")
+    }
+#endif
 
     @Test func 예정일_아침과_다음_날_아침에_알린다() {
         let logs = [

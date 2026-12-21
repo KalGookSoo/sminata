@@ -6,6 +6,7 @@ import SwiftUI
 struct WorkoutCalendarView: View {
     @Environment(\.calendar) private var calendar
     @Environment(\.today) private var today
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     let logs: [WorkoutLog]
     let records: [OneRepMax]
@@ -52,7 +53,7 @@ struct WorkoutCalendarView: View {
             if isCollapsible {
                 let title = isCollapsed ? "한 달 보기" : "한 주 보기"
                 Button {
-                    withAnimation { isCollapsed.toggle() }
+                    withAnimation(animation) { isCollapsed.toggle() }
                 } label: {
                     Label(title, systemImage: isCollapsed ? "chevron.compact.down" : "chevron.compact.up").touchTarget()
                 }
@@ -77,7 +78,7 @@ struct WorkoutCalendarView: View {
                 .fixedSize()
             Spacer()
             Button {
-                withAnimation { day = today }
+                withAnimation(animation) { day = today }
             } label: {
                 Text("오늘").touchTarget()
             }
@@ -97,6 +98,11 @@ struct WorkoutCalendarView: View {
         .help(title)
     }
 
+    /// 동작 줄이기를 켜면 달을 넘기거나 접을 때 움직이지 않고 바로 바꾼다.
+    private var animation: Animation? {
+        reduceMotion ? nil : .default
+    }
+
     private var weeks: [[Date]] {
         isCollapsed
             ? [CalendarGrid.week(containing: day, calendar: calendar)]
@@ -104,7 +110,7 @@ struct WorkoutCalendarView: View {
     }
 
     private func move(by value: Int) {
-        withAnimation {
+        withAnimation(animation) {
             day = calendar.date(byAdding: isCollapsed ? .weekOfYear : .month, value: value, to: day) ?? day
         }
     }
@@ -114,7 +120,7 @@ struct WorkoutCalendarView: View {
         if abs(distance.width) > abs(distance.height) {
             move(by: distance.width < 0 ? 1 : -1)
         } else if isCollapsible {
-            withAnimation { isCollapsed = distance.height < 0 }
+            withAnimation(animation) { isCollapsed = distance.height < 0 }
         }
     }
 }
@@ -141,8 +147,7 @@ private struct CalendarDayButton: View {
                     .font(.callout)
                     .monospacedDigit()
                     .fontWeight(isSelected ? .semibold : .regular)
-                    // 강조색은 다크 모드에서 밝아지므로 글자를 흰색으로 고정하지 않고 배경색을 쓴다.
-                    .foregroundStyle(isSelected ? AnyShapeStyle(.background) : AnyShapeStyle(isDimmed ? .secondary : .primary))
+                    .foregroundStyle(isSelected ? AnyShapeStyle(.onAccent) : AnyShapeStyle(isDimmed ? .secondary : .primary))
                     .padding(Spacing.medium)
                     .background(.tint.opacity(isSelected ? 1 : 0), in: Circle())
                     .overlay {
@@ -150,7 +155,7 @@ private struct CalendarDayButton: View {
                             // 고른 날이 오늘이면 채운 원 안쪽에 테두리를 그린다.
                             Circle()
                                 .inset(by: isSelected ? Spacing.small / 2 : 0)
-                                .strokeBorder(isSelected ? AnyShapeStyle(.background) : AnyShapeStyle(.tint))
+                                .strokeBorder(isSelected ? AnyShapeStyle(.onAccent) : AnyShapeStyle(.tint))
                         }
                     }
                 marks
@@ -185,7 +190,7 @@ private struct CalendarDayButton: View {
 
     private var accessibilityLabel: String {
         let counts = states.map { state in "\(state.title) \(progresses.count { $0 == state })개" }
-        return ([date.formatted(.dateTime.month().day().weekday(.wide))] + counts + (hasRecord ? ["1RM 달성"] : []))
+        return ([date.formatted(.dateTime.month().day().weekday(.wide))] + (date == today ? ["오늘"] : []) + counts + (hasRecord ? ["1RM 달성"] : []))
             .joined(separator: ", ")
     }
 }

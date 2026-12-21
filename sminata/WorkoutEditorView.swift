@@ -108,7 +108,7 @@ struct WorkoutEditorView: View {
         }
         .interactiveDismissDisabled(draft != original)
 #if os(macOS)
-        .frame(minWidth: 420, minHeight: 520)
+        .frame(minWidth: SheetSize.width, minHeight: SheetSize.height)
 #endif
     }
 

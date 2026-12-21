@@ -62,7 +62,7 @@ private struct ShortcutsWidgetView: View {
             .foregroundStyle(Color(.accent))
             .padding(.horizontal, Spacing.medium)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-            .background(.fill.tertiary, in: RoundedRectangle(cornerRadius: Spacing.medium))
+            .background(.fill.tertiary, in: RoundedRectangle(cornerRadius: Radius.medium))
         }
     }
 }

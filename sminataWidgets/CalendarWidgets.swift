@@ -215,7 +215,7 @@ private struct MonthWidgetView: View {
             }
             .background {
                 if isToday {
-                    RoundedRectangle(cornerRadius: Spacing.small).fill(.fill)
+                    RoundedRectangle(cornerRadius: Radius.small).fill(.fill)
                 }
             }
             .overlay(alignment: .topTrailing) {

@@ -100,7 +100,7 @@ struct ProgramLibraryView: View {
             }
         }
 #if os(macOS)
-        .frame(minWidth: 420, minHeight: 520)
+        .frame(minWidth: SheetSize.width, minHeight: SheetSize.height)
 #endif
     }
 
@@ -148,11 +148,8 @@ struct ProgramLibraryView: View {
 
     private func chip(_ text: String) -> some View {
         Text(text)
-            .font(.caption.weight(.medium))
             .monospacedDigit()
-            .padding(.horizontal, Spacing.medium)
-            .padding(.vertical, Spacing.small)
-            .background(.fill.tertiary, in: Capsule())
+            .chipStyle()
     }
 
     private func load() async {

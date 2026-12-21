@@ -6,7 +6,7 @@ private struct CardStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(Spacing.large)
-            .background(.fill.tertiary, in: RoundedRectangle(cornerRadius: 12))
+            .background(.fill.tertiary, in: RoundedRectangle(cornerRadius: Radius.large))
     }
 }
 

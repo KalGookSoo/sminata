@@ -40,7 +40,7 @@ private struct SwipeBack: ViewModifier {
         let isReady = progress >= 1
         return Image(systemName: "chevron.backward")
             .font(.title2.weight(.semibold))
-            .foregroundStyle(isReady ? AnyShapeStyle(.background) : AnyShapeStyle(.primary))
+            .foregroundStyle(isReady ? AnyShapeStyle(.onAccent) : AnyShapeStyle(.primary))
             .frame(width: Self.indicatorSize, height: Self.indicatorSize)
             .background(isReady ? AnyShapeStyle(.tint) : AnyShapeStyle(.regularMaterial), in: Circle())
             .scaleEffect(isReady && !reduceMotion ? 1.15 : 1)

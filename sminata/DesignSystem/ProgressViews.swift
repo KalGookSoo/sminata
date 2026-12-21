@@ -31,7 +31,7 @@ struct ConsistencyHeatmap: View {
     static let levels = 0...3
 
     static func cell(doneCount: Int) -> some View {
-        RoundedRectangle(cornerRadius: Spacing.small / 2)
+        RoundedRectangle(cornerRadius: Radius.small / 2)
             .fill(.primary.opacity([0.1, 0.4, 0.7, 1][min(doneCount, levels.upperBound)]))
     }
 

@@ -33,7 +33,7 @@ struct sminataApp: App {
             NavigationStack {
                 SettingsView()
             }
-            .frame(width: 420)
+            .frame(width: SheetSize.width)
         }
         .modelContainer(.shared)
 #endif

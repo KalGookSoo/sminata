@@ -45,7 +45,7 @@ struct PRCardView: View {
             .alert("카드를 만들지 못했습니다", isPresented: $isFailed) {}
         }
 #if os(macOS)
-        .frame(width: 420, height: 720)
+        .frame(width: SheetSize.width, height: 720)
 #endif
     }
 }
