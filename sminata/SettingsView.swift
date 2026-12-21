@@ -153,7 +153,7 @@ private struct CSVCopyButton: View {
 }
 
 /// iPhone, iPad와 Mac의 시스템 클립보드.
-private enum Clipboard {
+enum Clipboard {
     /// 파일 앱이나 Finder에서 복사한 CSV 파일처럼 문자열로 바로 읽히지 않는 내용도 텍스트로 읽는다.
     private static let textTypes: [UTType] = [.commaSeparatedText, .tabSeparatedText, .utf8PlainText, .plainText]
 
