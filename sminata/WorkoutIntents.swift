@@ -21,7 +21,7 @@ enum WorkoutIntentError: Error, CustomLocalizedStringResourceConvertible {
 }
 
 extension ModelContext {
-    /// 앱 화면 없이 일정의 성공 여부를 저장하고 알림과 위젯을 갱신한다. 이미 삭제된 일정이면 위젯만 갱신한다.
+    /// 앱 화면 없이 일정의 성공 여부를 저장하고 위젯을 갱신한다. 이미 삭제된 일정이면 위젯만 갱신한다.
     func record(_ id: UUID, isSuccess: Bool) async throws {
         if let log = try fetch(FetchDescriptor<WorkoutLog>(predicate: #Predicate { $0.id == id })).first {
             log.status = isSuccess ? .success : .failure
@@ -31,7 +31,6 @@ extension ModelContext {
                 rollback()
                 throw error
             }
-            try await WorkoutReminder.refresh(in: self)
         }
         try WidgetSnapshot.refresh(in: self)
     }
@@ -89,7 +88,6 @@ struct AddWorkoutIntent: AppIntent {
             context.rollback()
             throw error
         }
-        try await WorkoutReminder.refresh(in: context)
         try WidgetSnapshot.refresh(in: context)
         return .result(dialog: "\(log.date.formatted(.dateTime.month().day())) 일정에 \(exercise)을(를) 추가했습니다.")
     }

@@ -84,7 +84,6 @@ struct ContentView: View {
             }
             .onChange(of: selectedDay) { selectedLog = nil }
             .removesDuplicates()
-            .schedulesWorkoutReminders()
             .updatesWidgets()
             .environment(\.today, today)
             .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: DispatchQueue.main)) { _ in

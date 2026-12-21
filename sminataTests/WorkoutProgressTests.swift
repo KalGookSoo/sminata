@@ -16,10 +16,6 @@ struct WorkoutProgressTests {
         calendar.date(byAdding: .day, value: offset, to: today)!
     }
 
-    private func time(_ offset: Int, _ hour: Int) -> Date {
-        calendar.date(bySettingHour: hour, minute: 0, second: 0, of: day(offset))!
-    }
-
     @Test func 결과와_운동일로_상태를_판단한다() {
         #expect(WorkoutLog(date: today, exercise: "스쿼트").progress(on: today) == .planned)
         #expect(WorkoutLog(date: day(1), exercise: "스쿼트", plan: "계획").progress(on: today) == .planned)
@@ -51,22 +47,4 @@ struct WorkoutProgressTests {
         #expect(WorkoutProgress.success.markImage == "checkmark.circle.fill")
     }
 #endif
-
-    @Test func 예정일_아침과_다음_날_아침에_알린다() {
-        let logs = [
-            WorkoutLog(date: day(1), exercise: "스쿼트"),
-            WorkoutLog(date: day(1), exercise: "벤치프레스"),
-            WorkoutLog(date: day(1), exercise: "풀업", status: .success),
-            WorkoutLog(date: day(2), exercise: "데드리프트", result: "완료"),
-        ]
-        let reminders = WorkoutReminder.upcoming(for: logs, now: time(0, 12))
-        #expect(reminders.map(\.date) == [time(1, 8), time(2, 9)])
-        #expect(reminders.map(\.body) == ["스쿼트 외 1개", "스쿼트 외 1개"])
-    }
-
-    @Test func 지난_시각의_알림은_만들지_않는다() {
-        let logs = [WorkoutLog(date: day(-1), exercise: "어제"), WorkoutLog(date: today, exercise: "오늘")]
-        #expect(WorkoutReminder.upcoming(for: logs, now: time(0, 8)).map(\.date) == [time(0, 9), time(1, 9)])
-        #expect(WorkoutReminder.upcoming(for: logs, now: time(0, 10)).map(\.date) == [time(1, 9)])
-    }
 }

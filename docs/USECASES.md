@@ -18,7 +18,6 @@
 | UC-12 | 운동계획 보내기 | [#11](https://github.com/KalGookSoo/sminata/issues/11), [#27](https://github.com/KalGookSoo/sminata/issues/27), [#40](https://github.com/KalGookSoo/sminata/issues/40) |
 | UC-13 | 받은 운동계획 추가 | [#11](https://github.com/KalGookSoo/sminata/issues/11), [#27](https://github.com/KalGookSoo/sminata/issues/27), [#40](https://github.com/KalGookSoo/sminata/issues/40) |
 | UC-14 | 미수행 일정 정리 | [#13](https://github.com/KalGookSoo/sminata/issues/13) |
-| UC-15 | 일정 알림 받기 | [#13](https://github.com/KalGookSoo/sminata/issues/13) |
 | UC-16 | 캘린더로 일정 보기 | [#14](https://github.com/KalGookSoo/sminata/issues/14) |
 | UC-17 | 위젯으로 일정과 1RM 보기 | [#17](https://github.com/KalGookSoo/sminata/issues/17), [#18](https://github.com/KalGookSoo/sminata/issues/18), [#19](https://github.com/KalGookSoo/sminata/issues/19) |
 | UC-18 | PR 카드 공유 | [#21](https://github.com/KalGookSoo/sminata/issues/21), [#22](https://github.com/KalGookSoo/sminata/issues/22), [#24](https://github.com/KalGookSoo/sminata/issues/24) |
@@ -196,16 +195,6 @@
   3. 앱이 운동일을 오늘로 바꾼다. 일정은 다시 예정으로 표시된다.
 - **대안 흐름**
   - 2a. 이미 수행했으면 결과를 입력한다(UC-03).
-
-## UC-15 일정 알림 받기
-
-- **사전 조건:** 없음
-- **기본 흐름**
-  1. 사용자가 설정에서 일정 알림을 켠다.
-  2. 앱이 처음이면 알림 권한을 요청한다.
-  3. 앱이 예정일 아침에 알리고, 결과가 없으면 다음 날 아침에 한 번 더 알린다.
-- **대안 흐름**
-  - 2a. 권한을 거부하면 앱이 허용하는 방법을 안내하고 알림을 켜지 않는다.
 
 ## UC-16 캘린더로 일정 보기
 
