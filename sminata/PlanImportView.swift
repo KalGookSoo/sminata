@@ -25,6 +25,7 @@ struct PlanImportView: View {
                 }
                 if let link {
                     ShareLink("링크로 보내기", item: link)
+                        .rowButtonStyle()
                 }
                 Section {
                     DatePicker("시작일", selection: $planImport.startDate, displayedComponents: .date)

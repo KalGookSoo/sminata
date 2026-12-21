@@ -11,6 +11,7 @@
 | 위쪽 탭, 화면 너비, Mac 시트 크기, 터치 영역 | [ScreenLayout.swift](../sminata/DesignSystem/ScreenLayout.swift) |
 | 카드 | [CardStyle.swift](../sminata/DesignSystem/CardStyle.swift) |
 | 칩, 강조색 위 글자색 | [Chip.swift](../sminata/DesignSystem/Chip.swift) |
+| 폼과 목록 줄의 버튼 | [RowButton.swift](../sminata/DesignSystem/RowButton.swift) |
 | 상태 배지, 상태 기호 | [StatusBadge.swift](../sminata/DesignSystem/StatusBadge.swift) |
 | PR 카드 이미지 | [PRCardStyle.swift](../sminata/DesignSystem/PRCardStyle.swift) |
 
@@ -52,6 +53,7 @@
 - 목록은 `List`, 입력 화면은 `Form`을 쓴다. 카드는 목록이 아닌 화면에서 내용을 묶을 때만 쓴다.
 - 모서리는 `Radius`의 값만 쓴다. 간격 값을 모서리에 빌려 쓰지 않는다.
 - Mac의 시트와 설정 창은 `SheetSize`의 너비를 쓴다.
+- 폼과 목록의 줄에 놓인 버튼, 링크, 공유 링크는 `rowButtonStyle()`을 붙여 Mac에서도 줄 전체를 누르는 강조색 행으로 보이게 한다. 회색 버튼을 줄 안에 띄우지 않는다.
 - 누를 수 있는 것은 44×44pt 이상이어야 한다. 작은 아이콘 버튼은 라벨에 `touchTarget()`을 붙인다.
 
 ## 동작

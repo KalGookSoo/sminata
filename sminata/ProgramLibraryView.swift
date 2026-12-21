@@ -40,6 +40,7 @@ struct ProgramLibraryView: View {
                     if searchText.isEmpty {
                         Section {
                             Link("프로그램 제안하기", destination: .website.appending(path: "support"))
+                                .rowButtonStyle()
                         } footer: {
                             Text("직접 만든 프로그램을 보내는 방법을 웹 페이지에서 안내합니다.")
                         }

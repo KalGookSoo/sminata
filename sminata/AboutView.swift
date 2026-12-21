@@ -31,6 +31,7 @@ struct AboutView: View {
                     Label("소스 코드", systemImage: "chevron.left.forwardslash.chevron.right")
                 }
             }
+            .rowButtonStyle()
         }
         .formStyle(.grouped)
         .readableWidth()

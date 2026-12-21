@@ -40,6 +40,7 @@ struct SettingsView: View {
                 운동일시는 2026. 1. 5 형식으로, 성공여부는 성공, 실패 또는 빈칸으로 적습니다.
                 """)
             }
+            .rowButtonStyle()
             Section {
                 CSVExportButton(title: "일정 CSV 내보내기", file: CSVFile(logs: logs))
                     .disabled(logs.isEmpty)
@@ -52,6 +53,7 @@ struct SettingsView: View {
             } footer: {
                 Text("저장된 내용 전체를 가져오기와 같은 형식의 파일로 만들거나 클립보드에 복사합니다.")
             }
+            .rowButtonStyle()
             Section {
                 Toggle("일정 알림", isOn: Binding { isReminderEnabled } set: { setReminder($0) })
             } footer: {
