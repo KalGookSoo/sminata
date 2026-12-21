@@ -96,7 +96,9 @@ struct SettingsView: View {
 
     private func importClipboard() {
         guard let text = Clipboard.text, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            importError = "클립보드에 텍스트가 없습니다. 머리글을 포함해 CSV 텍스트나 스프레드시트의 셀을 복사한 뒤 다시 시도하세요."
+            importError = Clipboard.hasText
+                ? "클립보드를 읽지 못했습니다. 붙여넣기를 허용하지 않았다면 다시 눌러 허용하세요."
+                : "클립보드에 텍스트가 없습니다. 머리글을 포함해 CSV 텍스트나 스프레드시트의 셀을 복사한 뒤 다시 시도하세요."
             return
         }
         do {
@@ -176,12 +178,32 @@ private struct CSVCopyButton: View {
 
 /// iPhone, iPad와 Mac의 시스템 클립보드.
 private enum Clipboard {
+    /// 파일 앱이나 Finder에서 복사한 CSV 파일처럼 문자열로 바로 읽히지 않는 내용도 텍스트로 읽는다.
+    private static let textTypes: [UTType] = [.commaSeparatedText, .tabSeparatedText, .utf8PlainText, .plainText]
+
     @MainActor static var text: String? {
         get {
 #if os(macOS)
-            NSPasteboard.general.string(forType: .string)
+            let board = NSPasteboard.general
+            if let text = board.string(forType: .string) { return text }
+            for type in textTypes {
+                if let data = board.data(forType: NSPasteboard.PasteboardType(type.identifier)),
+                   let text = String(data: data, encoding: .utf8) {
+                    return text
+                }
+            }
+            let urls = board.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL]
+            return urls?.first.flatMap { try? String(contentsOf: $0, encoding: .utf8) }
 #else
-            UIPasteboard.general.string
+            let board = UIPasteboard.general
+            if let text = board.string { return text }
+            for type in textTypes {
+                if let data = board.data(forPasteboardType: type.identifier),
+                   let text = String(data: data, encoding: .utf8) {
+                    return text
+                }
+            }
+            return nil
 #endif
         }
         set {
@@ -192,6 +214,15 @@ private enum Clipboard {
             UIPasteboard.general.string = newValue
 #endif
         }
+    }
+
+    /// 붙여넣기 허용을 묻지 않고 텍스트가 있는지만 확인한다. iPhone과 iPad에서 허용하지 않았을 때를 가려낸다.
+    @MainActor static var hasText: Bool {
+#if os(macOS)
+        false
+#else
+        UIPasteboard.general.hasStrings
+#endif
     }
 }
 
