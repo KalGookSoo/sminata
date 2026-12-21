@@ -15,6 +15,7 @@ struct sminataApp: App {
         })
 #if os(macOS)
         AppCommands.refreshMenusBeforeShortcuts()
+        NSScroller.alwaysUseOverlayStyle()
 #endif
     }
 
