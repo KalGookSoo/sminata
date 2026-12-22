@@ -67,6 +67,7 @@ struct WorkoutEditorView: View {
                 }
                 Section("계획") {
                     NoteEditor(title: "계획", text: $draft.plan, prompt: "예: 1분마다 1회씩 10분, 자세 유지에 집중")
+                    LinkEditor(links: $draft.planLinks)
                 }
                 Section("결과") {
                     Picker("성공 여부", selection: $draft.status) {
@@ -77,6 +78,7 @@ struct WorkoutEditorView: View {
                     .pickerStyle(.segmented)
                     .labelsHidden()
                     NoteEditor(title: "결과", text: $draft.result, prompt: "예: 6라운드부터 호흡이 무너져 실패")
+                    LinkEditor(links: $draft.resultLinks)
                 }
             }
             .formStyle(.grouped)

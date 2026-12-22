@@ -18,6 +18,9 @@ final class WorkoutLog {
     var method: String = ""
     var plan: String = ""
     var result: String = ""
+    /// 계획과 결과에 붙인 링크. 형식은 `WorkoutLink`를 따른다.
+    var planLinks: String = ""
+    var resultLinks: String = ""
     private(set) var statusRawValue: String = WorkoutStatus.planned.rawValue
     var sheetID: String?
     var shareID: String?
@@ -62,6 +65,8 @@ final class WorkoutLog {
         method: String = "",
         plan: String = "",
         result: String = "",
+        planLinks: String = "",
+        resultLinks: String = "",
         status: WorkoutStatus = .planned,
         sheetID: String? = nil,
         shareID: String? = nil,
@@ -76,6 +81,8 @@ final class WorkoutLog {
         self.method = method
         self.plan = plan
         self.result = result
+        self.planLinks = planLinks
+        self.resultLinks = resultLinks
         self.statusRawValue = status.rawValue
         self.sheetID = sheetID
         self.shareID = shareID

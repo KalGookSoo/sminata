@@ -25,7 +25,10 @@ struct WorkoutDetailView: View {
             VStack(alignment: .leading, spacing: Spacing.large) {
                 header(progress)
                 volume
-                WorkoutTimeline(plan: log.plan, result: log.result, progress: progress) {
+                WorkoutTimeline(
+                    plan: log.plan, result: log.result, planLinks: log.planLinks, resultLinks: log.resultLinks,
+                    progress: progress
+                ) {
                     isEnteringResult = true
                 } moveToToday: {
                     update { $0.date = today }
@@ -230,25 +233,29 @@ private struct PreviousPerformanceRow: View {
 private struct WorkoutTimeline: View {
     let plan: String
     let result: String
+    let planLinks: String
+    let resultLinks: String
     let progress: WorkoutProgress
     let enterResult: () -> Void
     let moveToToday: () -> Void
 
     var body: some View {
-        if !plan.isEmpty || !result.isEmpty || progress.isPending {
+        let hasPlan = !plan.isEmpty || !planLinks.isEmpty
+        let hasResult = !result.isEmpty || !resultLinks.isEmpty
+        if hasPlan || hasResult || progress.isPending {
             VStack(alignment: .leading, spacing: 0) {
-                if !plan.isEmpty {
+                if hasPlan {
                     step("계획", isConnected: true) {
                         node { Text(verbatim: "1") }
                             .foregroundStyle(.background)
                             .background(.primary, in: Circle())
                     } content: {
-                        bubble(plan, .fill.tertiary)
+                        note(plan, links: planLinks, .fill.tertiary)
                     }
                 }
                 if progress.isPending {
                     step("결과", isConnected: false) {
-                        node { Text(verbatim: plan.isEmpty ? "1" : "2") }
+                        node { Text(verbatim: hasPlan ? "2" : "1") }
                             .foregroundStyle(.secondary)
                             .overlay { Circle().strokeBorder(.secondary, style: .pending) }
                     } content: {
@@ -260,8 +267,8 @@ private struct WorkoutTimeline: View {
                             .foregroundStyle(.background)
                             .background(progress.color, in: Circle())
                     } content: {
-                        if !result.isEmpty {
-                            bubble(result, progress.color.quinary)
+                        if hasResult {
+                            note(result, links: resultLinks, progress.color.quinary)
                         }
                     }
                 }
@@ -314,17 +321,19 @@ private struct WorkoutTimeline: View {
             .padding(Spacing.medium)
     }
 
-    /// 글에 적은 주소는 누를 수 있게 하고, 주소마다 카드를 하나씩 아래에 붙인다.
-    private func bubble(_ text: String, _ background: some ShapeStyle) -> some View {
+    /// 글에 적은 주소는 누를 수 있게 하고, 붙인 링크와 글에 적은 주소마다 카드를 하나씩 아래에 붙인다.
+    private func note(_ text: String, links: String, _ background: some ShapeStyle) -> some View {
         VStack(spacing: Spacing.medium) {
-            Text(text.linkingWebAddresses)
-                .font(.body)
-                .textSelection(.enabled)
-                .padding(.horizontal, Spacing.large)
-                .padding(.vertical, Spacing.medium)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(background, in: RoundedRectangle(cornerRadius: Radius.medium))
-            ForEach(text.uniqueWebURLs, id: \.self) { LinkCard(url: $0) }
+            if !text.isEmpty {
+                Text(text.linkingWebAddresses)
+                    .font(.body)
+                    .textSelection(.enabled)
+                    .padding(.horizontal, Spacing.large)
+                    .padding(.vertical, Spacing.medium)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(background, in: RoundedRectangle(cornerRadius: Radius.medium))
+            }
+            ForEach(WorkoutLink.cards(links: links, note: text), id: \.url) { LinkCard(title: $0.title, url: $0.url) }
         }
     }
 

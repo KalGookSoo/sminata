@@ -13,7 +13,7 @@ extension ModelContext {
                 ? nil
                 : [
                     log.sheetID, log.shareID, "\(log.storedDay)", log.exercise, log.load, log.reps, log.sets,
-                    log.method, log.plan, log.result, log.statusRawValue,
+                    log.method, log.plan, log.result, log.planLinks, log.resultLinks, log.statusRawValue,
                 ]
         }
         let records = Self.duplicates(in: try fetch(FetchDescriptor<OneRepMax>()), id: \.id) { record in

@@ -44,13 +44,15 @@ private final class LinkPreview {
     }
 }
 
-/// 글에 적은 주소를 여는 카드. 제목과 썸네일을 받기 전이나 받지 못했을 때는 호스트만 보여 준다.
+/// 주소를 여는 카드. 직접 적은 제목이 있으면 받은 제목 대신 보여 준다. 제목과 썸네일을 받기 전이나 받지 못했을 때는 호스트만 보여 준다.
 struct LinkCard: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    let title: String
     let url: URL
     @State private var preview: LinkPreview?
 
-    init(url: URL) {
+    init(title: String, url: URL) {
+        self.title = title
         self.url = url
         _preview = State(initialValue: LinkPreview.cached(for: url))
     }
@@ -64,7 +66,7 @@ struct LinkCard: View {
             layout {
                 thumbnail
                 VStack(alignment: .leading, spacing: Spacing.small) {
-                    if let title = preview?.title {
+                    if let title = title.isEmpty ? preview?.title : title {
                         Text(title)
                             .font(.subheadline)
                             .foregroundStyle(.primary)

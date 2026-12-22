@@ -8,7 +8,7 @@ extension WorkoutLog {
         case .success: .success
         case .failure: .failure
         case .planned:
-            if !result.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            if !result.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !resultLinks.isEmpty {
                 .completed
             } else if storedDay < today.storedDay() {
                 .missed
