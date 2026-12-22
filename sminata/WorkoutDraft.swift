@@ -12,13 +12,10 @@ struct WorkoutDraft: Equatable {
     var method = ""
     var plan = ""
     var result = ""
-    var planLinks: [WorkoutLink] = []
-    var resultLinks: [WorkoutLink] = []
     var status = WorkoutStatus.planned
 
     var canSave: Bool {
         !exercise.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            && WorkoutLink.canSave(planLinks) && WorkoutLink.canSave(resultLinks)
     }
 
     init() {}
@@ -32,8 +29,6 @@ struct WorkoutDraft: Equatable {
         method = log.method
         plan = log.plan
         result = log.result
-        planLinks = WorkoutLink.links(in: log.planLinks)
-        resultLinks = WorkoutLink.links(in: log.resultLinks)
         status = log.status
     }
 
@@ -45,7 +40,6 @@ struct WorkoutDraft: Equatable {
         sets = log.sets
         method = log.method
         plan = log.plan
-        planLinks = WorkoutLink.links(in: log.planLinks)
     }
 
     func apply(to log: WorkoutLog) {
@@ -57,8 +51,6 @@ struct WorkoutDraft: Equatable {
         log.method = method
         log.plan = plan
         log.result = result
-        log.planLinks = WorkoutLink.text(of: planLinks)
-        log.resultLinks = WorkoutLink.text(of: resultLinks)
         log.status = status
     }
 }

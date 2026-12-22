@@ -20,10 +20,8 @@ extension WorkoutLog {
         [
             method.isEmpty ? "" : "운동 방식: \(method)",
             "상태: \(progress().title)",
-            plan.isEmpty ? "" : "계획: \(plan)",
-            planLinks.isEmpty ? "" : "계획 링크: \(planLinks)",
-            result.isEmpty ? "" : "결과: \(result)",
-            resultLinks.isEmpty ? "" : "결과 링크: \(resultLinks)",
+            plan.isEmpty ? "" : "계획: \(plan.spellingOutCards)",
+            result.isEmpty ? "" : "결과: \(result.spellingOutCards)",
         ]
         .filter { !$0.isEmpty }
         .joined(separator: "\n")

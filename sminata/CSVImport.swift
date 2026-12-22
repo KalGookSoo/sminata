@@ -18,21 +18,13 @@ struct CSVImport: Identifiable {
 
         var header: [String] {
             switch self {
-            case .workouts: ["식별자", "운동일시", "운동종목", "부하", "반복수", "라운드수", "성공여부", "프로그램설명", "결과", "계획", "계획링크", "결과링크"]
+            case .workouts: ["식별자", "운동일시", "운동종목", "부하", "반복수", "라운드수", "성공여부", "프로그램설명", "결과", "계획"]
             case .oneRepMax: ["식별자", "운동종목", "부하", "운동일시"]
             }
         }
 
         /// 직접 적는 파일의 머리글. 식별자는 앱이 만든다.
         var templateHeader: [String] { header.filter { $0 != "식별자" } }
-
-        /// 식별자 칸은 앱에서 내보낸 파일에만 있고, 링크 칸은 예전 버전에서 내보낸 파일에 없다.
-        func matches(_ columns: [String]) -> Bool {
-            let missing = Set(header).subtracting(columns)
-            return Set(columns).count == columns.count
-                && missing.isSubset(of: ["식별자", "계획링크", "결과링크"])
-                && columns.count == header.count - missing.count
-        }
     }
 
     enum FileError: LocalizedError {
@@ -86,7 +78,10 @@ struct CSVImport: Identifiable {
         }
 
         let header = (rows.first ?? []).map(\.trimmed)
-        guard let kind = Kind.allCases.first(where: { $0.matches(header) }) else {
+        // 식별자 칸은 앱에서 내보낸 파일에만 있다.
+        guard let kind = Kind.allCases.first(where: {
+            [$0.header.sorted(), $0.templateHeader.sorted()].contains(header.sorted())
+        }) else {
             throw FileError.unknownHeader
         }
         self.kind = kind
@@ -167,8 +162,6 @@ struct CSVImport: Identifiable {
         draft.method = cells["프로그램설명"]!
         draft.result = cells["결과"]!
         draft.plan = cells["계획"]!
-        draft.planLinks = try links(cells["계획링크"] ?? "")
-        draft.resultLinks = try links(cells["결과링크"] ?? "")
         let status = cells["성공여부"]!.trimmed
         switch status {
         // 건너뜀은 예전 버전에서 내보낸 파일에만 있다.
@@ -179,14 +172,6 @@ struct CSVImport: Identifiable {
         }
         guard draft.canSave else { throw RowError(reason: "운동종목이 없습니다.") }
         return draft
-    }
-
-    private static func links(_ text: String) throws -> [WorkoutLink] {
-        let links = WorkoutLink.links(in: text)
-        if let link = links.first(where: { $0.url == nil }) {
-            throw RowError(reason: "링크 주소 ‘\(link.address)’을(를) 읽을 수 없습니다.")
-        }
-        return links
     }
 
     private static func oneRepMax(_ cells: [String: String]) throws -> OneRepMaxDraft {

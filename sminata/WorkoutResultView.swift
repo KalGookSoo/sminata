@@ -12,7 +12,6 @@ struct WorkoutResultView: View {
 
     @State private var status = WorkoutStatus.planned
     @State private var result = ""
-    @State private var links: [WorkoutLink] = []
     @State private var isSaveFailed = false
 
     var body: some View {
@@ -22,18 +21,8 @@ struct WorkoutResultView: View {
                     Text(log.exercise).font(.headline)
                     WorkoutSummary(load: log.load, reps: log.reps, sets: log.sets, method: log.method)
                 }
-                if !log.plan.isEmpty || !log.planLinks.isEmpty {
-                    Section("계획") {
-                        if !log.plan.isEmpty {
-                            Text(log.plan.linkingWebAddresses)
-                        }
-                        ForEach(WorkoutLink.links(in: log.planLinks)) { link in
-                            if let url = link.url {
-                                Link(link.title.isEmpty ? link.address : link.title, destination: url)
-                                    .rowButtonStyle()
-                            }
-                        }
-                    }
+                if !log.plan.isEmpty {
+                    Section("계획") { Text(log.plan.linkingCards) }
                 }
                 Section("결과") {
                     Picker("성공 여부", selection: $status) {
@@ -44,7 +33,6 @@ struct WorkoutResultView: View {
                     .pickerStyle(.segmented)
                     .labelsHidden()
                     NoteEditor(title: "결과", text: $result, prompt: "예: 6라운드부터 호흡이 무너져 실패")
-                    LinkEditor(links: $links)
                 }
             }
             .formStyle(.grouped)
@@ -62,7 +50,7 @@ struct WorkoutResultView: View {
                         // 여러 줄을 적는 칸에서는 Return이 줄을 바꾸므로 ⌘를 함께 누른다.
                         .keyboardShortcut(.return, modifiers: .command)
 #endif
-                        .disabled(!hasInput || !WorkoutLink.canSave(links))
+                        .disabled(!hasInput)
                 }
             }
             .alert("저장하지 못했습니다", isPresented: $isSaveFailed) {}
@@ -75,13 +63,11 @@ struct WorkoutResultView: View {
 
     private var hasInput: Bool {
         status != .planned || !result.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            || !links.allSatisfy(\.isEmpty)
     }
 
     private func save() {
         log.status = status
         log.result = result
-        log.resultLinks = WorkoutLink.text(of: links)
         do {
             try modelContext.save()
             dismiss()

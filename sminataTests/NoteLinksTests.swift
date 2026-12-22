@@ -16,9 +16,10 @@ struct NoteLinksTests {
         #expect(text.webLinks.first?.url == URL(string: "https://youtu.be/abc123?t=10"))
     }
 
-    @Test func 여러_주소를_순서대로_찾는다() {
+    @Test func 여러_주소는_순서대로_찾고_카드에는_한_번만_쓴다() {
         let text = "https://a.com/1\nhttp://b.com/2\nhttps://a.com/1"
         #expect(addresses(in: text) == ["https://a.com/1", "http://b.com/2", "https://a.com/1"])
+        #expect(text.uniqueWebURLs.map(\.absoluteString) == ["https://a.com/1", "http://b.com/2"])
     }
 
     @Test(arguments: [
@@ -27,7 +28,7 @@ struct NoteLinksTests {
     ])
     func 주소_뒤의_조사와_문장부호는_뺀다(text: String) {
         #expect(addresses(in: text) == ["https://youtu.be/abc123"])
-        #expect(text.webLinks.map(\.url.absoluteString) == ["https://youtu.be/abc123"])
+        #expect(text.uniqueWebURLs.map(\.absoluteString) == ["https://youtu.be/abc123"])
     }
 
     @Test func 기호로_끝나는_주소와_도메인_뒤의_조사도_뺀다() {

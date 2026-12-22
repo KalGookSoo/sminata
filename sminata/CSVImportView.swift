@@ -134,9 +134,7 @@ private struct WorkoutDraftRow: View {
             }
             WorkoutSummary(load: draft.load, reps: draft.reps, sets: draft.sets, method: draft.method)
             note("계획", draft.plan)
-            note("계획 링크", WorkoutLink.text(of: draft.planLinks))
             note("결과", draft.result)
-            note("결과 링크", WorkoutLink.text(of: draft.resultLinks))
         }
     }
 
@@ -146,7 +144,7 @@ private struct WorkoutDraftRow: View {
 
     @ViewBuilder
     private func note(_ title: String, _ text: String) -> some View {
-        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let text = text.showingCardTitles.trimmingCharacters(in: .whitespacesAndNewlines)
         if !text.isEmpty {
             Text("\(title) \(text)").foregroundStyle(.secondary)
         }
@@ -158,7 +156,7 @@ private struct WorkoutDraftRow: View {
         case .success: .success
         case .failure: .failure
         case .planned:
-            if !draft.result.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !draft.resultLinks.isEmpty {
+            if !draft.result.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 .completed
             } else if draft.date < today {
                 .missed

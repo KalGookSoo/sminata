@@ -25,10 +25,7 @@ struct WorkoutDetailView: View {
             VStack(alignment: .leading, spacing: Spacing.large) {
                 header(progress)
                 volume
-                WorkoutTimeline(
-                    plan: log.plan, result: log.result, planLinks: log.planLinks, resultLinks: log.resultLinks,
-                    progress: progress
-                ) {
+                WorkoutTimeline(plan: log.plan, result: log.result, progress: progress) {
                     isEnteringResult = true
                 } moveToToday: {
                     update { $0.date = today }
@@ -209,7 +206,7 @@ private struct PreviousPerformanceRow: View {
             }
             WorkoutSummary(load: log.load, reps: log.reps, sets: log.sets, method: log.method)
             if !log.result.isEmpty {
-                Text(log.result)
+                Text(log.result.showingCardTitles)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -233,29 +230,25 @@ private struct PreviousPerformanceRow: View {
 private struct WorkoutTimeline: View {
     let plan: String
     let result: String
-    let planLinks: String
-    let resultLinks: String
     let progress: WorkoutProgress
     let enterResult: () -> Void
     let moveToToday: () -> Void
 
     var body: some View {
-        let hasPlan = !plan.isEmpty || !planLinks.isEmpty
-        let hasResult = !result.isEmpty || !resultLinks.isEmpty
-        if hasPlan || hasResult || progress.isPending {
+        if !plan.isEmpty || !result.isEmpty || progress.isPending {
             VStack(alignment: .leading, spacing: 0) {
-                if hasPlan {
+                if !plan.isEmpty {
                     step("계획", isConnected: true) {
                         node { Text(verbatim: "1") }
                             .foregroundStyle(.background)
                             .background(.primary, in: Circle())
                     } content: {
-                        note(plan, links: planLinks, .fill.tertiary)
+                        bubble(plan, .fill.tertiary)
                     }
                 }
                 if progress.isPending {
                     step("결과", isConnected: false) {
-                        node { Text(verbatim: hasPlan ? "2" : "1") }
+                        node { Text(verbatim: plan.isEmpty ? "1" : "2") }
                             .foregroundStyle(.secondary)
                             .overlay { Circle().strokeBorder(.secondary, style: .pending) }
                     } content: {
@@ -267,8 +260,8 @@ private struct WorkoutTimeline: View {
                             .foregroundStyle(.background)
                             .background(progress.color, in: Circle())
                     } content: {
-                        if hasResult {
-                            note(result, links: resultLinks, progress.color.quinary)
+                        if !result.isEmpty {
+                            bubble(result, progress.color.quinary)
                         }
                     }
                 }
@@ -321,20 +314,27 @@ private struct WorkoutTimeline: View {
             .padding(Spacing.medium)
     }
 
-    /// 글에 적은 주소는 누를 수 있게 하고, 붙인 링크와 글에 적은 주소마다 카드를 하나씩 아래에 붙인다.
-    private func note(_ text: String, links: String, _ background: some ShapeStyle) -> some View {
-        VStack(spacing: Spacing.medium) {
-            if !text.isEmpty {
-                Text(text.linkingWebAddresses)
-                    .font(.body)
-                    .textSelection(.enabled)
-                    .padding(.horizontal, Spacing.large)
-                    .padding(.vertical, Spacing.medium)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(background, in: RoundedRectangle(cornerRadius: Radius.medium))
+    /// 링크 줄은 그 자리에 카드로 보여 주고, 글 사이에 섞인 주소의 카드는 그 글 바로 뒤에 붙인다.
+    private func bubble(_ text: String, _ background: some ShapeStyle) -> some View {
+        let document = NoteDocument(text)
+        return VStack(alignment: .leading, spacing: Spacing.medium) {
+            ForEach(Array(document.passages.enumerated()), id: \.offset) { index, passage in
+                if index > 0 {
+                    let card = document.cards[index - 1]
+                    LinkCard(title: card.title, url: card.url)
+                }
+                if document.cards.isEmpty || !passage.text.allSatisfy(\.isWhitespace) {
+                    Text(passage.text.linkingWebAddresses)
+                        .font(.body)
+                        .textSelection(.enabled)
+                    ForEach(passage.text.uniqueWebURLs, id: \.self) { LinkCard(url: $0) }
+                }
             }
-            ForEach(WorkoutLink.cards(links: links, note: text), id: \.url) { LinkCard(title: $0.title, url: $0.url) }
         }
+        .padding(.horizontal, Spacing.large)
+        .padding(.vertical, Spacing.medium)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(background, in: RoundedRectangle(cornerRadius: Radius.medium))
     }
 
     private var resultPlaceholder: some View {

@@ -56,7 +56,7 @@ private extension WidgetSnapshot.Workout {
         self.init(
             id: log.id, storedDay: log.storedDay, exercise: log.exercise.trimmingCharacters(in: .whitespacesAndNewlines),
             load: Weight.displayed(log.load), reps: log.reps, sets: log.sets,
-            result: log.result.trimmingCharacters(in: .whitespacesAndNewlines), progress: log.progress(on: log.date)
+            result: log.result.showingCardTitles.trimmingCharacters(in: .whitespacesAndNewlines), progress: log.progress(on: log.date)
         )
     }
 }

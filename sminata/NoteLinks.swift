@@ -25,6 +25,13 @@ nonisolated extension String {
         }
     }
 
+    /// 글 속의 주소를 같은 주소는 한 번만 남긴 목록.
+    var uniqueWebURLs: [URL] {
+        webLinks.map(\.url).reduce(into: []) { urls, url in
+            if !urls.contains(url) { urls.append(url) }
+        }
+    }
+
     /// 글은 그대로 두고 웹 주소만 누를 수 있게 한다.
     var linkingWebAddresses: AttributedString {
         var text = AttributedString(self)

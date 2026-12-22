@@ -44,8 +44,21 @@ private final class LinkPreview {
     }
 }
 
-/// 주소를 여는 카드. 직접 적은 제목이 있으면 받은 제목 대신 보여 준다. 제목과 썸네일을 받기 전이나 받지 못했을 때는 호스트만 보여 준다.
+/// 누르면 주소를 여는 카드.
 struct LinkCard: View {
+    var title = ""
+    let url: URL
+
+    var body: some View {
+        Link(destination: url) {
+            LinkCardContent(title: title, url: url)
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// 카드의 모양. 직접 적은 제목이 있으면 받은 제목 대신 보여 준다. 제목과 썸네일을 받기 전이나 받지 못했을 때는 호스트만 보여 준다.
+struct LinkCardContent: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let title: String
     let url: URL
@@ -62,28 +75,25 @@ struct LinkCard: View {
         let layout = isLarge
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.medium))
             : AnyLayout(HStackLayout(spacing: Spacing.medium))
-        Link(destination: url) {
-            layout {
-                thumbnail
-                VStack(alignment: .leading, spacing: Spacing.small) {
-                    if let title = title.isEmpty ? preview?.title : title {
-                        Text(title)
-                            .font(.subheadline)
-                            .foregroundStyle(.primary)
-                            .lineLimit(isLarge ? nil : 2)
-                    }
-                    Text(url.host() ?? url.absoluteString)
-                        .font(.caption)
-                        .foregroundStyle(.tint)
+        layout {
+            thumbnail
+            VStack(alignment: .leading, spacing: Spacing.small) {
+                if let title = title.isEmpty ? preview?.title : title {
+                    Text(title)
+                        .font(.subheadline)
+                        .foregroundStyle(.primary)
+                        .lineLimit(isLarge ? nil : 2)
                 }
-                .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                Text(url.host() ?? url.absoluteString)
+                    .font(.caption)
+                    .foregroundStyle(.tint)
             }
-            .padding(Spacing.medium)
-            .background(.fill.tertiary, in: RoundedRectangle(cornerRadius: Radius.medium))
-            .contentShape(.rect)
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .buttonStyle(.plain)
+        .padding(Spacing.medium)
+        .background(.fill.tertiary, in: RoundedRectangle(cornerRadius: Radius.medium))
+        .contentShape(.rect)
         .task(id: url) { preview = await LinkPreview.load(url) }
     }
 
