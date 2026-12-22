@@ -18,9 +18,6 @@ final class WorkoutLog {
     var method: String = ""
     var plan: String = ""
     var result: String = ""
-    /// 링크를 본문과 따로 저장하던 때의 값. 이제 중복을 비교할 때만 쓰며, 저장된 값이 없는지 확인한 뒤에 지운다.
-    var planLinks: String = ""
-    var resultLinks: String = ""
     private(set) var statusRawValue: String = WorkoutStatus.planned.rawValue
     var sheetID: String?
     var shareID: String?
