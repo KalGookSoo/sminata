@@ -76,6 +76,7 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .readableWidth()
         .fileImporter(isPresented: $isChoosingFile, allowedContentTypes: [.commaSeparatedText]) { result in
             do {
                 csvImport = try CSVImport(data: try Data(securityScoped: try result.get()), context: modelContext)

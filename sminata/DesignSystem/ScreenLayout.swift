@@ -92,6 +92,7 @@ extension View {
         frame(minWidth: 44, minHeight: 44).contentShape(.rect)
     }
 
+    /// 여백이 시트까지 전달되어 폼이 좁아지지 않도록 `sheet`보다 먼저 붙인다.
     func readableWidth() -> some View {
         modifier(ReadableWidth())
     }

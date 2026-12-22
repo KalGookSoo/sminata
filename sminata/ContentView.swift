@@ -220,7 +220,6 @@ struct ContentView: View {
         case .tools: ToolView(tool: $selectedTool)
         case .settings:
             SettingsView()
-                .readableWidth()
                 .screenTitle(screen.title)
         }
     }
