@@ -314,14 +314,18 @@ private struct WorkoutTimeline: View {
             .padding(Spacing.medium)
     }
 
+    /// 글에 적은 주소는 누를 수 있게 하고, 주소마다 카드를 하나씩 아래에 붙인다.
     private func bubble(_ text: String, _ background: some ShapeStyle) -> some View {
-        Text(text)
-            .font(.body)
-            .textSelection(.enabled)
-            .padding(.horizontal, Spacing.large)
-            .padding(.vertical, Spacing.medium)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(background, in: RoundedRectangle(cornerRadius: Radius.medium))
+        VStack(spacing: Spacing.medium) {
+            Text(text.linkingWebAddresses)
+                .font(.body)
+                .textSelection(.enabled)
+                .padding(.horizontal, Spacing.large)
+                .padding(.vertical, Spacing.medium)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(background, in: RoundedRectangle(cornerRadius: Radius.medium))
+            ForEach(text.uniqueWebURLs, id: \.self) { LinkCard(url: $0) }
+        }
     }
 
     private var resultPlaceholder: some View {

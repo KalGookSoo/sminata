@@ -22,7 +22,7 @@ struct WorkoutResultView: View {
                     WorkoutSummary(load: log.load, reps: log.reps, sets: log.sets, method: log.method)
                 }
                 if !log.plan.isEmpty {
-                    Section("계획") { Text(log.plan) }
+                    Section("계획") { Text(log.plan.linkingWebAddresses) }
                 }
                 Section("결과") {
                     Picker("성공 여부", selection: $status) {
