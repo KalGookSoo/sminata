@@ -17,6 +17,7 @@ Sminata는 운동 계획과 결과를 텍스트로 자유롭게 적는 운동일
 ■ 계획과 결과를 나란히
 • 운동 전에 종목, 부하, 횟수, 세트 수, 운동 방식, 계획을 적습니다.
 • 운동 후에 계획을 보면서 결과와 성공 여부를 남깁니다.
+• 계획과 결과에 참고 영상이나 글의 링크를 넣으면 미리보기 카드로 보여 줍니다.
 • 오늘 예정된 운동을 목록 맨 위에 모아 보여 줍니다.
 • 하지 못한 운동은 오늘로 옮기거나 건너뛸 수 있습니다.
 
@@ -28,7 +29,8 @@ Sminata는 운동 계획과 결과를 텍스트로 자유롭게 적는 운동일
 • 날짜별로 예정, 성공, 실패와 1RM 달성일을 확인합니다.
 • Mac에서는 넓은 월간 캘린더에 종목과 부하까지 표시합니다.
 
-■ 1RM과 성장
+■ 꾸준함과 1RM
+• 이번 주와 이번 달에 몇 번 운동했는지, 몇 주째 이어 왔는지 봅니다.
 • 종목별 1RM이 어떻게 늘었는지 그래프로 확인합니다.
 • 최신 1RM의 50%부터 100%까지 무게를 표로 봅니다.
 • 1RM 기록을 PR 카드 이미지로 만들어 공유합니다.
@@ -40,13 +42,12 @@ Sminata는 운동 계획과 결과를 텍스트로 자유롭게 적는 운동일
 ■ 위젯
 • 홈 화면에서 오늘 일정을 보고 성공 여부를 바로 기록합니다.
 • 오늘 할 종목을 지난번에 얼마나 했는지 확인합니다.
-• 이번 주와 이번 달의 운동, 몇 주째 이어 왔는지를 한눈에 봅니다.
 • 종목별 최신 1RM, 성장 그래프, 퍼센트별 무게를 봅니다.
 • iPhone과 iPad 잠금 화면에서도 다음 일정, 지난 기록, 1RM을 확인합니다.
 
 ■ Apple 앱과 함께
 • 일정을 캘린더와 미리 알림으로 내보냅니다.
-• iPhone과 iPad에서 하루의 운동을 건강 앱에 근력 강화 운동으로 저장합니다.
+• iPhone과 iPad에서 하루의 운동을 Apple 건강 앱에 근력 강화 운동으로 저장합니다.
 • 단축어와 Siri로 일정을 추가하고 최신 1RM을 확인합니다.
 
 ■ 프로그램과 계획 공유
@@ -57,9 +58,9 @@ Sminata는 운동 계획과 결과를 텍스트로 자유롭게 적는 운동일
 ■ 내 기록은 내 것
 • 회원가입, 광고, 분석 도구가 없습니다.
 • 기록은 기기와 내 iCloud에만 저장되며 개발자는 볼 수 없습니다.
-• 전체 기록을 CSV로 내보내고 다시 가져올 수 있습니다.
+• 전체 기록을 CSV로 내보내고 다시 가져올 수 있습니다. 스프레드시트에서 복사한 내용도 바로 가져옵니다.
 
-기기 간 동기화에는 iCloud 로그인이 필요합니다. 건강 앱으로 내보내기는 Mac에서 지원하지 않습니다.
+기기 간 동기화에는 iCloud 로그인이 필요합니다. Apple 건강으로 내보내기는 Mac에서 지원하지 않습니다.
 ```
 
 ## 키워드 (100 이내)
@@ -95,14 +96,40 @@ GitHub Pages를 켠 뒤에 열린다.
 
 ## 심사 메모
 
-iOS와 macOS 버전에 함께 쓴다.
+iOS와 macOS 버전에 함께 쓴다. 심사팀이 바로 읽도록 영어로 쓴다. 녹화본은 앱 심사 정보의 첨부 파일에 올린다.
 
 ```
-로그인이나 계정이 필요 없는 앱입니다. 실행 후 바로 모든 기능을 쓸 수 있습니다.
+No login or account is required. All features are available right after launch. The UI is in Korean.
 
-- 건강(HealthKit): 일정 화면의 내보내기에서 건강을 선택하면 하루의 운동을 근력 강화 운동 한 건으로 저장합니다. 쓰기 권한만 요청하고 건강 데이터를 읽지 않습니다. 결과나 성공 여부를 입력한 일정이 있는 날만 내보낼 수 있습니다. Mac 앱에는 이 기능이 없습니다.
-- iCloud: 사용자가 직접 입력한 운동 일정과 1RM 기록을 사용자의 비공개 CloudKit 데이터베이스로 동기화합니다. HealthKit에서 가져온 데이터는 없으며 iCloud에 저장하지 않습니다.
-- 프로그램 라이브러리: 일정 화면의 프로그램에서 개발자가 GitHub Pages에 올린 운동계획 파일을 내려받습니다. 실행 코드는 내려받지 않으며 사용자 정보를 보내지 않습니다.
-- 사진: PR 카드를 공유할 때 이미지를 사진에 저장하는 경우에만 추가 권한을 요청합니다.
-- 캘린더와 미리 알림: 사용자가 내보내기를 선택할 때만 권한을 요청합니다. 이전에 내보낸 항목을 찾아 갱신하려고 전체 접근을 사용합니다.
+PURPOSE AND AUDIENCE
+Sminata is a workout log for people who do strength training (weightlifting, powerlifting, CrossFit-style and gym training). Instead of fixed exercise and unit lists, users write exercise, load, reps, sets and plan as free text, the way they already do in a notebook (e.g. "60kg", "bodyweight", "E2MOM"). Users plan a workout, record the result and success afterwards, review history on a calendar, and track their one-rep max (1RM) per exercise on a growth chart. No sign-up, ads or analytics.
+
+HOW TO USE
+- Workouts tab (일정): "+" (일정 추가) adds a workout. Open it to enter the result and success/failure. Plans and results can include web links, shown as preview cards.
+- Program library: Workouts tab > "프로그램" (books icon) > "1RM 갱신 프로그램" > pick a start date > add.
+- Growth tab (성장): add a 1RM record to see the chart, percentage table and a shareable PR card.
+- Tools tab (도구): percentage calculator and kg/lb converter.
+- Settings tab (설정): CSV import (CSV 가져오기) with preview, CSV export, and the Apple Health section.
+- No sample files are needed. To try CSV import, use "일정 템플릿 내려받기" in Settings to get a template, or import the sample CSV files attached to our reply in the Resolution Center.
+- Also: widgets, Siri/Shortcuts actions, export to Calendar/Reminders.
+
+HEALTHKIT (Guideline 2.5.1)
+HealthKit is clearly identified in the UI:
+- Settings tab: "Apple 건강" (Apple Health) section with the button "Apple 건강으로 내보내기" and a note that the app uses HealthKit to save a day's completed workouts to Apple Health as a Traditional Strength Training workout and does not read health data.
+- Workouts tab > Export (내보내기) > "Apple 건강" (heart icon).
+- The export screen is titled "Apple 건강으로 내보내기" and states that it uses HealthKit.
+Write-only (workouts). Permission is requested only when the user taps Export. Hidden where Health data is unavailable (Mac). Only days with an entered result can be exported. The attached screen recording shows these screens.
+
+EXTERNAL SERVICES
+- iCloud (CloudKit private database): syncs the user's own workouts and 1RM records between their devices. No HealthKit data is stored in iCloud. The developer cannot access this data.
+- GitHub Pages (kalgooksoo.github.io/sminata): hosts the read-only program library and the support/privacy pages. No user data is sent.
+- Link previews: when a user adds a web link, the app fetches that page only to show its title and thumbnail.
+- Photos: add-only permission, requested only when the user saves a PR card image.
+- On device: HealthKit (write-only), EventKit (Calendar/Reminders export; permission requested only on export, full access used to find and update previously exported items), WidgetKit, App Intents, Universal Links for shared workout plans.
+No third-party SDKs, analytics, ads, AI, authentication or payment services.
+
+REGIONS: The app works the same in all regions.
+REGULATED CONTENT: None. No medical advice. The library program was written by the developer.
+IN-APP PURCHASE: None. Free, no subscriptions or ads.
+USER CONTENT: No public feed or accounts. Users can send their own plan as a .sminata file or link via the share sheet; the recipient previews it before adding.
 ```
