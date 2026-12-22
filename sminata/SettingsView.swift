@@ -20,6 +20,7 @@ struct SettingsView: View {
     @State private var isChoosingFile = false
     @State private var csvImport: CSVImport?
     @State private var importError: String?
+    @State private var isExportingToHealth = false
 
     var body: some View {
         Form {
@@ -50,6 +51,18 @@ struct SettingsView: View {
                 Text("저장된 내용 전체를 가져오기와 같은 형식의 파일로 만들거나 클립보드에 복사합니다.")
             }
             .rowButtonStyle()
+            if HealthExporter.isAvailable {
+                Section {
+                    Button("Apple 건강으로 내보내기", systemImage: "heart.fill") {
+                        isExportingToHealth = true
+                    }
+                } header: {
+                    Text("Apple 건강")
+                } footer: {
+                    Text("HealthKit을 사용해 결과를 입력한 하루의 일정을 Apple 건강 앱에 근력 강화 운동으로 저장합니다. 건강 데이터는 읽지 않으며, 처음 저장할 때 권한을 묻습니다.")
+                }
+                .rowButtonStyle()
+            }
             Section {
                 NavigationLink {
                     AboutView()
@@ -72,6 +85,9 @@ struct SettingsView: View {
         }
         .sheet(item: $csvImport) { csvImport in
             CSVImportView(csvImport: csvImport)
+        }
+        .sheet(isPresented: $isExportingToHealth) {
+            HealthExportView(date: .now)
         }
         .alert(
             "가져오지 못했습니다",

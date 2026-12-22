@@ -67,7 +67,7 @@ struct WorkoutExportMenu: View {
                 }
             }
             if HealthExporter.isAvailable {
-                Button("건강", systemImage: "heart") {
+                Button("Apple 건강", systemImage: "heart.fill") {
                     isExportingToHealth = true
                 }
             }

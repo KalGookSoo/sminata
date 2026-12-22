@@ -32,8 +32,10 @@ struct HealthExportView: View {
                     LabeledContent("완료한 일정") {
                         Text("\(finishedCount)개").monospacedDigit()
                     }
+                } header: {
+                    Label("Apple 건강", systemImage: "heart.fill")
                 } footer: {
-                    Text("그날 결과나 성공 여부를 입력한 일정을 묶어 근력 강화 운동 한 건으로 저장합니다.")
+                    Text("HealthKit을 사용해 그날 결과나 성공 여부를 입력한 일정을 묶어 Apple 건강 앱에 근력 강화 운동 한 건으로 저장합니다. 건강 데이터는 읽지 않습니다.")
                 }
                 Section {
                     DatePicker("시작 시각", selection: $start, displayedComponents: .hourAndMinute)
@@ -51,7 +53,7 @@ struct HealthExportView: View {
                 }
             }
             .formStyle(.grouped)
-            .navigationTitle("건강으로 내보내기")
+            .navigationTitle("Apple 건강으로 내보내기")
 #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
 #endif
