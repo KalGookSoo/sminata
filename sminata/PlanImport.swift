@@ -64,6 +64,7 @@ struct PlanImport: Identifiable {
                 sets: item.plan.sets,
                 method: item.plan.method,
                 plan: item.plan.plan,
+                planLinks: WorkoutLink.text(of: WorkoutLink.links(in: item.plan.links ?? "")),
                 shareID: item.plan.id,
                 createdAt: now.addingTimeInterval(Double(index) / 1000)
             ))

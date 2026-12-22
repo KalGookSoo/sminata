@@ -126,6 +126,9 @@ struct PlanRow: View {
             if !plan.plan.isEmpty {
                 Text(plan.plan).foregroundStyle(.secondary)
             }
+            if let links = plan.links {
+                Text(links).foregroundStyle(.secondary)
+            }
             if isSkipped {
                 Text("이 날짜에 이미 추가한 계획이라 건너뜁니다")
                     .font(.caption)

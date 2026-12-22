@@ -27,7 +27,7 @@ nonisolated struct CSVFile: Transferable {
                 }
                 return [
                     log.csvID, Self.day(log.date), log.exercise, log.load, log.reps, log.sets,
-                    status, log.method, log.result, log.plan,
+                    status, log.method, log.result, log.plan, log.planLinks, log.resultLinks,
                 ]
             }
         self.init(name: "일정.csv", text: CSV.text(from: [CSVImport.Kind.workouts.header] + rows))

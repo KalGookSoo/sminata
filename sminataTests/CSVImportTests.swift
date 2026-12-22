@@ -91,8 +91,8 @@ struct CSVImportTests {
         let context = try makeContext()
         let template = [
             CSVImport.Kind.workouts.templateHeader.joined(separator: ","),
-            "2026. 12. 21,스내치,95lb,2,2,,E2MOM,,\"[월요일: 고중량 & 풀 강화] 76%; 훅그립\"",
-            "2026. 12. 21,스내치,95lb,2,2,,E2MOM,,\"[월요일: 고중량 & 풀 강화] 76%; 훅그립\"",
+            "2026. 12. 21,스내치,95lb,2,2,,E2MOM,,\"[월요일: 고중량 & 풀 강화] 76%; 훅그립\",,",
+            "2026. 12. 21,스내치,95lb,2,2,,E2MOM,,\"[월요일: 고중량 & 풀 강화] 76%; 훅그립\",,",
         ]
         let csv = try read(template, context)
         #expect(csv.kind == .workouts)

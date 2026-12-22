@@ -22,6 +22,8 @@ nonisolated struct PlanFile: Codable, Equatable {
         let sets: String
         let method: String
         let plan: String
+        /// 계획에 붙인 링크. 형식은 `WorkoutLink`를 따르고, 링크가 없으면 `nil`이다.
+        var links: String?
     }
 
     /// 어떤 프로그램인지 알려 주는 선택 항목. 적지 않은 항목은 `nil`이다.
@@ -90,7 +92,8 @@ nonisolated struct PlanFile: Codable, Equatable {
                     reps: log.reps,
                     sets: log.sets,
                     method: log.method,
-                    plan: log.plan
+                    plan: log.plan,
+                    links: log.planLinks.isEmpty ? nil : log.planLinks
                 )
             }
     }
@@ -106,6 +109,7 @@ nonisolated struct PlanFile: Codable, Equatable {
                   !plan.id.isEmpty
                       && !plan.exercise.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                       && plan.storedDay != nil
+                      && WorkoutLink.canSave(WorkoutLink.links(in: plan.links ?? ""))
               })
         else { throw FileError.damaged }
         self = file
