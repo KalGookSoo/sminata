@@ -116,7 +116,7 @@ HOW TO USE
 HEALTHKIT (Guideline 2.5.1)
 HealthKit is clearly identified in the UI:
 - Settings tab: "Apple 건강" (Apple Health) section with the button "Apple 건강으로 내보내기" and a note that the app uses HealthKit to save a day's completed workouts to Apple Health as a Traditional Strength Training workout and does not read health data.
-- Workouts tab > Export (내보내기) > "Apple 건강" (heart icon).
+- Workouts tab > Select (선택, checkmark icon) > choose workouts > Export (내보내기) > "Apple 건강" (heart icon).
 - The export screen is titled "Apple 건강으로 내보내기" and states that it uses HealthKit.
 Write-only (workouts). Permission is requested only when the user taps Export. Hidden where Health data is unavailable (Mac). Only days with an entered result can be exported. The attached screen recording shows these screens.
 
