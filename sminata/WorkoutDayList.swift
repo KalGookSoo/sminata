@@ -56,6 +56,7 @@ struct WorkoutDayList: View {
                 }
             }
         }
+        .checkingBarMargin()
         .rowKeyboard(
             isEnabled: selection == nil, order: order, focusedRow: $focusedRow, checking: $checking
         ) {

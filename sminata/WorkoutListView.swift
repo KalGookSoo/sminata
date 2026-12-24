@@ -166,16 +166,17 @@ struct WorkoutListView: View {
         }
     }
 
-#if os(macOS)
+    /// 막대가 나타나거나 사라져도 목록과 캘린더가 움직이지 않게 위에 띄운다.
     private var content: some View {
-        VStack(spacing: 0) {
-            mainView
+        mainView.overlay(alignment: .bottom) {
             checkingBar
-                .frame(maxWidth: .infinity)
+#if os(macOS)
                 .background(SharingPicker(items: $sharingItems))
+#endif
         }
     }
 
+#if os(macOS)
     /// 월간 캘린더와 고른 날의 일정. 날짜 칸에 종목이 들어가도록 창을 이보다 작게 줄일 수 없다.
     private var calendar: some View {
         HStack(spacing: 0) {
@@ -186,10 +187,6 @@ struct WorkoutListView: View {
         }
     }
 #else
-    private var content: some View {
-        mainView.safeAreaBar(edge: .bottom) { checkingBar }
-    }
-
     /// 고른 날의 일정은 iPhone에서 캘린더 아래에, iPad에서 옆에 보여 준다.
     @ViewBuilder
     private var calendar: some View {
@@ -203,6 +200,7 @@ struct WorkoutListView: View {
                 ScrollView {
                     WorkoutCalendarView(logs: logs, records: records, checkedCounts: checkedCounts, day: $day, isCollapsible: false)
                 }
+                .checkingBarMargin()
                 .background(Color(.systemGroupedBackground))
                 Divider()
                 dayList
@@ -261,6 +259,7 @@ struct WorkoutListView: View {
                 }
             }
             .readableWidth()
+            .checkingBarMargin()
             .rowKeyboard(
                 isEnabled: selection == nil, order: order, focusedRow: $focusedRow, checking: $checking
             ) {

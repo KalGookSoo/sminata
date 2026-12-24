@@ -56,6 +56,7 @@
 - 간격은 `Spacing`의 값만 쓴다.
 - iPhone과 iPad는 `TabView` 안에, Mac은 도구 막대의 탭 아래에 `NavigationStack`을 쓴다. 사이드바나 `NavigationSplitView`는 쓰지 않는다.
 - 화면 안에서 보기를 바꾸는 탭은 `topTabs`로, 넓은 화면에서 목록과 폼의 너비는 `readableWidth`로 맞춘다.
+- 고른 일정의 막대처럼 잠깐 나타나는 막대는 `checkingBarStyle`로 `overlay`에 띄워 화면을 밀지 않게 한다. 뒤의 목록에는 `checkingBarMargin`으로 늘 같은 여백을 두어 마지막 줄이 막대 위로 올라오게 한다.
 - 목록은 `List`, 입력 화면은 `Form`을 쓴다. 카드는 목록이 아닌 화면에서 내용을 묶을 때만 쓴다.
 - 모서리는 `Radius`의 값만 쓴다. 간격 값을 모서리에 빌려 쓰지 않는다.
 - Mac의 시트와 설정 창은 `SheetSize`의 너비를 쓴다.

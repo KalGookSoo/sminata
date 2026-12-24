@@ -69,25 +69,41 @@ extension ButtonStyle where Self == CapsuleButtonStyle {
 
 private struct CheckingBarStyle: ViewModifier {
     func body(content: Content) -> some View {
-#if os(macOS)
         content
-            .background(.fill.tertiary, in: Capsule())
-            .readableWidth()
-            .padding(Spacing.medium)
-#else
-        content
-            .glassEffect(in: RoundedRectangle(cornerRadius: Radius.large * 2))
-            .frame(maxWidth: 600)
+            // 유리 효과는 뒤에 있는 줄의 글자가 비치고 Mac에서 버튼의 글자가 흐려져 쓰지 않는다.
+            .background {
+                RoundedRectangle(cornerRadius: Radius.large * 2)
+                    .fill(.regularMaterial)
+                    .stroke(.separator)
+                    .shadow(color: .black.opacity(0.25), radius: Spacing.medium, y: Spacing.small / 2)
+            }
             .padding(.horizontal, Spacing.large)
             .padding(.bottom, Spacing.medium)
+    }
+}
+
+private struct CheckingBarMargin: ViewModifier {
+    @ScaledMetric(relativeTo: .subheadline) private var height: CGFloat = 64
+
+    func body(content: Content) -> some View {
+#if os(macOS)
+        // Mac의 목록은 스크롤 여백을 따르지 않는다.
+        content.safeAreaPadding(.bottom, height)
+#else
+        content.contentMargins(.bottom, height, for: .scrollContent)
 #endif
     }
 }
 
 extension View {
-    /// 화면 아래에 떠 있는 막대. 위쪽 탭처럼 둥글게 묶는다.
+    /// 화면 아래에 떠 있는 막대. 자리를 차지하지 않도록 `overlay`에 둔다.
     func checkingBarStyle() -> some View {
         modifier(CheckingBarStyle())
+    }
+
+    /// 끝까지 스크롤하면 마지막 줄이 막대 위로 올라오게 한다. 막대가 나타날 때 밀리지 않도록 늘 같은 여백을 둔다.
+    func checkingBarMargin() -> some View {
+        modifier(CheckingBarMargin())
     }
 }
 

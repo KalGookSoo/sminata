@@ -196,7 +196,7 @@ struct CheckableSectionHeader: View {
     }
 }
 
-/// 고른 일정이 있을 때 화면 아래에 두는 막대.
+/// 고른 일정이 있을 때 화면 아래에 띄우는 막대.
 struct CheckingBar<ExportButton: View>: View {
     let logs: [WorkoutLog]
     let exportButton: ExportButton
@@ -221,10 +221,8 @@ struct CheckingBar<ExportButton: View>: View {
     @ViewBuilder
     private var items: some View {
         export
-        Spacer(minLength: 0)
         count
         clearButton
-        Spacer(minLength: 0)
         deleteButton
     }
 
