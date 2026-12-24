@@ -65,6 +65,20 @@ struct WeightTests {
         #expect(weight.percentage(80).text == "82kg")
     }
 
+    @Test(arguments: [
+        ("102.5kg", "102.5", "kg"), ("100 KG", "100", " KG"), ("225lbs", "225", "lbs"), (" 60킬로 ", " 60", "킬로 "),
+    ])
+    func 숫자와_단위로_된_부하를_적은_그대로_나눈다(load: String, number: String, unit: String) throws {
+        let parts = try #require(Weight.parts(of: load))
+        #expect(parts.number == number)
+        #expect(parts.unit == unit)
+    }
+
+    @Test(arguments: ["", "100", "맨몸", "60~70kg", "20kg x 2", "80%", "최고 중량의 80%에서 5kg씩"])
+    func 숫자_하나와_단위가_아닌_부하는_나누지_않는다(load: String) {
+        #expect(Weight.parts(of: load) == nil)
+    }
+
     @Test func 퍼센트_무게를_고른_방법으로_소수_첫째_자리에_맞춘다() {
         func texts(_ value: Double, _ percentage: Int) -> [String] {
             let weight = Weight(value: value, unit: .kg).percentage(percentage)
