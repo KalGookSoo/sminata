@@ -80,12 +80,6 @@ struct WorkoutCalendarView: View {
                 .monospacedDigit()
                 .fixedSize()
             Spacer()
-            Button {
-                withAnimation(animation) { day = today }
-            } label: {
-                Text("오늘").touchTarget()
-            }
-            .disabled(day == today)
             moveButton(isCollapsed ? "이전 주" : "이전 달", systemImage: "chevron.left", by: -1)
             moveButton(isCollapsed ? "다음 주" : "다음 달", systemImage: "chevron.right", by: 1)
         }

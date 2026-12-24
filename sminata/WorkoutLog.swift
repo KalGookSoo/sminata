@@ -36,6 +36,11 @@ final class WorkoutLog {
             .map { (date: $0.key, logs: $0.value) }
     }
 
+    /// 오늘로 이동할 때 보여 줄 날. 오늘 일정이 없으면 가장 가까운 다음 날, 다음 날도 없으면 가장 최근 날이다.
+    static func dayToShow(in days: [Date], today: Date) -> Date? {
+        days.filter { $0 >= today }.min() ?? days.max()
+    }
+
     /// 현재 시간대로 나타낸 운동일의 시작 시각.
     var date: Date {
         get { storedDay.localDay() }

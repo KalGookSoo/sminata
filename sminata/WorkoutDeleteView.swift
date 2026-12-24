@@ -5,6 +5,7 @@ import SwiftUI
 /// 고른 일정을 지우기 전에 지울 일정을 목록처럼 모두 보여 주고 확인받는 화면.
 struct WorkoutDeleteView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.today) private var today
 #if os(macOS)
     @State private var listHeight: CGFloat = 0
 #endif
@@ -43,7 +44,7 @@ struct WorkoutDeleteView: View {
     }
 
     private func header(_ date: Date) -> some View {
-        Text(date.formatted(.dateTime.year().month().day().weekday())).monospacedDigit()
+        Text(date.dayTitle(today: today)).monospacedDigit()
     }
 
 #if os(macOS)

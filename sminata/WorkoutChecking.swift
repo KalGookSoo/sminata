@@ -88,7 +88,7 @@ struct CheckableWorkoutRow: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .padding(.leading, Self.inset)
-                .padding(.trailing, Spacing.small)
+                .padding(.trailing, dynamicTypeSize.isAccessibilitySize ? Self.inset : Spacing.small)
                 .padding(.vertical, Spacing.medium + Spacing.small)
                 .contentShape(.rect)
             }
@@ -159,19 +159,23 @@ private struct CheckableRowBackground: View {
 /// 일정 묶음의 제목. 하나라도 고르면 묶음의 일정을 모두 고르거나 해제하는 버튼을 함께 보여 준다.
 struct CheckableSectionHeader: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.today) private var today
 
-    let title: String
+    let day: Date
     let logs: [WorkoutLog]
     let isChecking: Bool
     @Binding var checking: WorkoutChecking
 
     var body: some View {
+        let title = day.dayTitle(today: today)
         let ids = Set(logs.map(\.id))
         let isAllChecked = !ids.isEmpty && checking.ids.isSuperset(of: ids)
         let action = isAllChecked ? "모두 해제" : "모두 선택"
         let isShown = isChecking && !logs.isEmpty
         HStack {
-            Text(title).monospacedDigit()
+            Text(title)
+                .monospacedDigit()
+                .foregroundStyle(day == today ? Color.primary : Color.secondary)
             Spacer()
             // 나타날 때 목록이 밀리지 않도록 자리는 늘 잡아 두고, 제목보다 높아지지 않게 한다.
             Button { checking.toggleAll(ids) } label: {

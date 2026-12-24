@@ -46,6 +46,7 @@ struct ContentView: View {
     @State private var selectedDay = Calendar.current.startOfDay(for: .now)
     /// 위젯에서 열어 목록을 오늘 일정으로 옮겨야 하는지.
     @State private var scrollsToToday = false
+    @State private var listOffset = ListOffset()
     @State private var isAddingWorkout = false
     @State private var isAddingOneRepMax = false
 #if os(macOS)
@@ -216,7 +217,8 @@ struct ContentView: View {
                 showsCalendar: $showsCalendar,
                 day: $selectedDay,
                 scrollsToToday: $scrollsToToday,
-                isAdding: $isAddingWorkout
+                isAdding: $isAddingWorkout,
+                listOffset: listOffset
             )
         case .growth:
             GrowthView(tab: $selectedGrowthTab, selection: $selectedExercise, isAdding: $isAddingOneRepMax)

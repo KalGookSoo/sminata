@@ -40,7 +40,7 @@ struct WorkoutDayList: View {
                 .rowButtonStyle()
             } header: {
                 CheckableSectionHeader(
-                    title: day.formatted(.dateTime.year().month().day().weekday()),
+                    day: day,
                     logs: logs,
                     isChecking: isChecking,
                     checking: $checking

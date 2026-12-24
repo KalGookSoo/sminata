@@ -24,6 +24,12 @@ nonisolated extension Date {
         }
     }
 
+    /// 일정 묶음의 제목에 적는 운동일. 오늘은 색 없이도 구분되도록 이름을 앞에 적는다.
+    func dayTitle(today: Date) -> String {
+        let title = formatted(.dateTime.year().month().day().weekday())
+        return self == today ? "오늘 · \(title)" : title
+    }
+
     private func movingDay(from source: TimeZone, to target: TimeZone) -> Date {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = source

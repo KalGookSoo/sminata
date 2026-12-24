@@ -61,8 +61,6 @@ struct WorkoutMonthView: View {
                 .font(.title2.weight(.semibold))
                 .monospacedDigit()
             Spacer()
-            Button("오늘") { day = today }
-                .disabled(day == today)
             Button("이전 달", systemImage: "chevron.left") { move(by: -1) }
                 .labelStyle(.iconOnly)
                 .help("이전 달")

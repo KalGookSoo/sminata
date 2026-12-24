@@ -79,4 +79,20 @@ struct WorkoutCheckingTests {
             .map { WorkoutLog(date: $0, exercise: "백스쿼트") }
         #expect(WorkoutLog.dayCount(of: logs) == 3)
     }
+
+    @Test func 오늘로_이동하면_오늘이나_가까운_다음_날이나_최근_날을_보여_준다() {
+        let today = date(2026, 12, 24)
+        let past = [date(2026, 12, 20), date(2026, 12, 23)]
+        let future = [date(2027, 1, 3), date(2026, 12, 26)]
+        #expect(WorkoutLog.dayToShow(in: future + [today] + past, today: today) == today)
+        #expect(WorkoutLog.dayToShow(in: future + past, today: today) == date(2026, 12, 26))
+        #expect(WorkoutLog.dayToShow(in: past, today: today) == date(2026, 12, 23))
+        #expect(WorkoutLog.dayToShow(in: [], today: today) == nil)
+    }
+
+    @Test func 날짜_제목은_오늘에만_오늘을_함께_적는다() {
+        let today = date(2026, 12, 24)
+        #expect(today.dayTitle(today: today).hasPrefix("오늘 · "))
+        #expect(!date(2026, 12, 23).dayTitle(today: today).contains("오늘"))
+    }
 }
