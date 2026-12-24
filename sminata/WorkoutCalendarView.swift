@@ -10,6 +10,8 @@ struct WorkoutCalendarView: View {
 
     let logs: [WorkoutLog]
     let records: [OneRepMax]
+    /// 운동일마다 고른 일정의 개수.
+    let checkedCounts: [Date: Int]
     @Binding var day: Date
     /// 위로 밀어 한 주만 보이게 접을 수 있는지.
     let isCollapsible: Bool
@@ -41,6 +43,7 @@ struct WorkoutCalendarView: View {
                                 date: date,
                                 progresses: progresses[storedDay] ?? [],
                                 hasRecord: recordDays.contains(storedDay),
+                                checkedCount: checkedCounts[storedDay] ?? 0,
                                 isSelected: date == day,
                                 isDimmed: !calendar.isDate(date, equalTo: day, toGranularity: .month)
                             ) {
@@ -132,6 +135,7 @@ private struct CalendarDayButton: View {
     let date: Date
     let progresses: [WorkoutProgress]
     let hasRecord: Bool
+    let checkedCount: Int
     let isSelected: Bool
     let isDimmed: Bool
     let action: () -> Void
@@ -156,6 +160,17 @@ private struct CalendarDayButton: View {
                             Circle()
                                 .inset(by: isSelected ? Spacing.small / 2 : 0)
                                 .strokeBorder(isSelected ? AnyShapeStyle(.onAccent) : AnyShapeStyle(.tint))
+                        }
+                    }
+                    .overlay(alignment: .topTrailing) {
+                        if checkedCount > 0 {
+                            SelectionCount(count: checkedCount, isCompact: true)
+                                // 날짜를 가리지 않을 만큼만 키운다.
+                                .dynamicTypeSize(...DynamicTypeSize.large)
+                                // 고른 날의 채운 원과 붙어 보이지 않게 띄운다.
+                                .padding(Spacing.small / 2)
+                                .background(.background, in: RoundedRectangle(cornerRadius: Radius.small))
+                                .offset(x: Spacing.medium, y: -Spacing.small)
                         }
                     }
                 marks
@@ -189,8 +204,11 @@ private struct CalendarDayButton: View {
     }
 
     private var accessibilityLabel: String {
-        let counts = states.map { state in "\(state.title) \(progresses.count { $0 == state })개" }
-        return ([date.formatted(.dateTime.month().day().weekday(.wide))] + (date == today ? ["오늘"] : []) + counts + (hasRecord ? ["1RM 달성"] : []))
-            .joined(separator: ", ")
+        var parts = [date.formatted(.dateTime.month().day().weekday(.wide))]
+        if date == today { parts.append("오늘") }
+        parts += states.map { state in "\(state.title) \(progresses.count { $0 == state })개" }
+        if hasRecord { parts.append("1RM 달성") }
+        if checkedCount > 0 { parts.append("\(checkedCount)개 선택") }
+        return parts.joined(separator: ", ")
     }
 }

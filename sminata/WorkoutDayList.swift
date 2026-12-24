@@ -8,33 +8,42 @@ struct WorkoutDayList: View {
     let logs: [WorkoutLog]
     let records: [OneRepMax]
     @Binding var selection: WorkoutLog.ID?
-    @Binding var checked: Set<WorkoutLog.ID>?
+    /// 고른 일정이 하나라도 있는지. 다른 날에서 고른 일정도 센다.
+    let isChecking: Bool
+    @Binding var checking: WorkoutChecking
     let onDelete: ([WorkoutLog]) -> Void
 
+    @State private var focusedRow: WorkoutLog.ID?
     @State private var isAdding = false
 
     var body: some View {
         let storedDay = day.storedDay()
         let logs = logs.filter { $0.storedDay == storedDay }
         let records = records.filter { $0.storedDay == storedDay }
-        List(selection: $selection) {
+        let order = logs.map(\.id)
+        List {
             Section {
                 if logs.isEmpty {
                     Text("일정이 없습니다").foregroundStyle(.secondary)
                 }
                 ForEach(logs) { log in
-                    CheckableWorkoutRow(log: log, checked: $checked)
-                }
-                .onDelete(perform: checked == nil ? { offsets in onDelete(offsets.map { logs[$0] }) } : nil)
-                if checked == nil {
-                    Button("일정 추가", systemImage: "plus") {
-                        isAdding = true
+                    CheckableWorkoutRow(
+                        log: log, isFocused: focusedRow == log.id, order: order, checking: $checking
+                    ) {
+                        selection = log.id
                     }
-                    .foregroundStyle(.tint)
                 }
+                .onDelete { offsets in onDelete(offsets.map { logs[$0] }) }
+                Button("일정 추가", systemImage: "plus") {
+                    isAdding = true
+                }
+                .rowButtonStyle()
             } header: {
                 CheckableSectionHeader(
-                    title: day.formatted(.dateTime.year().month().day().weekday()), logs: logs, checked: $checked
+                    title: day.formatted(.dateTime.year().month().day().weekday()),
+                    logs: logs,
+                    isChecking: isChecking,
+                    checking: $checking
                 )
             }
             if !records.isEmpty {
@@ -43,10 +52,14 @@ struct WorkoutDayList: View {
                         LabeledContent(record.exercise) {
                             Text(record.load).monospacedDigit()
                         }
-                        .selectionDisabled()
                     }
                 }
             }
+        }
+        .rowKeyboard(
+            isEnabled: selection == nil, order: order, focusedRow: $focusedRow, checking: $checking
+        ) {
+            selection = $0
         }
         .sheet(isPresented: $isAdding) {
             WorkoutEditorView(date: day)

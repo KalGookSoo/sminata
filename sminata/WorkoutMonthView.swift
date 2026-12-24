@@ -12,6 +12,8 @@ struct WorkoutMonthView: View {
 
     let logs: [WorkoutLog]
     let records: [OneRepMax]
+    /// 운동일마다 고른 일정의 개수.
+    let checkedCounts: [Date: Int]
     @Binding var day: Date
 
     var body: some View {
@@ -38,6 +40,7 @@ struct WorkoutMonthView: View {
                             MonthDayCell(
                                 date: date,
                                 entries: entries(records[storedDay] ?? [], logs[storedDay] ?? []),
+                                checkedCount: checkedCounts[storedDay] ?? 0,
                                 isSelected: date == day,
                                 isDimmed: !calendar.isDate(date, equalTo: day, toGranularity: .month)
                             ) {
@@ -107,6 +110,7 @@ private struct MonthDayCell: View {
 
     let date: Date
     let entries: [MonthEntry]
+    let checkedCount: Int
     let isSelected: Bool
     let isDimmed: Bool
     let action: () -> Void
@@ -139,6 +143,11 @@ private struct MonthDayCell: View {
             }
             .padding(Spacing.small)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .overlay(alignment: .topTrailing) {
+                if checkedCount > 0 {
+                    SelectionCount(count: checkedCount).padding(Spacing.small)
+                }
+            }
             .background(.tint.opacity(isSelected ? 0.2 : 0))
             .contentShape(Rectangle())
         }
@@ -148,8 +157,10 @@ private struct MonthDayCell: View {
     }
 
     private var accessibilityLabel: String {
-        ([date.formatted(.dateTime.month().day().weekday(.wide))] + entries.map { "\($0.exercise) \($0.state)" })
-            .joined(separator: ", ")
+        var parts = [date.formatted(.dateTime.month().day().weekday(.wide))]
+        parts += entries.map { "\($0.exercise) \($0.state)" }
+        if checkedCount > 0 { parts.append("\(checkedCount)개 선택") }
+        return parts.joined(separator: ", ")
     }
 }
 #endif

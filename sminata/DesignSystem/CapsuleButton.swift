@@ -1,0 +1,101 @@
+//
+
+import SwiftUI
+
+/// 강조색을 옅게 채울 때의 진하기. 고른 줄 위에 겹쳐도 강조색 글자가 4.5:1 이상으로 읽힌다.
+enum TintedFill {
+    static let hover = 0.05
+    static let row = 0.08
+    static let normal = 0.1
+    static let active = 0.2
+}
+
+/// 상태 배지와 크기와 글자가 같은 캡슐 버튼. 상태색 대신 강조색을 채워 누를 수 있는 것으로 구분한다.
+struct CapsuleButtonStyle: ButtonStyle {
+    enum Kind {
+        case normal
+        case prominent
+        case destructive
+    }
+
+    var kind = Kind.normal
+
+    func makeBody(configuration: Configuration) -> some View {
+        CapsuleButton(configuration: configuration, kind: kind)
+    }
+}
+
+private struct CapsuleButton: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var isHovered = false
+
+    let configuration: ButtonStyleConfiguration
+    let kind: CapsuleButtonStyle.Kind
+
+    var body: some View {
+        let isActive = isHovered || configuration.isPressed
+        configuration.label
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(foreground)
+            .padding(.horizontal, Spacing.medium)
+            .padding(.vertical, Spacing.small)
+            .background(fill.opacity(kind == .prominent ? 1 : isActive ? TintedFill.active : TintedFill.normal), in: Capsule())
+            .brightness(kind == .prominent && isActive ? -0.08 : 0)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.95 : 1)
+            .touchTarget()
+            .onHover { isHovered = $0 }
+            .animation(reduceMotion ? nil : .snappy(duration: 0.15), value: isActive)
+    }
+
+    private var foreground: AnyShapeStyle {
+        switch kind {
+        case .normal: AnyShapeStyle(.tint)
+        case .prominent: AnyShapeStyle(.onAccent)
+        // 옅은 빨강 위에서 시스템 빨강은 대비가 모자라므로 글자색을 섞는다.
+        case .destructive: AnyShapeStyle(Color.red.mix(with: .primary, by: 0.35))
+        }
+    }
+
+    private var fill: AnyShapeStyle {
+        kind == .destructive ? AnyShapeStyle(.red) : AnyShapeStyle(.tint)
+    }
+}
+
+extension ButtonStyle where Self == CapsuleButtonStyle {
+    static func capsule(_ kind: CapsuleButtonStyle.Kind = .normal) -> CapsuleButtonStyle {
+        CapsuleButtonStyle(kind: kind)
+    }
+}
+
+private struct CheckingBarStyle: ViewModifier {
+    func body(content: Content) -> some View {
+#if os(macOS)
+        content
+            .background(.fill.tertiary, in: Capsule())
+            .readableWidth()
+            .padding(Spacing.medium)
+#else
+        content
+            .glassEffect(in: RoundedRectangle(cornerRadius: Radius.large * 2))
+            .frame(maxWidth: 600)
+            .padding(.horizontal, Spacing.large)
+            .padding(.bottom, Spacing.medium)
+#endif
+    }
+}
+
+extension View {
+    /// 화면 아래에 떠 있는 막대. 위쪽 탭처럼 둥글게 묶는다.
+    func checkingBarStyle() -> some View {
+        modifier(CheckingBarStyle())
+    }
+}
+
+#Preview {
+    HStack {
+        Button("상세") {}.buttonStyle(.capsule())
+        Button("내보내기", systemImage: "square.and.arrow.up") {}.buttonStyle(.capsule(.prominent))
+        Button("삭제", systemImage: "trash") {}.buttonStyle(.capsule(.destructive))
+    }
+    .padding(Spacing.large)
+}
