@@ -10,7 +10,7 @@ enum GrowthTab: CaseIterable {
 
     var title: String {
         switch self {
-        case .consistency: "꾸준함"
+        case .consistency: "활동"
         case .exercise: "종목"
         case .oneRepMax: "1RM"
         }

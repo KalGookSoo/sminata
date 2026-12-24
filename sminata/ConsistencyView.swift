@@ -26,7 +26,7 @@ struct ConsistencyView: View {
                 ContentUnavailableView(
                     "일정이 없습니다",
                     systemImage: "flame",
-                    description: Text("일정을 마치면 꾸준함이 쌓입니다.")
+                    description: Text("일정을 마치면 활동이 쌓입니다.")
                 )
             }
         }
@@ -62,7 +62,7 @@ struct ConsistencyView: View {
     }
 }
 
-/// 꾸준함 화면 위쪽의 수치 하나.
+/// 활동 화면 위쪽의 수치 하나.
 private struct StatTile: View {
     let title: String
     let systemImage: String

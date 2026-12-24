@@ -22,7 +22,7 @@
 | UC-17 | 위젯으로 일정과 1RM 보기 | [#17](https://github.com/KalGookSoo/sminata/issues/17), [#18](https://github.com/KalGookSoo/sminata/issues/18), [#19](https://github.com/KalGookSoo/sminata/issues/19) |
 | UC-18 | PR 카드 공유 | [#21](https://github.com/KalGookSoo/sminata/issues/21), [#22](https://github.com/KalGookSoo/sminata/issues/22), [#24](https://github.com/KalGookSoo/sminata/issues/24) |
 | UC-19 | 무게 계산 | [#36](https://github.com/KalGookSoo/sminata/issues/36), [#38](https://github.com/KalGookSoo/sminata/issues/38) |
-| UC-20 | 꾸준함과 종목별 성장 확인 | [#34](https://github.com/KalGookSoo/sminata/issues/34), [#35](https://github.com/KalGookSoo/sminata/issues/35), [#43](https://github.com/KalGookSoo/sminata/issues/43) |
+| UC-20 | 활동과 종목별 성장 확인 | [#34](https://github.com/KalGookSoo/sminata/issues/34), [#35](https://github.com/KalGookSoo/sminata/issues/35), [#43](https://github.com/KalGookSoo/sminata/issues/43) |
 | UC-21 | 라이브러리에서 프로그램 추가 | [#28](https://github.com/KalGookSoo/sminata/issues/28) |
 | UC-22 | 프로그램 제안 | [#41](https://github.com/KalGookSoo/sminata/issues/41) |
 | UC-23 | 앱 정보 확인 | - |
@@ -250,7 +250,7 @@
   - 1a. 단위 변환을 열면 kg과 lb 눈금을 맞댄 자를 밀거나 숫자를 입력해 같은 무게를 확인한다.
   - 3a. 사용자가 소수점 처리를 반올림, 올림, 버림 중에서 바꾼다.
 
-## UC-20 꾸준함과 종목별 성장 확인
+## UC-20 활동과 종목별 성장 확인
 
 - **사전 조건:** 마친 일정이나 저장된 1RM 기록이 있다.
 - **기본 흐름**
