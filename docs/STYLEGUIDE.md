@@ -12,6 +12,8 @@
 | 카드 | [CardStyle.swift](../sminata/DesignSystem/CardStyle.swift) |
 | 칩, 강조색 위 글자색 | [Chip.swift](../sminata/DesignSystem/Chip.swift) |
 | 폼과 목록 줄의 버튼 | [RowButton.swift](../sminata/DesignSystem/RowButton.swift) |
+| 캡슐 버튼, 옅은 강조색의 진하기, 아래에 떠 있는 막대 | [CapsuleButton.swift](../sminata/DesignSystem/CapsuleButton.swift) |
+| 선택 타일, 고른 개수 | [SelectionTile.swift](../sminata/DesignSystem/SelectionTile.swift) |
 | 상태 배지, 상태 기호 | [StatusBadge.swift](../sminata/DesignSystem/StatusBadge.swift) |
 | PR 카드 이미지 | [PRCardStyle.swift](../sminata/DesignSystem/PRCardStyle.swift) |
 
@@ -30,6 +32,8 @@
 - 상태마다 기호는 하나다. 배지는 기호(`systemImage`)를, 캘린더는 같은 기호를 원에 넣은 표시(`markImage`)를 쓴다. 상태 기호를 화면에서 따로 정하지 않는다.
 - 본문과 배경은 시스템 색(`.primary`, `.secondary` 등)을 쓴다.
 - 강조색 위의 글자와 아이콘은 `.onAccent`를 쓴다. 흰색으로 고정하면 다크 모드에서 대비가 모자란다.
+- 고를 수 있는 줄은 `SelectionTile`로 시작한다. 고르면 타일을 강조색으로 채우고 줄에 옅은 강조색을 깐다. 원 모양 체크는 상태 표시와 헷갈리므로 쓰지 않는다.
+- 줄 안의 버튼과 막대의 버튼은 `.capsule()` 스타일을 쓴다. 상태 배지와 크기는 같고, 상태색 대신 강조색을 채워 구분한다.
 - 삭제 버튼은 `role: .destructive`로 둔다. 목록에서 한 항목을 밀어 지울 때는 바로 지우고, 여러 기록을 한꺼번에 지우거나 상세 화면에서 지울 때는 `confirmationDialog`로 먼저 묻는다. 확인을 기다리는 밀기 버튼은 줄이 먼저 사라지지 않도록 `role` 대신 `.tint(.red)`로 칠한다.
 - 새 색을 추가할 때는 라이트 모드와 다크 모드 값을 모두 정한다.
 

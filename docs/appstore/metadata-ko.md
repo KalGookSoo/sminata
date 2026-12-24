@@ -105,7 +105,7 @@ PURPOSE AND AUDIENCE
 Sminata is a workout log for people who do strength training (weightlifting, powerlifting, CrossFit-style and gym training). Instead of fixed exercise and unit lists, users write exercise, load, reps, sets and plan as free text, the way they already do in a notebook (e.g. "60kg", "bodyweight", "E2MOM"). Users plan a workout, record the result and success afterwards, review history on a calendar, and track their one-rep max (1RM) per exercise on a growth chart. No sign-up, ads or analytics.
 
 HOW TO USE
-- Workouts tab (일정): "+" (일정 추가) adds a workout. Open it to enter the result and success/failure. Plans and results can include web links, shown as preview cards.
+- Workouts tab (일정): "+" (일정 추가) adds a workout. Tap "상세" (Details) on its row to enter the result and success/failure. Plans and results can include web links, shown as preview cards.
 - Program library: Workouts tab > "프로그램" (books icon) > "1RM 갱신 프로그램" > pick a start date > add.
 - Growth tab (성장): add a 1RM record to see the chart, percentage table and a shareable PR card.
 - Tools tab (도구): percentage calculator and kg/lb converter.
@@ -116,7 +116,7 @@ HOW TO USE
 HEALTHKIT (Guideline 2.5.1)
 HealthKit is clearly identified in the UI:
 - Settings tab: "Apple 건강" (Apple Health) section with the button "Apple 건강으로 내보내기" and a note that the app uses HealthKit to save a day's completed workouts to Apple Health as a Traditional Strength Training workout and does not read health data.
-- Workouts tab > Select (선택, checkmark icon) > choose workouts > Export (내보내기) > "Apple 건강" (heart icon).
+- Workouts tab > tap workouts to select them > Export (내보내기) in the bar at the bottom > "Apple 건강" (heart icon).
 - The export screen is titled "Apple 건강으로 내보내기" and states that it uses HealthKit.
 Write-only (workouts). Permission is requested only when the user taps Export. Hidden where Health data is unavailable (Mac). Only days with an entered result can be exported. The attached screen recording shows these screens.
 
