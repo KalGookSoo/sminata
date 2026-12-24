@@ -15,6 +15,8 @@ struct WorkoutListView: View {
     private var records: [OneRepMax]
 
     @Binding var selection: WorkoutLog.ID?
+    /// 선택 모드에서 고른 일정. 선택 모드가 아니면 `nil`이다.
+    @Binding var checked: Set<WorkoutLog.ID>?
     @Binding var showsCalendar: Bool
     /// 캘린더에서 고른 날.
     @Binding var day: Date
@@ -22,18 +24,16 @@ struct WorkoutListView: View {
     @Binding var scrollsToToday: Bool
     @Binding var isAdding: Bool
 
-    @State private var isExporting = false
+    @State private var export: WorkoutExport?
+#if os(macOS)
+    @State private var sharingItems: [Any]?
+#endif
+    @State private var isConfirmingDelete = false
     @State private var isBrowsingPrograms = false
     @State private var isDeleteFailed = false
 
     var body: some View {
-        Group {
-            if showsCalendar {
-                calendar
-            } else {
-                list
-            }
-        }
+        content
         .topTabs("보기", selection: $showsCalendar) {
             Text("목록").tag(false)
             Text("캘린더").tag(true)
@@ -45,38 +45,54 @@ struct WorkoutListView: View {
                     .id(log.id)
             }
         }
-        .screenTitle("일정", isCompact: showsCalendar)
+        .screenTitle(checked == nil ? "일정" : "일정 선택", isCompact: showsCalendar)
         .overlay {
             if logs.isEmpty && !showsCalendar {
                 ContentUnavailableView("일정이 없습니다", systemImage: "square.and.pencil")
             }
         }
         .toolbar {
-            ToolbarItem {
-                Button("프로그램", systemImage: "books.vertical") {
-                    isBrowsingPrograms = true
+            if checked == nil {
+                ToolbarItem {
+                    Button("프로그램", systemImage: "books.vertical") {
+                        isBrowsingPrograms = true
+                    }
+                    .help("프로그램")
                 }
-                .help("프로그램")
-            }
-            ToolbarItem {
-                Button("내보내기", systemImage: "square.and.arrow.up") {
-                    isExporting = true
+                ToolbarItem {
+                    Button("선택", systemImage: "checkmark.circle") {
+                        checked = []
+                    }
+                    .help("선택")
+                    .disabled(visibleLogs.isEmpty)
                 }
-                .help("내보내기")
-                .disabled(logs.isEmpty)
-            }
-            ToolbarItem(placement: .primaryAction) {
-                Button("일정 추가", systemImage: "plus") {
-                    isAdding = true
+                ToolbarItem(placement: .primaryAction) {
+                    Button("일정 추가", systemImage: "plus") {
+                        isAdding = true
+                    }
+                    .help("일정 추가")
                 }
-                .help("일정 추가")
+            } else {
+                ToolbarItem(placement: .primaryAction) {
+                    Button("취소") { checked = nil }
+                }
             }
         }
+#if !os(macOS)
+        .toolbar {
+            if !checkedLogs.isEmpty {
+                ToolbarItem(placement: .bottomBar) { exportButton }
+                ToolbarSpacer(.flexible, placement: .bottomBar)
+                ToolbarItem(placement: .bottomBar) { checkedCount }
+                ToolbarSpacer(.flexible, placement: .bottomBar)
+                ToolbarItem(placement: .bottomBar) { deleteButton }
+            }
+        }
+        .toolbar(checkedLogs.isEmpty ? .automatic : .hidden, for: .tabBar)
+#endif
+        .workoutExportSheet($export) { checked = nil }
         .sheet(isPresented: $isAdding) {
             WorkoutEditorView(date: showsCalendar ? day : today)
-        }
-        .sheet(isPresented: $isExporting) {
-            WorkoutExportView()
         }
         .sheet(isPresented: $isBrowsingPrograms) {
             ProgramLibraryView()
@@ -84,7 +100,77 @@ struct WorkoutListView: View {
         .alert("삭제하지 못했습니다", isPresented: $isDeleteFailed) {}
     }
 
+    /// 지금 화면에서 고를 수 있는 일정.
+    private var visibleLogs: [WorkoutLog] {
+        guard showsCalendar else { return logs }
+        let storedDay = day.storedDay()
+        return logs.filter { $0.storedDay == storedDay }
+    }
+
+    /// 고른 뒤에 다른 기기에서 삭제되거나 날짜가 바뀌어 보이지 않는 일정은 뺀다.
+    private var checkedLogs: [WorkoutLog] {
+        guard let checked else { return [] }
+        return visibleLogs.filter { checked.contains($0.id) }
+    }
+
+    private var exportButton: some View {
 #if os(macOS)
+        WorkoutExportButton(logs: checkedLogs, export: $export, sharingItems: $sharingItems) { checked = nil }
+#else
+        WorkoutExportButton(logs: checkedLogs, export: $export) { checked = nil }
+#endif
+    }
+
+    private var checkedCount: some View {
+        Text("\(checkedLogs.count)개 선택")
+            .monospacedDigit()
+            .fixedSize()
+    }
+
+    private var deleteButton: some View {
+        Button("삭제", systemImage: "trash", role: .destructive) {
+            isConfirmingDelete = true
+        }
+        .help("삭제")
+        .confirmationDialog(
+            "일정 \(checkedLogs.count)개를 삭제할까요?", isPresented: $isConfirmingDelete, titleVisibility: .visible
+        ) {
+            Button("삭제", role: .destructive) { delete(checkedLogs) }
+        }
+    }
+
+    @ViewBuilder
+    private var mainView: some View {
+        if showsCalendar {
+            calendar
+        } else {
+            list
+        }
+    }
+
+#if os(macOS)
+    private var content: some View {
+        VStack(spacing: 0) {
+            mainView
+            // 공유 창이 붙어 있는 뷰이므로 고른 일정이 없어도 없애지 않는다.
+            VStack(spacing: 0) {
+                if !checkedLogs.isEmpty {
+                    Divider()
+                    HStack {
+                        exportButton.fixedSize()
+                        Spacer()
+                        checkedCount
+                        Spacer()
+                        deleteButton
+                    }
+                    .padding(Spacing.large)
+                    .readableWidth()
+                }
+            }
+            .background(SharingPicker(items: $sharingItems))
+        }
+    }
+
     /// 월간 캘린더와 고른 날의 일정. 날짜 칸에 종목이 들어가도록 창을 이보다 작게 줄일 수 없다.
     private var calendar: some View {
         HStack(spacing: 0) {
@@ -95,6 +181,8 @@ struct WorkoutListView: View {
         }
     }
 #else
+    private var content: some View { mainView }
+
     /// 고른 날의 일정은 iPhone에서 캘린더 아래에, iPad에서 옆에 보여 준다.
     @ViewBuilder
     private var calendar: some View {
@@ -117,7 +205,7 @@ struct WorkoutListView: View {
 #endif
 
     private var dayList: some View {
-        WorkoutDayList(day: day, logs: logs, records: records, selection: $selection, onDelete: delete)
+        WorkoutDayList(day: day, logs: logs, records: records, selection: $selection, checked: $checked, onDelete: delete)
     }
 
     @ViewBuilder
@@ -127,14 +215,21 @@ struct WorkoutListView: View {
         ScrollViewReader { proxy in
             List(selection: $selection) {
                 if !todayPlans.isEmpty {
-                    Section("오늘 예정") { rows(todayPlans) }
+                    Section {
+                        rows(todayPlans)
+                    } header: {
+                        CheckableSectionHeader(title: "오늘 예정", logs: todayPlans, checked: $checked)
+                    }
                 }
                 ForEach(WorkoutLog.groupedByDay(others), id: \.date) { day in
                     Section {
                         rows(day.logs)
                     } header: {
-                        Text(day.date, format: .dateTime.year().month().day().weekday())
-                            .monospacedDigit()
+                        CheckableSectionHeader(
+                            title: day.date.formatted(.dateTime.year().month().day().weekday()),
+                            logs: day.logs,
+                            checked: $checked
+                        )
                     }
                 }
             }
@@ -151,11 +246,9 @@ struct WorkoutListView: View {
 
     private func rows(_ logs: [WorkoutLog]) -> some View {
         ForEach(logs) { log in
-            WorkoutRow(log: log)
+            CheckableWorkoutRow(log: log, checked: $checked)
         }
-        .onDelete { offsets in
-            delete(offsets.map { logs[$0] })
-        }
+        .onDelete(perform: checked == nil ? { offsets in delete(offsets.map { logs[$0] }) } : nil)
     }
 
     private func delete(_ targets: [WorkoutLog]) {
@@ -165,6 +258,7 @@ struct WorkoutListView: View {
         withAnimation {
             do {
                 try modelContext.deleteAndSave(targets)
+                checked = nil
             } catch {
                 isDeleteFailed = true
             }

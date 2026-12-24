@@ -37,6 +37,8 @@ struct ContentView: View {
 #endif
     @State private var screen = Screen.workouts
     @State private var selectedLog: WorkoutLog.ID?
+    /// 내보내거나 삭제하려고 고른 일정. 선택 모드가 아니면 `nil`이다.
+    @State private var checkedLogs: Set<WorkoutLog.ID>?
     @State private var selectedExercise: String?
     @State private var selectedTool = Tool.percentage
     @State private var selectedGrowthTab = GrowthTab.consistency
@@ -82,7 +84,12 @@ struct ContentView: View {
             } message: { message in
                 Text(message)
             }
-            .onChange(of: selectedDay) { selectedLog = nil }
+            .onChange(of: selectedDay) {
+                selectedLog = nil
+                checkedLogs = nil
+            }
+            .onChange(of: showsCalendar) { checkedLogs = nil }
+            .onChange(of: screen) { checkedLogs = nil }
             .removesDuplicates()
             .updatesWidgets()
             .environment(\.today, today)
@@ -100,6 +107,7 @@ struct ContentView: View {
     }
 
     private func open(_ link: WidgetLink) {
+        checkedLogs = nil
         switch link {
         case .today:
             screen = .workouts
@@ -210,6 +218,7 @@ struct ContentView: View {
         case .workouts:
             WorkoutListView(
                 selection: $selectedLog,
+                checked: $checkedLogs,
                 showsCalendar: $showsCalendar,
                 day: $selectedDay,
                 scrollsToToday: $scrollsToToday,

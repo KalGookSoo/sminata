@@ -8,6 +8,7 @@ struct WorkoutDayList: View {
     let logs: [WorkoutLog]
     let records: [OneRepMax]
     @Binding var selection: WorkoutLog.ID?
+    @Binding var checked: Set<WorkoutLog.ID>?
     let onDelete: ([WorkoutLog]) -> Void
 
     @State private var isAdding = false
@@ -22,18 +23,19 @@ struct WorkoutDayList: View {
                     Text("일정이 없습니다").foregroundStyle(.secondary)
                 }
                 ForEach(logs) { log in
-                    WorkoutRow(log: log)
+                    CheckableWorkoutRow(log: log, checked: $checked)
                 }
-                .onDelete { offsets in
-                    onDelete(offsets.map { logs[$0] })
+                .onDelete(perform: checked == nil ? { offsets in onDelete(offsets.map { logs[$0] }) } : nil)
+                if checked == nil {
+                    Button("일정 추가", systemImage: "plus") {
+                        isAdding = true
+                    }
+                    .foregroundStyle(.tint)
                 }
-                Button("일정 추가", systemImage: "plus") {
-                    isAdding = true
-                }
-                .foregroundStyle(.tint)
             } header: {
-                Text(day, format: .dateTime.year().month().day().weekday())
-                    .monospacedDigit()
+                CheckableSectionHeader(
+                    title: day.formatted(.dateTime.year().month().day().weekday()), logs: logs, checked: $checked
+                )
             }
             if !records.isEmpty {
                 Section("1RM 달성") {

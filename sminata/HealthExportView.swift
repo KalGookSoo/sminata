@@ -8,6 +8,8 @@ struct HealthExportView: View {
     @Environment(\.dismiss) private var dismiss
     @Query private var logs: [WorkoutLog]
 
+    private let onExported: () -> Void
+
     /// 운동일과 시작 시각.
     @State private var start: Date
     @State private var minutes = 60
@@ -17,7 +19,8 @@ struct HealthExportView: View {
     @State private var isDenied = false
     @State private var errorMessage: String?
 
-    init(date: Date) {
+    init(date: Date, onExported: @escaping () -> Void = {}) {
+        self.onExported = onExported
         // 일지에는 시각이 없으므로 방금 한 시간 운동을 마친 것으로 채운다.
         let time = Calendar.current.dateComponents([.hour, .minute], from: .now.addingTimeInterval(-3600))
         let start = Calendar.current.date(bySettingHour: time.hour!, minute: time.minute!, second: 0, of: date)
@@ -67,7 +70,10 @@ struct HealthExportView: View {
                 }
             }
             .alert("내보냈습니다", isPresented: $isDone) {
-                Button("확인") { dismiss() }
+                Button("확인") {
+                    onExported()
+                    dismiss()
+                }
             }
             .alert("건강 앱에 쓸 수 있는 권한이 없습니다", isPresented: $isDenied) {
             } message: {

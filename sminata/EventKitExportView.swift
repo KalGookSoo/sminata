@@ -15,6 +15,7 @@ struct EventKitExportView: View {
     @Environment(\.openURL) private var openURL
 
     private let logs: [WorkoutLog]
+    private let onExported: () -> Void
     @State private var exporter: EventKitExporter
     /// 마지막으로 고른 캘린더나 목록. 다시 내보낼 때 항목이 기본 캘린더로 옮겨지지 않게 한다.
     @AppStorage private var savedCalendarID: String
@@ -26,8 +27,9 @@ struct EventKitExportView: View {
     @State private var result: EventKitExporter.Result?
     @State private var errorMessage: String?
 
-    init(target: EventKitTarget, logs: [WorkoutLog]) {
+    init(target: EventKitTarget, logs: [WorkoutLog], onExported: @escaping () -> Void) {
         self.logs = logs
+        self.onExported = onExported
         _exporter = State(initialValue: EventKitExporter(target: target))
         _savedCalendarID = AppStorage(wrappedValue: "", "exportCalendar.\(target)")
     }
@@ -61,7 +63,10 @@ struct EventKitExportView: View {
                 }
             }
             .alert("내보냈습니다", isPresented: Binding { result != nil } set: { _ in }, presenting: result) { _ in
-                Button("확인") { dismiss() }
+                Button("확인") {
+                    onExported()
+                    dismiss()
+                }
             } message: { result in
                 Text("새로 만듦 \(result.createdCount)개, 갱신 \(result.updatedCount)개")
             }
