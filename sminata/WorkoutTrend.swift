@@ -88,14 +88,27 @@ struct WorkoutTrend {
     init(logs: [WorkoutLog], today: Date, calendar: Calendar = .current) {
         self.today = today
         self.calendar = calendar
-        let lastDay = today.storedDay()
         var daysByExercise: [String: Set<Date>] = [:]
-        for log in logs where log.storedDay <= lastDay && log.progress(on: log.date).isDone {
-            daysByExercise[log.exercise.trimmingCharacters(in: .whitespacesAndNewlines), default: []].insert(log.date)
+        for log in logs where Self.isPerformed(log, by: today) {
+            daysByExercise[Self.name(of: log), default: []].insert(log.date)
         }
         days = daysByExercise.values.reduce(into: []) { $0.formUnion($1) }
         daysByExercise[""] = nil
         self.daysByExercise = daysByExercise
+    }
+
+    /// 한 종목을 마친 일정 전체. 최신 운동일부터 정렬한다.
+    static func performances(of exercise: String, in logs: [WorkoutLog], today: Date) -> [WorkoutLog] {
+        logs.filter { name(of: $0) == exercise && isPerformed($0, by: today) }.sorted(using: WorkoutLog.listOrder)
+    }
+
+    /// 오늘까지 마친 일정인지.
+    private static func isPerformed(_ log: WorkoutLog, by today: Date) -> Bool {
+        log.storedDay <= today.storedDay() && log.progress(on: log.date).isDone
+    }
+
+    private static func name(of log: WorkoutLog) -> String {
+        log.exercise.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     /// 진행 중인 기간을 포함한 최근 12주나 12개월. 지난 기간부터 정렬되어 있다.

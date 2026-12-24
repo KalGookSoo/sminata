@@ -16,10 +16,7 @@ struct ConsistencyView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.large) {
                 summary(snapshot)
-                if !logs.isEmpty {
-                    WorkoutTrendCard(trend: trend)
-                    ExerciseFrequencyCard(trend: trend, today: today)
-                }
+                if !logs.isEmpty { WorkoutTrendCard(trend: trend) }
             }
             .padding(Spacing.large)
         }

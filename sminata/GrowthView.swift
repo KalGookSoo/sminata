@@ -5,11 +5,13 @@ import SwiftUI
 /// 성장 화면에서 위쪽 탭으로 고르는 보기.
 enum GrowthTab: CaseIterable {
     case consistency
+    case exercise
     case oneRepMax
 
     var title: String {
         switch self {
         case .consistency: "꾸준함"
+        case .exercise: "종목"
         case .oneRepMax: "1RM"
         }
     }
@@ -25,6 +27,7 @@ struct GrowthView: View {
         Group {
             switch tab {
             case .consistency: ConsistencyView()
+            case .exercise: ExerciseListView()
             case .oneRepMax: OneRepMaxListView(selection: $selection, isAdding: $isAdding)
             }
         }

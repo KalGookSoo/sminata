@@ -147,4 +147,31 @@ struct WorkoutTrendTests {
         #expect(trend.frequencies(in: .all, by: .mostFrequent).map(\.exercise) == ["다", "가", "나", "라"])
         #expect(trend.frequencies(in: .all, by: .leastRecent).map(\.exercise) == ["라", "다", "가", "나"])
     }
+
+    @Test func 한_종목을_마친_일정만_최신순으로_모은다() {
+        let today = day(2026, 3, 4)
+        let logs = [
+            WorkoutLog(date: day(2024, 1, 1), exercise: "백스쿼트", load: "1", status: .success),
+            WorkoutLog(date: today, exercise: " 백스쿼트\n", load: "4", status: .failure, createdAt: today.addingTimeInterval(1)),
+            WorkoutLog(date: today, exercise: "백스쿼트", load: "3", result: "가볍다", createdAt: today),
+            WorkoutLog(date: day(2026, 3, 3), exercise: "백스쿼트", load: "2", status: .success),
+            // 이름이 다르거나 예정, 미수행, 오늘 이후인 일정은 뺀다.
+            WorkoutLog(date: today, exercise: "백 스쿼트", load: "다른 종목", status: .success),
+            WorkoutLog(date: today, exercise: "백스쿼트", load: "예정"),
+            WorkoutLog(date: day(2026, 3, 2), exercise: "백스쿼트", load: "미수행"),
+            WorkoutLog(date: day(2026, 3, 5), exercise: "백스쿼트", load: "미래", status: .success),
+        ]
+        #expect(WorkoutTrend.performances(of: "백스쿼트", in: logs, today: today).map(\.load) == ["3", "4", "2", "1"])
+        #expect(WorkoutTrend.performances(of: "풀업", in: logs, today: today).isEmpty)
+    }
+
+    @Test func 한_종목의_달별_운동한_날_수를_센다() {
+        let today = day(2026, 3, 4)
+        let logs = [
+            done(today), done(today, "백스쿼트 "), done(day(2026, 3, 1)), done(day(2026, 1, 31)), done(day(2025, 3, 31)),
+            done(day(2026, 3, 2), "풀업"), done(day(2026, 2, 2), "풀업"),
+        ]
+        let performances = WorkoutTrend.performances(of: "백스쿼트", in: logs, today: today)
+        #expect(trend(performances, today: today).periods(by: .month).map(\.dayCount) == [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2])
+    }
 }
