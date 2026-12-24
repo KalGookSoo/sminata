@@ -73,8 +73,8 @@ struct WorkoutTrendChart: View {
             ForEach(periods.indices, id: \.self) { index in
                 let isCurrent = index == periods.count - 1
                 BarMark(x: .value("기간", labels[index]), y: .value("운동한 날", periods[index].dayCount))
-                    // 그래프 안의 .primary는 강조색으로 바뀌므로 색을 직접 가리킨다.
-                    .foregroundStyle(Color.primary.opacity(isCurrent ? 0.4 : 1))
+                    // 투명하게 하면 뒤의 눈금선이 비치므로 흐린 색을 따로 쓴다.
+                    .foregroundStyle(isCurrent ? Color.chartBarCurrent : Color.chartBar)
                     .accessibilityLabel(accessibilityLabel(periods[index].start, isCurrent: isCurrent))
                     .accessibilityValue("\(periods[index].dayCount)일")
             }
