@@ -16,9 +16,10 @@ struct ConsistencyView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.large) {
                 summary(snapshot)
-                if !logs.isEmpty { WorkoutTrendCard(trend: trend) }
-                heatmap(snapshot)
-                if !logs.isEmpty { ExerciseFrequencyCard(trend: trend, today: today) }
+                if !logs.isEmpty {
+                    WorkoutTrendCard(trend: trend)
+                    ExerciseFrequencyCard(trend: trend, today: today)
+                }
             }
             .padding(Spacing.large)
         }
@@ -61,25 +62,6 @@ struct ConsistencyView: View {
             HStack(alignment: .top, spacing: Spacing.large) { tiles }
             VStack(spacing: Spacing.large) { tiles }
         }
-    }
-
-    private func heatmap(_ snapshot: WidgetSnapshot) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.medium) {
-            Text("최근 20주")
-                .font(.headline)
-                .accessibilityAddTraits(.isHeader)
-            Text("한 칸은 하루, 한 열은 한 주이고 오른쪽 끝이 이번 주입니다. 그날 마친 일정이 많을수록 진합니다.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            ConsistencyHeatmap(snapshot: snapshot, date: today)
-                // 스무 주와 일주일의 비율에 맞춰 칸을 정사각형에 가깝게 한다.
-                .aspectRatio(20 / 7, contentMode: .fit)
-                .padding(.vertical, Spacing.small)
-            ConsistencyHeatmapLegend()
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .cardStyle()
     }
 }
 

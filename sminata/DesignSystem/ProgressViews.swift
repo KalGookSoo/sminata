@@ -59,23 +59,3 @@ struct ConsistencyHeatmap: View {
         .accessibilityLabel("최근 20주 동안 \(weeks.joined().count { $0 <= date && (days[$0.storedDay()]?.doneCount ?? 0) > 0 })일 운동")
     }
 }
-
-/// 히트맵의 칸이 하루에 마친 일정 몇 개를 뜻하는지.
-struct ConsistencyHeatmapLegend: View {
-    var body: some View {
-        HStack(spacing: Spacing.medium) {
-            ForEach(ConsistencyHeatmap.levels, id: \.self) { count in
-                HStack(spacing: Spacing.small) {
-                    ConsistencyHeatmap.cell(doneCount: count)
-                        .frame(width: Spacing.large, height: Spacing.large)
-                    Text(count == ConsistencyHeatmap.levels.upperBound ? "\(count)개 이상" : "\(count)개")
-                }
-            }
-        }
-        .font(.caption)
-        .foregroundStyle(.secondary)
-        .monospacedDigit()
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("하루에 마친 일정이 많을수록 진하게 칠합니다")
-    }
-}
