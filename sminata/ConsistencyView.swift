@@ -12,10 +12,13 @@ struct ConsistencyView: View {
 
     var body: some View {
         let snapshot = WidgetSnapshot(logs: logs, records: [])
+        let trend = WorkoutTrend(logs: logs, today: today, calendar: calendar)
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.large) {
                 summary(snapshot)
+                if !logs.isEmpty { WorkoutTrendCard(trend: trend) }
                 heatmap(snapshot)
+                if !logs.isEmpty { ExerciseFrequencyCard(trend: trend, today: today) }
             }
             .padding(Spacing.large)
         }
