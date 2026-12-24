@@ -13,22 +13,21 @@ struct ConsistencyView: View {
     var body: some View {
         let snapshot = WidgetSnapshot(logs: logs, records: [])
         let trend = WorkoutTrend(logs: logs, today: today, calendar: calendar)
-        ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.large) {
-                summary(snapshot)
-                if !logs.isEmpty { WorkoutTrendCard(trend: trend) }
+        if logs.isEmpty {
+            ContentUnavailableView(
+                "일정이 없습니다",
+                systemImage: "flame",
+                description: Text("일정을 마치면 활동이 쌓입니다.")
+            )
+        } else {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Spacing.large) {
+                    summary(snapshot)
+                    WorkoutTrendCard(trend: trend)
+                }
+                .padding(Spacing.large)
             }
-            .padding(Spacing.large)
-        }
-        .readableWidth()
-        .overlay {
-            if logs.isEmpty {
-                ContentUnavailableView(
-                    "일정이 없습니다",
-                    systemImage: "flame",
-                    description: Text("일정을 마치면 활동이 쌓입니다.")
-                )
-            }
+            .readableWidth()
         }
     }
 
