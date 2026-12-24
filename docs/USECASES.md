@@ -22,7 +22,7 @@
 | UC-17 | 위젯으로 일정과 1RM 보기 | [#17](https://github.com/KalGookSoo/sminata/issues/17), [#18](https://github.com/KalGookSoo/sminata/issues/18), [#19](https://github.com/KalGookSoo/sminata/issues/19) |
 | UC-18 | PR 카드 공유 | [#21](https://github.com/KalGookSoo/sminata/issues/21), [#22](https://github.com/KalGookSoo/sminata/issues/22), [#24](https://github.com/KalGookSoo/sminata/issues/24) |
 | UC-19 | 무게 계산 | [#36](https://github.com/KalGookSoo/sminata/issues/36), [#38](https://github.com/KalGookSoo/sminata/issues/38) |
-| UC-20 | 종목별 성장 확인 | [#34](https://github.com/KalGookSoo/sminata/issues/34), [#35](https://github.com/KalGookSoo/sminata/issues/35) |
+| UC-20 | 꾸준함과 종목별 성장 확인 | [#34](https://github.com/KalGookSoo/sminata/issues/34), [#35](https://github.com/KalGookSoo/sminata/issues/35), [#43](https://github.com/KalGookSoo/sminata/issues/43) |
 | UC-21 | 라이브러리에서 프로그램 추가 | [#28](https://github.com/KalGookSoo/sminata/issues/28) |
 | UC-22 | 프로그램 제안 | [#41](https://github.com/KalGookSoo/sminata/issues/41) |
 | UC-23 | 앱 정보 확인 | - |
@@ -247,17 +247,22 @@
   - 1a. 단위 변환을 열면 kg과 lb 눈금을 맞댄 자를 밀거나 숫자를 입력해 같은 무게를 확인한다.
   - 3a. 사용자가 소수점 처리를 반올림, 올림, 버림 중에서 바꾼다.
 
-## UC-20 종목별 성장 확인
+## UC-20 꾸준함과 종목별 성장 확인
 
-- **사전 조건:** 저장된 1RM 기록이 있다.
+- **사전 조건:** 마친 일정이나 저장된 1RM 기록이 있다.
 - **기본 흐름**
-  1. 사용자가 성장 화면을 열어 몇 주째 이어서 운동했는지와 이번 주 일정을 얼마나 마쳤는지 확인하고, 종목을 고른다.
-  2. 앱이 달성일에 따른 1RM 변화를 그래프로 보여 주고, 그 아래에 이력과 직전 기록과의 차이를 보여 준다.
-  3. 사용자가 퍼센트 표를 펼치면 앱이 최신 1RM의 50%부터 100%까지 무게를 보여 준다.
+  1. 사용자가 성장 화면을 열어 몇 주째 이어서 운동했는지와 이번 주 일정을 얼마나 마쳤는지 확인한다.
+  2. 앱이 최근 12주나 12개월 동안 운동한 날 수를 막대그래프로 보여 주고, 이번 주나 이번 달을 지난 기간의 같은 시점까지와 비교한다.
+  3. 앱이 고른 기간에 종목마다 운동한 날 수와 마지막으로 한 날을 보여 준다. 사용자는 기간과 정렬을 바꿀 수 있다.
+  4. 사용자가 1RM에서 종목을 고른다.
+  5. 앱이 달성일에 따른 1RM 변화를 그래프로 보여 주고, 그 아래에 이력과 직전 기록과의 차이를 보여 준다.
+  6. 사용자가 퍼센트 표를 펼치면 앱이 최신 1RM의 50%부터 100%까지 무게를 보여 준다.
 - **대안 흐름**
-  - 2a. 무게를 읽을 수 있는 기록이 하나뿐이면 그래프 대신 안내를 보여 준다.
-  - 2b. 단위가 없거나 무게로 읽을 수 없는 기록은 그래프에서 빼고 개수를 알린다.
-  - 3a. 최신 1RM을 무게로 읽을 수 없으면 표 대신 이유를 알린다.
+  - 2a. 비교할 지난 기간이 없으면 비교를 보여 주지 않는다.
+  - 3a. 고른 기간에 마친 일정이 없으면 안내를 보여 준다.
+  - 5a. 무게를 읽을 수 있는 기록이 하나뿐이면 그래프 대신 안내를 보여 준다.
+  - 5b. 단위가 없거나 무게로 읽을 수 없는 기록은 그래프에서 빼고 개수를 알린다.
+  - 6a. 최신 1RM을 무게로 읽을 수 없으면 표 대신 이유를 알린다.
 
 ## UC-21 라이브러리에서 프로그램 추가
 
