@@ -30,6 +30,8 @@ struct WorkoutListView: View {
 #endif
     @State private var focusedRow: WorkoutLog.ID?
     @State private var isBrowsingPrograms = false
+    @State private var isConfirmingDelete = false
+    @State private var isDeleteConfirmed = false
     @State private var isDeleteFailed = false
 
     var body: some View {
@@ -72,6 +74,14 @@ struct WorkoutListView: View {
         .sheet(isPresented: $isBrowsingPrograms) {
             ProgramLibraryView()
         }
+        // 지운 일정이 확인 화면에서 먼저 사라지거나 실패 알림이 가려지지 않도록, 화면이 닫힌 뒤에 삭제한다.
+        .sheet(isPresented: $isConfirmingDelete) {
+            guard isDeleteConfirmed else { return }
+            isDeleteConfirmed = false
+            delete(checkedLogs)
+        } content: {
+            WorkoutDeleteView(logs: checkedLogs) { isDeleteConfirmed = true }
+        }
         .alert("삭제하지 못했습니다", isPresented: $isDeleteFailed) {}
     }
 
@@ -93,7 +103,7 @@ struct WorkoutListView: View {
                 CheckingBar(logs: checkedLogs, exportButton: exportButton(checkedLogs)) {
                     checking.clear()
                 } onDelete: {
-                    delete(checkedLogs)
+                    isConfirmingDelete = true
                 }
                 .checkingBarStyle()
                 .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))

@@ -74,17 +74,9 @@ struct WorkoutCheckingTests {
         #expect(checking.ids == [order[0]])
     }
 
-    @Test func 날짜를_한_번씩_지난_날짜부터_적고_많으면_줄인다() {
+    @Test func 같은_날의_일정은_하루로_센다() {
         let logs = [date(2026, 12, 25), date(2026, 12, 23), date(2026, 12, 23), date(2025, 12, 31)]
             .map { WorkoutLog(date: $0, exercise: "백스쿼트") }
         #expect(WorkoutLog.dayCount(of: logs) == 3)
-        let days = [
-            date(2025, 12, 31).formatted(.dateTime.year().month().day()),
-            date(2026, 12, 23).formatted(.dateTime.month().day()),
-            date(2026, 12, 25).formatted(.dateTime.month().day()),
-        ]
-        let today = date(2026, 12, 24)
-        #expect(WorkoutLog.daysText(of: logs, today: today) == days.joined(separator: ", "))
-        #expect(WorkoutLog.daysText(of: logs, today: today, limit: 2) == "\(days[0]), \(days[1]) 외 1일")
     }
 }

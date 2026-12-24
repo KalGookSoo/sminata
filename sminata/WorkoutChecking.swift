@@ -52,19 +52,6 @@ extension WorkoutLog {
     static func dayCount(of logs: [WorkoutLog]) -> Int {
         Set(logs.map(\.storedDay)).count
     }
-
-    /// 지난 날짜부터 이어 적은 운동일. 날짜가 많으면 나머지는 날 수만 적고, 올해가 아니면 연도도 적는다.
-    static func daysText(of logs: [WorkoutLog], today: Date, limit: Int = 5) -> String {
-        let days = Set(logs.map(\.date)).sorted()
-        let text = days.prefix(limit)
-            .map { day in
-                let isThisYear = Calendar.current.isDate(day, equalTo: today, toGranularity: .year)
-                let format = Date.FormatStyle.dateTime.month().day()
-                return day.formatted(isThisYear ? format : format.year())
-            }
-            .joined(separator: ", ")
-        return days.count > limit ? "\(text) 외 \(days.count - limit)일" : text
-    }
 }
 
 /// 누르면 고르고, 상세 버튼으로 여는 일정.
@@ -95,9 +82,8 @@ struct CheckableWorkoutRow: View {
             : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 0))
         layout {
             Button(action: press) {
-                HStack(spacing: Spacing.medium) {
-                    SelectionTile(name: log.exercise, isSelected: isChecked)
-                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.medium) {
+                    SelectionMark(isSelected: isChecked)
                     WorkoutRow(log: log)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -208,9 +194,6 @@ struct CheckableSectionHeader: View {
 
 /// 고른 일정이 있을 때 화면 아래에 두는 막대.
 struct CheckingBar<ExportButton: View>: View {
-    @Environment(\.today) private var today
-    @State private var isConfirmingDelete = false
-
     let logs: [WorkoutLog]
     let exportButton: ExportButton
     let onClear: () -> Void
@@ -229,13 +212,6 @@ struct CheckingBar<ExportButton: View>: View {
             .padding(.vertical, Spacing.medium)
         }
         .padding(.horizontal, Spacing.medium)
-        .confirmationDialog(
-            "\(WorkoutLog.dayCount(of: logs))일의 일정 \(logs.count)개를 삭제할까요?", isPresented: $isConfirmingDelete, titleVisibility: .visible
-        ) {
-            Button("삭제", role: .destructive, action: onDelete)
-        } message: {
-            Text(WorkoutLog.daysText(of: logs, today: today))
-        }
     }
 
     @ViewBuilder
@@ -278,7 +254,7 @@ struct CheckingBar<ExportButton: View>: View {
     }
 
     private var deleteButton: some View {
-        Button("삭제", systemImage: "trash", role: .destructive) { isConfirmingDelete = true }
+        Button("삭제", systemImage: "trash", role: .destructive, action: onDelete)
             .buttonStyle(.capsule(.destructive))
             .help("삭제")
             .fixedSize()
