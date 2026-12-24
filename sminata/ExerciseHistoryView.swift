@@ -82,6 +82,12 @@ private struct PerformanceRow: View {
                 .fixedSize(horizontal: false, vertical: true)
             }
             WorkoutSummary(load: log.load, reps: log.reps, sets: log.sets, method: log.method)
+            let result = log.result.showingCardTitles.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !result.isEmpty {
+                Text(result)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
         }
         .accessibilityElement(children: .combine)
     }
