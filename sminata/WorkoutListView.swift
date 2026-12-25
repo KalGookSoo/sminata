@@ -43,6 +43,12 @@ struct WorkoutListView: View {
     @State private var isConfirmingDelete = false
     @State private var isDeleteConfirmed = false
     @State private var isDeleteFailed = false
+    /// 날짜를 고르고 있는 이동이나 복제.
+    @State private var choosingTransfer: WorkoutTransfer?
+    @State private var confirmedTransfer: (transfer: WorkoutTransfer, date: Date)?
+    /// 방금 이동하거나 복제한 결과. 다른 일정을 고르거나 상세를 열면 지운다.
+    @State private var transferResult: WorkoutTransferResult?
+    @State private var isTransferFailed = false
 
     var body: some View {
         content
@@ -109,6 +115,22 @@ struct WorkoutListView: View {
             WorkoutDeleteView(logs: checkedLogs) { isDeleteConfirmed = true }
         }
         .alert("삭제하지 못했습니다", isPresented: $isDeleteFailed) {}
+        // 삭제처럼 화면이 닫힌 뒤에 옮겨, 화면의 개수가 먼저 바뀌거나 실패 알림이 가려지지 않게 한다.
+        .sheet(item: $choosingTransfer) {
+            guard let (transfer, date) = confirmedTransfer else { return }
+            confirmedTransfer = nil
+            perform(transfer, to: date)
+        } content: { transfer in
+            WorkoutTransferView(
+                transfer: transfer, logs: checkedLogs, allLogs: logs, records: records, checkedCounts: checkedCounts,
+                date: today
+            ) { confirmedTransfer = (transfer, $0) }
+        }
+        .alert("저장하지 못했습니다", isPresented: $isTransferFailed) {}
+        .onChange(of: checking.ids) {
+            if !checking.ids.isEmpty { transferResult = nil }
+        }
+        .onChange(of: selection) { transferResult = nil }
     }
 
     /// 목록에서는 오늘 일정으로 옮기고, 캘린더에서는 오늘을 고른다.
@@ -137,16 +159,35 @@ struct WorkoutListView: View {
         let checkedLogs = checkedLogs
         return VStack(spacing: 0) {
             if !checkedLogs.isEmpty {
-                CheckingBar(logs: checkedLogs, exportButton: exportButton(checkedLogs)) {
+                CheckingBar(logs: checkedLogs, exportButton: exportButton(checkedLogs)) { transfer, date in
+                    if let date {
+                        perform(transfer, to: date)
+                    } else {
+                        choosingTransfer = transfer
+                    }
+                } onClear: {
                     checking.clear()
                 } onDelete: {
                     isConfirmingDelete = true
                 }
                 .checkingBarStyle()
-                .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+                .transition(barTransition)
+            } else if let transferResult {
+                WorkoutTransferNotice(result: transferResult) {
+                    undo(transferResult)
+                } onClose: {
+                    self.transferResult = nil
+                }
+                .checkingBarStyle()
+                .transition(barTransition)
             }
         }
         .animation(.snappy(duration: 0.25), value: checkedLogs.isEmpty)
+        .animation(.snappy(duration: 0.25), value: transferResult == nil)
+    }
+
+    private var barTransition: AnyTransition {
+        reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity)
     }
 
     private func exportButton(_ logs: [WorkoutLog]) -> some View {
@@ -293,6 +334,31 @@ struct WorkoutListView: View {
             }
         }
         .onDelete { offsets in delete(offsets.map { logs[$0] }) }
+    }
+
+    private func perform(_ transfer: WorkoutTransfer, to date: Date) {
+        withAnimation(reduceMotion ? nil : .default) {
+            do {
+                let result = try modelContext.perform(transfer, checkedLogs, to: date)
+                checking.clear()
+                transferResult = result
+                let announcement = [result.message(today: today), result.note].compactMap(\.self).joined(separator: "\n")
+                AccessibilityNotification.Announcement(announcement).post()
+            } catch {
+                isTransferFailed = true
+            }
+        }
+    }
+
+    private func undo(_ result: WorkoutTransferResult) {
+        withAnimation(reduceMotion ? nil : .default) {
+            do {
+                try modelContext.undo(result)
+                transferResult = nil
+            } catch {
+                isTransferFailed = true
+            }
+        }
     }
 
     private func delete(_ targets: [WorkoutLog]) {

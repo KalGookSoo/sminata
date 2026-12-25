@@ -2,7 +2,7 @@
 
 import SwiftUI
 
-/// 내보내거나 삭제하려고 고른 일정.
+/// 내보내거나 이동, 복제, 삭제하려고 고른 일정.
 struct WorkoutChecking {
     private(set) var ids: Set<WorkoutLog.ID> = []
     /// 마지막으로 누른 일정. 범위를 고를 때 시작점으로 쓴다.
@@ -192,37 +192,42 @@ struct CheckableSectionHeader: View {
 struct CheckingBar<ExportButton: View>: View {
     let logs: [WorkoutLog]
     let exportButton: ExportButton
+    /// 날짜가 `nil`이면 달력에서 고르게 한다.
+    let onTransfer: (WorkoutTransfer, Date?) -> Void
     let onClear: () -> Void
     let onDelete: () -> Void
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: Spacing.medium) { items }
-            HStack(spacing: Spacing.small) { items }
-                .labelStyle(.iconOnly)
+            HStack(spacing: Spacing.medium) {
+                export
+                transferMenus
+                count
+                clearButton
+                deleteButton
+            }
+            // 좁은 화면에서는 기호만으로 뜻을 알기 어려운 이동과 복제만 글자로 적는다.
+            HStack(spacing: 0) {
+                export
+                transferMenus.labelStyle(.titleOnly)
+                count.padding(.horizontal, Spacing.small)
+                clearButton
+                deleteButton
+            }
+            .labelStyle(.iconOnly)
             VStack(spacing: 0) {
                 count
-                HStack(spacing: Spacing.medium) { buttons }
-                    .labelStyle(.iconOnly)
+                HStack(spacing: 0) {
+                    export
+                    transferMenus
+                    clearButton
+                    deleteButton
+                }
+                .labelStyle(.iconOnly)
             }
             .padding(.vertical, Spacing.medium)
         }
         .padding(.horizontal, Spacing.medium)
-    }
-
-    @ViewBuilder
-    private var items: some View {
-        export
-        count
-        clearButton
-        deleteButton
-    }
-
-    @ViewBuilder
-    private var buttons: some View {
-        export
-        clearButton
-        deleteButton
     }
 
     private var export: some View {
@@ -231,6 +236,20 @@ struct CheckingBar<ExportButton: View>: View {
             .menuIndicator(.hidden)
             .buttonStyle(.capsule(.prominent))
             .fixedSize()
+    }
+
+    private var transferMenus: some View {
+        ForEach([WorkoutTransfer.move, .copy]) { transfer in
+            WorkoutTransferMenu(transfer: transfer, logs: logs) {
+                onTransfer(transfer, $0)
+            } onChooseDate: {
+                onTransfer(transfer, nil)
+            }
+            .menuStyle(.button)
+            .menuIndicator(.hidden)
+            .buttonStyle(.capsule())
+            .fixedSize()
+        }
     }
 
     private var count: some View {
