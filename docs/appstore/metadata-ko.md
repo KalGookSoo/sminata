@@ -105,9 +105,13 @@ PURPOSE AND AUDIENCE
 Sminata is a workout log for people who do strength training (weightlifting, powerlifting, CrossFit-style and gym training). Instead of fixed exercise and unit lists, users write exercise, load, reps, sets and plan as free text, the way they already do in a notebook (e.g. "60kg", "bodyweight", "E2MOM"). Users plan a workout, record the result and success afterwards, review history on a calendar, and track their one-rep max (1RM) per exercise on a growth chart. No sign-up, ads or analytics.
 
 HOW TO USE
-- Workouts tab (일정): "+" (일정 추가) adds a workout. Tap "상세" (Details) on its row to enter the result and success/failure. Plans and results can include web links, shown as preview cards.
+- Workouts tab (일정): switch between List (목록) and Calendar (캘린더) at the top; "오늘" (Today) jumps to today. "+" (일정 추가) adds a workout. Tap "상세" (Details) on a row to enter the result and success/failure. Plans and results can include web links, shown as preview cards.
+- Selecting workouts: tap rows to select them. A bar at the bottom then offers Export (내보내기), Move (이동) or Copy (복제) to another date, and Delete (삭제).
 - Program library: Workouts tab > "프로그램" (books icon) > "1RM 갱신 프로그램" > pick a start date > add.
-- Growth tab (성장): add a 1RM record to see the chart, percentage table and a shareable PR card.
+- Growth tab (성장), three tabs at the top:
+  - 활동 (Activity): streak, this week's progress, last workout and a weekly/monthly trend chart.
+  - 종목 (Exercises): how many days each exercise was done; tap one for its past workouts.
+  - 1RM: "+" adds a one-rep max record; tap an exercise for its chart, percentage table and a shareable PR card.
 - Tools tab (도구): percentage calculator and kg/lb converter.
 - Settings tab (설정): CSV import (CSV 가져오기) with preview, CSV export, and the Apple Health section.
 - No sample files are needed. To try CSV import, use "일정 템플릿 내려받기" in Settings to get a template, or import the sample CSV files attached to our reply in the Resolution Center.
