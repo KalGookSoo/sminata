@@ -25,10 +25,16 @@
     <td width="25%" align="center"><a href="docs/appstore/screenshots/iphone-6.9/04-result.png"><img src="docs/appstore/screenshots/iphone-6.9/04-result.png" width="100%" alt="결과 입력"></a><br>결과 입력</td>
   </tr>
   <tr>
-    <td width="25%" align="center"><a href="docs/appstore/screenshots/iphone-6.9/05-growth.png"><img src="docs/appstore/screenshots/iphone-6.9/05-growth.png" width="100%" alt="성장 그래프"></a><br>성장 그래프</td>
-    <td width="25%" align="center"><a href="docs/appstore/screenshots/iphone-6.9/06-percentage.png"><img src="docs/appstore/screenshots/iphone-6.9/06-percentage.png" width="100%" alt="퍼센트 계산기"></a><br>퍼센트 계산기</td>
-    <td width="25%" align="center"><a href="docs/appstore/screenshots/iphone-6.9/07-pr-card.png"><img src="docs/appstore/screenshots/iphone-6.9/07-pr-card.png" width="100%" alt="PR 카드"></a><br>PR 카드</td>
-    <td width="25%" align="center"><a href="docs/appstore/screenshots/iphone-6.9/08-program.png"><img src="docs/appstore/screenshots/iphone-6.9/08-program.png" width="100%" alt="프로그램 추가"></a><br>프로그램 추가</td>
+    <td width="25%" align="center"><a href="docs/appstore/screenshots/iphone-6.9/05-activity.png"><img src="docs/appstore/screenshots/iphone-6.9/05-activity.png" width="100%" alt="활동"></a><br>활동</td>
+    <td width="25%" align="center"><a href="docs/appstore/screenshots/iphone-6.9/06-growth.png"><img src="docs/appstore/screenshots/iphone-6.9/06-growth.png" width="100%" alt="성장 그래프"></a><br>성장 그래프</td>
+    <td width="25%" align="center"><a href="docs/appstore/screenshots/iphone-6.9/07-percentage.png"><img src="docs/appstore/screenshots/iphone-6.9/07-percentage.png" width="100%" alt="퍼센트 계산기"></a><br>퍼센트 계산기</td>
+    <td width="25%" align="center"><a href="docs/appstore/screenshots/iphone-6.9/08-pr-card.png"><img src="docs/appstore/screenshots/iphone-6.9/08-pr-card.png" width="100%" alt="PR 카드"></a><br>PR 카드</td>
+  </tr>
+  <tr>
+    <td width="25%" align="center"><a href="docs/appstore/screenshots/iphone-6.9/09-program.png"><img src="docs/appstore/screenshots/iphone-6.9/09-program.png" width="100%" alt="프로그램 추가"></a><br>프로그램 추가</td>
+    <td width="25%"></td>
+    <td width="25%"></td>
+    <td width="25%"></td>
   </tr>
 </table>
 
@@ -38,12 +44,17 @@
   <tr>
     <td width="33%" align="center"><a href="docs/appstore/screenshots/ipad-13/01-list.png"><img src="docs/appstore/screenshots/ipad-13/01-list.png" width="100%" alt="일정 목록"></a><br>일정 목록</td>
     <td width="33%" align="center"><a href="docs/appstore/screenshots/ipad-13/02-calendar.png"><img src="docs/appstore/screenshots/ipad-13/02-calendar.png" width="100%" alt="캘린더"></a><br>캘린더</td>
-    <td width="33%" align="center"><a href="docs/appstore/screenshots/ipad-13/03-growth.png"><img src="docs/appstore/screenshots/ipad-13/03-growth.png" width="100%" alt="성장 그래프"></a><br>성장 그래프</td>
+    <td width="33%" align="center"><a href="docs/appstore/screenshots/ipad-13/03-activity.png"><img src="docs/appstore/screenshots/ipad-13/03-activity.png" width="100%" alt="활동"></a><br>활동</td>
   </tr>
   <tr>
-    <td width="33%" align="center"><a href="docs/appstore/screenshots/ipad-13/04-percentage.png"><img src="docs/appstore/screenshots/ipad-13/04-percentage.png" width="100%" alt="퍼센트 계산기"></a><br>퍼센트 계산기</td>
-    <td width="33%" align="center"><a href="docs/appstore/screenshots/ipad-13/05-pr-card.png"><img src="docs/appstore/screenshots/ipad-13/05-pr-card.png" width="100%" alt="PR 카드"></a><br>PR 카드</td>
-    <td width="33%" align="center"><a href="docs/appstore/screenshots/ipad-13/06-program.png"><img src="docs/appstore/screenshots/ipad-13/06-program.png" width="100%" alt="프로그램 추가"></a><br>프로그램 추가</td>
+    <td width="33%" align="center"><a href="docs/appstore/screenshots/ipad-13/04-growth.png"><img src="docs/appstore/screenshots/ipad-13/04-growth.png" width="100%" alt="성장 그래프"></a><br>성장 그래프</td>
+    <td width="33%" align="center"><a href="docs/appstore/screenshots/ipad-13/05-percentage.png"><img src="docs/appstore/screenshots/ipad-13/05-percentage.png" width="100%" alt="퍼센트 계산기"></a><br>퍼센트 계산기</td>
+    <td width="33%" align="center"><a href="docs/appstore/screenshots/ipad-13/06-pr-card.png"><img src="docs/appstore/screenshots/ipad-13/06-pr-card.png" width="100%" alt="PR 카드"></a><br>PR 카드</td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="docs/appstore/screenshots/ipad-13/07-program.png"><img src="docs/appstore/screenshots/ipad-13/07-program.png" width="100%" alt="프로그램 추가"></a><br>프로그램 추가</td>
+    <td width="33%"></td>
+    <td width="33%"></td>
   </tr>
 </table>
 
@@ -55,8 +66,12 @@
     <td width="50%" align="center"><a href="docs/appstore/screenshots/mac/02-list.png"><img src="docs/appstore/screenshots/mac/02-list.png" width="100%" alt="일정 목록"></a><br>일정 목록</td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/appstore/screenshots/mac/03-growth.png"><img src="docs/appstore/screenshots/mac/03-growth.png" width="100%" alt="성장 그래프"></a><br>성장 그래프</td>
-    <td width="50%" align="center"><a href="docs/appstore/screenshots/mac/04-percentage.png"><img src="docs/appstore/screenshots/mac/04-percentage.png" width="100%" alt="퍼센트 계산기"></a><br>퍼센트 계산기</td>
+    <td width="50%" align="center"><a href="docs/appstore/screenshots/mac/03-activity.png"><img src="docs/appstore/screenshots/mac/03-activity.png" width="100%" alt="활동"></a><br>활동</td>
+    <td width="50%" align="center"><a href="docs/appstore/screenshots/mac/04-growth.png"><img src="docs/appstore/screenshots/mac/04-growth.png" width="100%" alt="성장 그래프"></a><br>성장 그래프</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/appstore/screenshots/mac/05-percentage.png"><img src="docs/appstore/screenshots/mac/05-percentage.png" width="100%" alt="퍼센트 계산기"></a><br>퍼센트 계산기</td>
+    <td width="50%"></td>
   </tr>
 </table>
 
