@@ -63,7 +63,7 @@ struct CheckableWorkoutRow: View {
     private static let inset = Spacing.large
 #endif
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isHovered = false
 
     let log: WorkoutLog
@@ -76,36 +76,20 @@ struct CheckableWorkoutRow: View {
 
     var body: some View {
         let isChecked = checking.contains(log)
-        // 글자가 아주 크면 상세 버튼이 종목명을 밀어내므로 아래에 둔다.
-        let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .trailing, spacing: 0))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 0))
-        layout {
-            Button(action: press) {
-                HStack(alignment: .firstTextBaseline, spacing: Spacing.medium) {
-                    SelectionMark(isSelected: isChecked)
-                    WorkoutRow(log: log)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .padding(.leading, Self.inset)
-                .padding(.trailing, dynamicTypeSize.isAccessibilitySize ? Self.inset : Spacing.small)
+        Button(action: press) {
+            WorkoutRow(log: log, reservesDetailButton: true)
+                .padding(.horizontal, Self.inset)
                 .padding(.vertical, Spacing.medium + Spacing.small)
                 .contentShape(.rect)
-            }
-            .buttonStyle(RowPressStyle())
-            .accessibilityAddTraits(isChecked ? .isSelected : [])
-            Button(action: onOpen) {
-                HStack(spacing: Spacing.small / 2) {
-                    Text("상세")
-                    Image(systemName: "chevron.forward").imageScale(.small)
-                }
-                .fixedSize()
-            }
-            .buttonStyle(.capsule())
-            .padding(.trailing, Self.inset)
-            .help("상세")
-            .accessibilityLabel("\(log.exercise) 상세")
         }
+        .buttonStyle(RowPressStyle())
+        .accessibilityAddTraits(isChecked ? .isSelected : [])
+        .overlay(alignment: Alignment(horizontal: .trailing, vertical: .detailButton)) {
+            DetailButton(exercise: log.exercise, action: onOpen)
+                .padding(.trailing, Self.inset)
+        }
+        .environment(\.isOnTint, isChecked)
+        .animation(reduceMotion ? nil : .snappy(duration: 0.2), value: isChecked)
         .onHover { isHovered = $0 }
         .listRowInsets(EdgeInsets())
         .listRowBackground(CheckableRowBackground(isChecked: isChecked, isHovered: isHovered, isFocused: isFocused))
@@ -136,6 +120,7 @@ private struct RowPressStyle: ButtonStyle {
 }
 
 private struct CheckableRowBackground: View {
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiatesWithoutColor
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     let isChecked: Bool
@@ -147,7 +132,14 @@ private struct CheckableRowBackground: View {
 #if !os(macOS)
             Color(.secondarySystemGroupedBackground)
 #endif
-            Rectangle().fill(.tint.opacity(isChecked ? TintedFill.row : isHovered ? TintedFill.hover : 0))
+            // 고른 줄과 헷갈리지 않도록 마우스를 올린 줄에는 강조색을 쓰지 않는다.
+            Rectangle().fill(.fill.quaternary).opacity(isHovered && !isChecked ? 1 : 0)
+            Rectangle().fill(.tint.opacity(isChecked ? TintedFill.row : 0))
+            if isChecked && differentiatesWithoutColor {
+                Rectangle().fill(.tint)
+                    .frame(width: Spacing.small)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
             if isFocused {
                 RoundedRectangle(cornerRadius: Radius.small).strokeBorder(.tint, lineWidth: 2)
             }

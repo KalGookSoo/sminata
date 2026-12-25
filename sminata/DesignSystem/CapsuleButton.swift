@@ -2,10 +2,9 @@
 
 import SwiftUI
 
-/// 강조색을 옅게 채울 때의 진하기. 고른 줄 위에 겹쳐도 강조색 글자가 4.5:1 이상으로 읽힌다.
+/// 강조색을 옅게 채울 때의 진하기. 고른 줄(`row`) 위의 배지와 버튼은 `isOnTint`로 글자색을 진하게 해 4.5:1 이상으로 읽히게 한다.
 enum TintedFill {
-    static let hover = 0.05
-    static let row = 0.08
+    static let row = 0.22
     static let normal = 0.1
     static let active = 0.2
 }
@@ -27,6 +26,7 @@ struct CapsuleButtonStyle: ButtonStyle {
 
 private struct CapsuleButton: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.isOnTint) private var isOnTint
     @State private var isHovered = false
 
     let configuration: ButtonStyleConfiguration
@@ -49,10 +49,10 @@ private struct CapsuleButton: View {
 
     private var foreground: AnyShapeStyle {
         switch kind {
-        case .normal: AnyShapeStyle(.tint)
+        case .normal: isOnTint ? AnyShapeStyle(Color.accentColor.strengthened) : AnyShapeStyle(.tint)
         case .prominent: AnyShapeStyle(.onAccent)
         // 옅은 빨강 위에서 시스템 빨강은 대비가 모자라므로 글자색을 섞는다.
-        case .destructive: AnyShapeStyle(Color.red.mix(with: .primary, by: 0.35))
+        case .destructive: AnyShapeStyle(Color.red.strengthened)
         }
     }
 

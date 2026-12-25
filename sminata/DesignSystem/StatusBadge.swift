@@ -2,15 +2,26 @@
 
 import SwiftUI
 
+extension EnvironmentValues {
+    /// 고른 줄처럼 옅은 강조색을 깐 바탕 위인지. 배지와 버튼의 글자색을 진하게 한다.
+    @Entry var isOnTint = false
+}
+
+extension Color {
+    /// 옅게 칠한 바탕 위에서 대비가 모자라지 않게 글자색을 섞은 색.
+    var strengthened: Color { mix(with: .primary, by: 0.35) }
+}
+
 private struct BadgeStyle: ViewModifier {
     @Environment(\.backgroundProminence) private var backgroundProminence
+    @Environment(\.isOnTint) private var isOnTint
     let color: Color
     /// 아직 수행하지 않은 일정은 채우지 않고 점선 테두리로 구분한다.
     let isOutlined: Bool
 
     func body(content: Content) -> some View {
         // 선택된 목록 행처럼 강조색 배경 위에서는 상태색이 묻히므로 흰색을 쓴다.
-        let color = backgroundProminence == .increased ? .white : color
+        let color = backgroundProminence == .increased ? .white : isOnTint ? color.strengthened : color
         content
             .font(.caption.weight(.semibold))
             .foregroundStyle(color)

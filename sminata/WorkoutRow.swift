@@ -2,87 +2,138 @@
 
 import SwiftUI
 
-/// 부하를 오른쪽에 크게 적은 일정 한 줄.
+/// 종목과 상태, 볼륨, 계획, 결과를 한 줄씩 적은 일정. 넘치는 글은 줄이고 빈 값도 자리를 남겨, 글자 크기가 같으면 높이가 모두 같다.
 struct WorkoutRow: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.isOnTint) private var isOnTint
     @Environment(\.today) private var today
+
     let log: WorkoutLog
+    /// 상태 배지가 있는 줄의 오른쪽 끝에 `DetailButton`을 겹쳐 놓을 자리를 비워 둘지.
+    var reservesDetailButton = false
 
     var body: some View {
-        let progress = log.progress(on: today)
-        VStack(alignment: .leading, spacing: Spacing.small) {
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .firstTextBaseline, spacing: Spacing.medium) {
-                    VStack(alignment: .leading, spacing: Spacing.small) {
-                        titleLine(progress)
-                        summary
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    load.fixedSize()
-                }
-                HStack(alignment: .firstTextBaseline, spacing: Spacing.medium) {
-                    VStack(alignment: .leading, spacing: Spacing.small) {
-                        exercise.fixedSize()
-                        StatusBadge(progress: progress)
-                        summary
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    load.fixedSize()
-                }
-                // 부하가 길거나 글자가 크면 자르거나 종목을 밀어내지 않고, 부하를 아래로 내려 줄을 바꾼다.
-                VStack(alignment: .leading, spacing: Spacing.small) {
-                    ViewThatFits(in: .horizontal) {
-                        titleLine(progress)
-                        VStack(alignment: .leading, spacing: Spacing.small) {
-                            exercise
-                            StatusBadge(progress: progress)
-                        }
-                    }
-                    load
-                    summary
-                }
-                .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: Spacing.medium) {
+            VStack(alignment: .leading, spacing: Spacing.small) {
+                title
+                volume
             }
-            // 수행한 일정은 결과를, 아직 수행하지 않은 일정은 계획을 보여 준다.
-            let note = progress.isDone ? log.result : log.plan
-            if !note.isEmpty {
-                Text(note.showingCardTitles)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
+            VStack(alignment: .leading, spacing: Spacing.small) {
+                note("계획", log.plan)
+                note("결과", log.result)
             }
         }
     }
 
-    private func titleLine(_ progress: WorkoutProgress) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: Spacing.medium) {
-            exercise
-            StatusBadge(progress: progress)
-        }
-        .fixedSize()
-    }
-
-    private var exercise: some View {
-        Text(log.exercise).font(.headline)
-    }
-
-    /// 단위까지 적은 무게는 숫자를 크게, 단위를 작게 적고, 그 밖의 부하는 적은 그대로 크게 적는다.
     @ViewBuilder
-    private var load: some View {
-        let load = Weight.displayed(log.load)
-        if let parts = Weight.parts(of: load) {
-            Text("\(Text(verbatim: parts.number))\(Text(verbatim: parts.unit).font(.subheadline.weight(.semibold)))")
-                .font(.title2.bold())
-                .monospacedDigit()
-        } else if !load.isEmpty {
-            Text(load)
-                .font(.title2.bold())
-                .monospacedDigit()
+    private var title: some View {
+        let exercise = Text(log.exercise.onOneLine).font(.headline)
+        let sampleExercise = Text(verbatim: "가").font(.headline)
+        let sampleBadge = StatusBadge(progress: .planned)
+        // 글자가 아주 크면 배지와 버튼이 종목명을 밀어내므로 아래에 둔다.
+        if dynamicTypeSize.isAccessibilitySize {
+            line(like: sampleExercise) { exercise }
+            line(like: sampleBadge) { badge }
+                .alignmentGuide(.detailButton) { $0[.firstTextBaseline] }
+        } else {
+            line(like: HStack(alignment: .firstTextBaseline) { sampleExercise; sampleBadge }) {
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.medium) {
+                    exercise
+                    badge
+                }
+            }
+            .alignmentGuide(.detailButton) { $0[.firstTextBaseline] }
         }
     }
 
-    /// 길면 부하를 아래로 내리는 대신 줄을 바꾸도록, 필요한 너비를 0으로 알린다.
-    private var summary: some View {
-        WorkoutSummary(load: "", reps: log.reps, sets: log.sets, method: log.method)
-            .frame(idealWidth: 0, alignment: .leading)
+    private var badge: some View {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.medium) {
+            StatusBadge(progress: log.progress(on: today)).fixedSize()
+            if reservesDetailButton {
+                Spacer(minLength: 0)
+                DetailButton(exercise: "") {}.hidden()
+            }
+        }
+    }
+
+    /// 부하를 맨 앞에 크고 굵게 적고 횟수, 세트 수, 운동 방식을 잇는다.
+    private var volume: some View {
+        let load = Weight.displayed(log.load).onOneLine
+        let loadText = Text(load).font(.title3.bold())
+        let rest = WorkoutSummary.text(reps: log.reps, sets: log.sets, method: log.method).onOneLine
+        return line(like: Text(verbatim: "가").font(.title3.bold())) {
+            if load.isEmpty {
+                rest.isEmpty ? emptyMark : Text(rest)
+            } else {
+                rest.isEmpty ? loadText : Text("\(loadText)\(Text(verbatim: " · \(rest)"))")
+            }
+        }
+        .monospacedDigit()
+        .accessibilityHidden(load.isEmpty && rest.isEmpty)
+    }
+
+    private func note(_ title: String, _ note: String) -> some View {
+        let note = note.showingCardTitles.onOneLine
+        return line(like: Text(verbatim: "가")) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.medium) {
+                Text(title)
+                    .font(.caption.weight(.semibold))
+                    .fixedSize()
+                note.isEmpty ? emptyMark : Text(note)
+            }
+        }
+        .font(.callout)
+        .foregroundStyle(isOnTint ? .primary : .secondary)
+        .accessibilityHidden(note.isEmpty)
+    }
+
+    private var emptyMark: Text {
+        Text(verbatim: "–").foregroundStyle(.tertiary)
+    }
+
+    /// 글의 길이나 글자의 종류와 관계없이 `sample`과 높이가 같은 한 줄.
+    private func line(like sample: some View, @ViewBuilder content: () -> some View) -> some View {
+        sample
+            .hidden()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .overlay(alignment: .leadingFirstTextBaseline) { content().lineLimit(1) }
+    }
+}
+
+/// 일정의 상세를 여는 버튼. `WorkoutRow`가 비워 둔 자리에 `detailButton`으로 맞춰 겹친다.
+struct DetailButton: View {
+    let exercise: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: Spacing.small / 2) {
+                Text("상세")
+                Image(systemName: "chevron.forward").imageScale(.small)
+            }
+            .fixedSize()
+        }
+        .buttonStyle(.capsule())
+        .help("상세")
+        .accessibilityLabel("\(exercise) 상세")
+    }
+}
+
+extension VerticalAlignment {
+    private enum DetailButtonAlignment: AlignmentID {
+        static func defaultValue(in context: ViewDimensions) -> CGFloat { context[.firstTextBaseline] }
+    }
+
+    static let detailButton = VerticalAlignment(DetailButtonAlignment.self)
+}
+
+private extension String {
+    /// 여러 줄로 된 글을 빈칸으로 이은 한 줄.
+    var onOneLine: String {
+        split(whereSeparator: \.isNewline)
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+            .joined(separator: " ")
     }
 }
 
@@ -94,13 +145,14 @@ struct WorkoutSummary: View {
     let method: String
 
     var body: some View {
+        let text = Self.text(load: load, reps: reps, sets: sets, method: method)
         if !text.isEmpty {
             Text(text)
                 .monospacedDigit()
         }
     }
 
-    private var text: String {
+    static func text(load: String = "", reps: String, sets: String, method: String) -> String {
         [
             Weight.displayed(load),
             reps.isEmpty ? "" : "횟수 \(reps)",

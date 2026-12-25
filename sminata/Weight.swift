@@ -53,13 +53,6 @@ nonisolated struct Weight: Equatable {
         return value == 0 ? "" : load
     }
 
-    /// 숫자 하나와 단위로 된 부하를 적은 그대로 숫자와 단위로 나눈다. 두 값을 이으면 원래 텍스트와 같다.
-    static func parts(of load: String) -> (number: String, unit: String)? {
-        guard Weight(load: load) != nil, let end = load.lastIndex(where: \.isNumber) else { return nil }
-        let unit = load.index(after: end)
-        return (String(load[..<unit]), String(load[unit...]))
-    }
-
     /// 단위 없이 숫자만 적은 부하에 단위를 붙인 값. 그 밖의 부하에는 제안하지 않는다.
     static func suggestions(for load: String) -> [String] {
         guard isMissingUnit(load) else { return [] }
